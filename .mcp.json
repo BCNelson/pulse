@@ -6,6 +6,14 @@
         "mcp-server"
       ],
       "env": {}
+    },
+    "mcp.devenv.sh": {
+      "type": "http",
+      "url": "https://mcp.devenv.sh"
+    },
+    "process-compose": {
+      "type": "http",
+      "url": "http://127.0.0.1:3010/sse"
     }
   }
 }

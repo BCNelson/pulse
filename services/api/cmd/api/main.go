@@ -136,7 +136,10 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 		if err := dbos.Launch(dctx); err != nil {
 			return fmt.Errorf("dbos launch: %w", err)
 		}
-		defer dbos.Shutdown(dctx, 30*time.Second)
+		// 15 s leaves headroom inside Postgres's own 30 s shutdown budget
+		// (devenv.nix shutdown script) so pool.Close() + fast-shutdown can
+		// finish before process-compose escalates.
+		defer dbos.Shutdown(dctx, 15*time.Second)
 
 		drainer := &pulseoutbox.Drainer{
 			DB:         pool,
@@ -172,6 +175,11 @@ func runAPIServer(ctx context.Context, cfg appConfig, logger *slog.Logger, pool 
 	if err != nil {
 		return fmt.Errorf("realtime: %w", err)
 	}
+	// Close synchronously on return so the LISTEN connection is released
+	// before main()'s pool.Close() runs and before Postgres tries to
+	// shut down its backend. Without this, the standalone pgx.Conn rides
+	// process exit and shows up as a stranded backend during pg_ctl stop.
+	defer dispatcher.Close()
 
 	resolver := &pulsegraphql.Resolver{
 		DB:            pool,

@@ -51,6 +51,7 @@ func (s *Subscription) Close() { s.cancel() }
 type Dispatcher struct {
 	conn   *pgx.Conn
 	logger *slog.Logger
+	done   chan struct{}
 
 	mu        sync.Mutex
 	subs      map[string]map[int64]chan<- Event // topic → id → inbox
@@ -72,10 +73,21 @@ func New(ctx context.Context, dsn string, logger *slog.Logger) (*Dispatcher, err
 	d := &Dispatcher{
 		conn:   conn,
 		logger: logger,
+		done:   make(chan struct{}),
 		subs:   map[string]map[int64]chan<- Event{},
 	}
 	go d.run(ctx)
 	return d, nil
+}
+
+// Close blocks until the dispatch goroutine exits and releases its LISTEN
+// connection. Callers should cancel the ctx passed to New first; Close
+// then waits for the goroutine to observe cancellation and tear down.
+// Without this, the standalone pgx.Conn outlives main() and Postgres
+// can't drain its backend before process-compose's shutdown budget
+// expires.
+func (d *Dispatcher) Close() {
+	<-d.done
 }
 
 // Subscribe registers an inbox for the given topic. Returns a
@@ -120,11 +132,12 @@ func (d *Dispatcher) Publish(ev Event) {
 // run is the dispatch loop. Reads notifications, parses the envelope,
 // and fans out by topic.
 func (d *Dispatcher) run(ctx context.Context) {
+	defer close(d.done)
+	defer func() { _ = d.conn.Close(context.Background()) }()
 	for {
 		notif, err := d.conn.WaitForNotification(ctx)
 		if err != nil {
 			if ctx.Err() != nil {
-				_ = d.conn.Close(context.Background())
 				return
 			}
 			d.logger.Error("realtime: wait for notification", "err", err)

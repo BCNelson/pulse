@@ -96,25 +96,47 @@
     ];
   };
 
-  # Escalating shutdown: SIGINT (fast shutdown, clean checkpoint) → SIGQUIT
-  # (immediate, no checkpoint, WAL recovery on next start) → SIGKILL. Default
-  # process-compose sends one signal then SIGKILLs on timeout, which has hung
-  # in the past when an orphan client held a connection open.
+  # Escalating shutdown for the postmaster: SIGINT (fast shutdown, clean
+  # checkpoint) → SIGQUIT (immediate, no checkpoint, WAL recovery on next
+  # start) → SIGKILL. Default process-compose sends one signal then
+  # SIGKILLs on timeout, which has hung in the past when an orphan client
+  # held a connection open.
+  #
+  # Second half: devenv 2.1.x wraps `services.postgres` in `devenv-tasks`
+  # (a Rust supervisor) which process-compose actually tracks. When the
+  # postmaster exits, devenv-tasks's grandchild bash also exits, but the
+  # Rust runner itself sits idle on its Tokio runtime forever — it never
+  # notices and never exits. process-compose then shows "postgres
+  # terminating" indefinitely. Force-kill the wrapper here. $PPID is
+  # process-compose; the sibling matches its argv.
   processes.postgres.process-compose.shutdown = {
     command = toString (
       pkgs.writeShellScript "pulse-pg-shutdown" ''
-        pid=$(head -n1 "$PGDATA/postmaster.pid" 2>/dev/null) || exit 0
-        kill -INT "$pid" 2>/dev/null || exit 0
-        for _ in $(seq 1 15); do
-          kill -0 "$pid" 2>/dev/null || exit 0
-          sleep 1
-        done
-        kill -QUIT "$pid" 2>/dev/null || exit 0
-        for _ in $(seq 1 5); do
-          kill -0 "$pid" 2>/dev/null || exit 0
-          sleep 1
-        done
-        kill -KILL "$pid" 2>/dev/null || true
+        pid=$(head -n1 "$PGDATA/postmaster.pid" 2>/dev/null) || pid=
+        if [ -n "$pid" ]; then
+          kill -INT "$pid" 2>/dev/null || true
+          for _ in $(seq 1 15); do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 1
+          done
+          if kill -0 "$pid" 2>/dev/null; then
+            kill -QUIT "$pid" 2>/dev/null || true
+            for _ in $(seq 1 5); do
+              kill -0 "$pid" 2>/dev/null || break
+              sleep 1
+            done
+            kill -KILL "$pid" 2>/dev/null || true
+          fi
+        fi
+        wrapper=$(${pkgs.procps}/bin/pgrep -P "$PPID" -f "devenv-tasks.*devenv:processes:postgres" 2>/dev/null | head -n1)
+        if [ -n "$wrapper" ]; then
+          kill -TERM "$wrapper" 2>/dev/null || true
+          for _ in $(seq 1 3); do
+            kill -0 "$wrapper" 2>/dev/null || break
+            sleep 1
+          done
+          kill -KILL "$wrapper" 2>/dev/null || true
+        fi
       ''
     );
     timeout_seconds = 30;
@@ -251,7 +273,7 @@
       if [ -z "''${DBOS_CONDUCTOR_LICENSE_KEY:-}" ]; then
         echo "dbos-conductor: DBOS_CONDUCTOR_LICENSE_KEY unset — skipping"
         echo "  (set it in .envrc.local to enable; see https://console.dbos.dev/settings/license-key)"
-        sleep infinity
+        exec sleep infinity
       fi
       docker rm -f pulse-conductor >/dev/null 2>&1 || true
       exec docker run --rm --name pulse-conductor \
@@ -271,13 +293,22 @@
     exec = ''
       if [ -z "''${DBOS_CONDUCTOR_LICENSE_KEY:-}" ]; then
         echo "dbos-console: DBOS_CONDUCTOR_LICENSE_KEY unset — skipping"
-        sleep infinity
+        exec sleep infinity
       fi
       docker rm -f pulse-dbos-console >/dev/null 2>&1 || true
+      # OAuth env vars are only used by the React app at runtime, but the
+      # nginx template inside dbosdev/console has literal OAUTH_*_PLACEHOLDER
+      # tokens in proxy_pass directives that are only substituted when
+      # DBOS_OAUTH_TOKEN_URL is set. Without that, nginx fails to boot
+      # ("invalid URL prefix"). Pass dummy http:// URLs so the substitution
+      # runs; the proxy targets are unreachable but harmless since dev
+      # doesn't hit the OAuth endpoints.
       exec docker run --rm --name pulse-dbos-console \
         --network host \
-        -e DBOS_CONDUCTOR_URL=ws://127.0.0.1:8090/ \
+        -e DBOS_CONDUCTOR_URL=127.0.0.1:8090 \
         -e DBOS_CONSOLE_PORT=80 \
+        -e DBOS_OAUTH_TOKEN_URL=http://127.0.0.1/ \
+        -e DBOS_OAUTH_USERINFO_URL=http://127.0.0.1/ \
         dbosdev/console:latest
     '';
     process-compose.depends_on = {
@@ -312,5 +343,14 @@
     govet.enable = true;
     golangci-lint.enable = true;
     nixfmt.enable = true;
+  };
+
+  # Expose process-compose's built-in control tools (pc_process_list,
+  # pc_process_start, pc_process_stop, pc_process_logs) over SSE while
+  # `devenv up` is running. Paired with the .mcp.json "process-compose" entry.
+  process.managers.process-compose.settings.mcp_server = {
+    host = "127.0.0.1";
+    port = 3010;
+    expose_control_tools = true;
   };
 }
