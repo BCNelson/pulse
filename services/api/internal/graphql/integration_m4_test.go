@@ -13,7 +13,6 @@ import (
 	"github.com/bcnelson/pulse/services/api/internal/chat"
 	"github.com/bcnelson/pulse/services/api/internal/comment"
 	pulsegraphql "github.com/bcnelson/pulse/services/api/internal/graphql"
-	"github.com/bcnelson/pulse/services/api/internal/job"
 	"github.com/bcnelson/pulse/services/api/internal/notification"
 	"github.com/bcnelson/pulse/services/api/internal/perm"
 	"github.com/bcnelson/pulse/services/api/internal/pgtest"
@@ -98,18 +97,8 @@ func TestM4TaskAndNotifications(t *testing.T) {
 		t.Errorf("expected one assignee, got %d", len(assigneesAny))
 	}
 
-	// Run the worker once to dispatch the notification.fanout job.
-	registry := job.NewRegistry()
-	registry.Register("notification.fanout", notifSvc.Handler)
-	worker := &job.Worker{
-		DB: pool, Registry: registry,
-		Logger:     slog.New(slog.NewTextHandler(os.Stderr, nil)),
-		BatchSize:  4,
-		WorkerName: "test-worker",
-	}
-	if _, err := worker.RunOnce(context.Background()); err != nil {
-		t.Fatalf("worker: %v", err)
-	}
+	// Drain the outbox and run the notification.fanout workflow inline.
+	runWorker(t, pool, notifSvc)
 
 	// bob's inbox should have the assignment notification.
 	inboxResp := gqlPost(t, ts.URL, bobTok, `
@@ -246,13 +235,8 @@ func TestM4NotificationSubscription(t *testing.T) {
 		t.Fatalf("create task: %v", err)
 	}
 
-	// Run the worker to fan out.
-	registry := job.NewRegistry()
-	registry.Register("notification.fanout", notifSvc.Handler)
-	worker := &job.Worker{DB: pool, Registry: registry, Logger: slog.New(slog.NewTextHandler(os.Stderr, nil))}
-	if _, err := worker.RunOnce(context.Background()); err != nil {
-		t.Fatalf("worker: %v", err)
-	}
+	// Drain the outbox and run the notification.fanout workflow inline.
+	runWorker(t, pool, notifSvc)
 
 	// bob's subscription should fire.
 	select {

@@ -7,13 +7,17 @@ package pgtest
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"runtime"
 	"sync"
 	"testing"
+	"time"
 
+	"github.com/dbos-inc/dbos-transact-golang/dbos"
 	"github.com/jackc/pgx/v5/pgxpool"
 	_ "github.com/jackc/pgx/v5/stdlib" // register the pgx driver for database/sql so pgtestdb can connect to the template DB
 	"github.com/peterldowns/pgtestdb"
@@ -117,4 +121,56 @@ func migrationsDir() string {
 	_, file, _, _ := runtime.Caller(0)
 	// file is .../services/api/internal/pgtest/pgtest.go
 	return filepath.Join(file, "..", "..", "..", "..", "..", "db", "migrations")
+}
+
+// noopMigrator returns a pgtestdb migrator that creates a fresh empty
+// database with no schema applied. Used for the DBOS system DB, which
+// DBOS itself populates on Launch.
+type noopMigrator struct{}
+
+func (noopMigrator) Hash() (string, error) { return "noop-empty-v1", nil }
+func (noopMigrator) Migrate(_ context.Context, _ *sql.DB, _ pgtestdb.Config) error {
+	return nil
+}
+
+// DBOSContext returns a launched DBOSContext backed by a fresh, isolated
+// system database in the shared testcontainer. Each test gets its own
+// system DB so concurrent tests do not collide on dbos.workflow_status.
+// Cleanup (Shutdown + DB drop) is registered automatically.
+//
+// The returned context has no workflows registered. The caller is
+// responsible for calling workflows.RegisterAll (or registering ad-hoc
+// workflows for narrow-scope tests) before invoking dbos.Launch — except
+// this helper has already called Launch, so use the un-launched variant
+// DBOSContextUnlaunched if you need to register workflows yourself.
+func DBOSContext(t *testing.T) dbos.DBOSContext {
+	t.Helper()
+	dctx := DBOSContextUnlaunched(t)
+	if err := dbos.Launch(dctx); err != nil {
+		t.Fatalf("dbos launch: %v", err)
+	}
+	t.Cleanup(func() { dbos.Shutdown(dctx, 5*time.Second) })
+	return dctx
+}
+
+// DBOSContextUnlaunched returns a DBOSContext that has not yet been
+// Launched. Use when the test needs to register custom workflows before
+// the engine starts; the caller is responsible for calling dbos.Launch
+// and dbos.Shutdown (or register both via t.Cleanup).
+func DBOSContextUnlaunched(t *testing.T) dbos.DBOSContext {
+	t.Helper()
+	containerOnce.Do(startContainer)
+	if startErr != nil {
+		t.Fatalf("%v", startErr)
+	}
+	cfg := pgtestdb.Custom(t, baseConf, noopMigrator{})
+	dctx, err := dbos.NewDBOSContext(context.Background(), dbos.Config{
+		AppName:     "pulse-test-" + t.Name(),
+		DatabaseURL: cfg.URL(),
+		Logger:      slog.New(slog.NewTextHandler(os.Stderr, nil)),
+	})
+	if err != nil {
+		t.Fatalf("dbos new context: %v", err)
+	}
+	return dctx
 }

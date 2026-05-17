@@ -4,6 +4,7 @@
 .env.*
 !.env.example
 !.env.dev.example
+.envrc.local
 
 # Go
 # `bin/` matches any directory named bin at any depth — preferred output

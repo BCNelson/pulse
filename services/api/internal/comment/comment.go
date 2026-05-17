@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/bcnelson/pulse/services/api/internal/outbox"
 	"github.com/bcnelson/pulse/services/api/internal/realtime"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
 	"github.com/jackc/pgx/v5"
@@ -101,7 +102,15 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (int64, error) {
 				return fmt.Errorf("insert tag ref: %w", err)
 			}
 		}
-		return notifyPostChangedForComment(ctx, tx, in.PostID)
+		if err := notifyPostChangedForComment(ctx, tx, in.PostID); err != nil {
+			return err
+		}
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+			"source_type": "comment",
+			"source_id":   ids.FormatID(id),
+			"actor_id":    ids.FormatID(in.AuthorID),
+			"event":       "created",
+		})
 	})
 	return id, err
 }

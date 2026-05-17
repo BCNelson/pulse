@@ -10,7 +10,7 @@ Go 1.26 GraphQL API (`gqlgen`, `chi`, `pgx`) + Flutter client (`ferry`, `riverpo
 
 `devenv shell` first; all scripts below are defined in `devenv.nix`. The README lists them all — these are the ones you'll reach for most:
 
-- `devenv up` — Postgres + RustFS (S3) + API with `air` hot reload on `services/api/{*.go,*.graphql,*.sql}`.
+- `devenv up` — Postgres + RustFS (S3) + API with `air` hot reload on `services/api/{*.go,*.graphql,*.sql}`. Also brings up `dbos-conductor` + `dbos-console` (http://localhost) when `DBOS_CONDUCTOR_LICENSE_KEY` is set in `.envrc.local`; otherwise those processes idle.
 - `seed` / `seed -fresh` / `reset-db` — populate, wipe-and-repopulate, or full schema reset.
 - `devenv test` — Go tests. **Requires a Docker daemon** (testcontainers spin up Postgres + RustFS).
 - Single Go test: `go test ./services/api/internal/<pkg> -run TestName -race`.
@@ -23,13 +23,13 @@ Go 1.26 GraphQL API (`gqlgen`, `chi`, `pgx`) + Flutter client (`ferry`, `riverpo
 
 **Monorepo.** `services/api` is a single Go binary; `apps/mobile` is one Flutter app for mobile/desktop/web. Tied together by `go.work`. There are no microservices.
 
-**Dual-mode binary.** The API runs as `--mode=api` (request handler) or `--mode=worker` (polls `jobs` table via `SELECT … FOR UPDATE SKIP LOCKED`). Same binary, same image — deployment chooses the mode.
+**Dual-mode binary.** The API runs as `--mode=api` (request handler) or `--mode=worker` (runs DBOS workflow executor + outbox drainer). Same binary, same image — deployment chooses the mode.
 
 **Postgres-only.** This is a deliberate constraint:
 - Real-time: native `LISTEN/NOTIFY` → per-instance broadcaster → GraphQL WebSocket subscriptions. Payloads carry IDs only (8 KB NOTIFY cap); clients refetch.
-- Job queue: skip-locked polling, no broker.
+- Background work: producers write to `dbos_outbox` inside their app transaction (atomic with the triggering write). `internal/outbox.Drainer` reads in batches and hands each row to a DBOS workflow registered in `internal/workflows`. DBOS (`github.com/dbos-inc/dbos-transact-golang`) checkpoints workflow state in a separate Postgres database (`pulse_dbos`, schema `dbos`) so steps survive crashes. Scheduled jobs (currently `retention.sweep`) are declared via `dbos.ApplySchedules` — no manual ticker.
 - Search: built-in FTS.
-- Migrations: embedded Goose, auto-applied on binary startup. Closure-table consistency is checked/rebuilt on startup.
+- Migrations: embedded Goose, auto-applied on binary startup. Closure-table consistency is checked/rebuilt on startup. DBOS auto-applies its `dbos` schema on `Launch`.
 
 **Central permission service.** `services/api/internal/perm` is consulted by every resolver via `Can(ctx, principal, action, target)` — there is no per-domain authz logic to copy from. Tag-based cascading grants use a closure table. **Visibility is enforced as SQL predicates in the data layer, never as post-fetch filtering.** When adding queries, follow the existing pattern of composing the visibility predicate into the SQL, not wrapping results in a filter.
 

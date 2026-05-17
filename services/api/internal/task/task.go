@@ -13,7 +13,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/bcnelson/pulse/services/api/internal/job"
+	"github.com/bcnelson/pulse/services/api/internal/outbox"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
 )
 
@@ -113,7 +113,7 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (int64, error) {
 		// Enqueue notification fan-out alongside the create. The handler
 		// reads tag-typed-fields (assignees, mentions, watchers, tag
 		// subscribers) and writes notifications + emits pg_notify.
-		if err := job.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+		if err := outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
 			"source_type": "task",
 			"source_id":   ids.FormatID(id),
 			"actor_id":    ids.FormatID(in.CreatorID),
@@ -210,7 +210,7 @@ func (s *Service) Assign(ctx context.Context, taskID, principal, assignedBy int6
 			// "assignment" notifications.
 			return nil
 		}
-		return job.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
 			"source_type":  "task",
 			"source_id":    ids.FormatID(taskID),
 			"actor_id":     ids.FormatID(assignedBy),
@@ -410,7 +410,7 @@ func (s *Service) PromotePost(ctx context.Context, in PromoteInput) (int64, erro
         `, taskID, in.CreatorID); err != nil {
 			return err
 		}
-		return job.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
 			"source_type": "task",
 			"source_id":   ids.FormatID(taskID),
 			"actor_id":    ids.FormatID(in.CreatorID),
@@ -483,7 +483,7 @@ func (s *Service) PromoteComment(ctx context.Context, in PromoteInput) (int64, e
         `, taskID, in.CreatorID); err != nil {
 			return err
 		}
-		return job.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
 			"source_type": "task",
 			"source_id":   ids.FormatID(taskID),
 			"actor_id":    ids.FormatID(in.CreatorID),

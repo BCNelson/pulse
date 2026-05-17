@@ -25,6 +25,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 
+	"github.com/dbos-inc/dbos-transact-golang/dbos"
+
 	pulseattachment "github.com/bcnelson/pulse/services/api/internal/attachment"
 	pulseaudit "github.com/bcnelson/pulse/services/api/internal/audit"
 	pulseauth "github.com/bcnelson/pulse/services/api/internal/auth"
@@ -34,9 +36,9 @@ import (
 	pulsegraphql "github.com/bcnelson/pulse/services/api/internal/graphql"
 	pulseloaders "github.com/bcnelson/pulse/services/api/internal/graphql/loaders"
 	pulseimpersonation "github.com/bcnelson/pulse/services/api/internal/impersonation"
-	pulsejob "github.com/bcnelson/pulse/services/api/internal/job"
 	pulsenotification "github.com/bcnelson/pulse/services/api/internal/notification"
 	pulseobs "github.com/bcnelson/pulse/services/api/internal/observability"
+	pulseoutbox "github.com/bcnelson/pulse/services/api/internal/outbox"
 	pulseperm "github.com/bcnelson/pulse/services/api/internal/perm"
 	pulsepost "github.com/bcnelson/pulse/services/api/internal/post"
 	pulsepush "github.com/bcnelson/pulse/services/api/internal/push"
@@ -45,6 +47,7 @@ import (
 	pulsesearch "github.com/bcnelson/pulse/services/api/internal/search"
 	pulsetag "github.com/bcnelson/pulse/services/api/internal/tag"
 	pulsetask "github.com/bcnelson/pulse/services/api/internal/task"
+	pulseworkflows "github.com/bcnelson/pulse/services/api/internal/workflows"
 )
 
 const (
@@ -90,10 +93,6 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 
 	errs := make(chan error, 2)
 
-	// Job registry is shared by api+worker modes so producers and consumers
-	// agree on kinds. Even in --mode=api the registry exists so future
-	// in-process jobs (e.g. inline tests) can register, though only worker
-	// mode polls.
 	pushSvc := &pulsepush.Service{
 		DB:       pool,
 		Provider: buildPushProvider(ctx, logger.With("component", "push")),
@@ -101,7 +100,6 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 	}
 	notifSvc := &pulsenotification.Service{DB: pool, Push: pushSvc}
 	retentionSvc := &pulseretention.Service{DB: pool, Logger: logger.With("component", "retention")}
-	registry := newJobRegistry(notifSvc, retentionSvc)
 
 	if runAPI {
 		go func() {
@@ -109,16 +107,44 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 		}()
 	}
 	if runWorker {
-		worker := &pulsejob.Worker{
-			DB:       pool,
-			Logger:   logger.With("component", "worker"),
-			Registry: registry,
+		// DBOS owns durable workflow execution + the retention schedule.
+		// Only worker mode launches it; api mode writes to dbos_outbox and
+		// lets a separate worker drain it.
+		if cfg.dbosSystemDatabaseURL == "" {
+			return fmt.Errorf("worker mode requires DBOS_SYSTEM_DATABASE_URL")
 		}
-		go func() { errs <- worker.Run(ctx) }()
-		// Periodic retention sweep: enqueue once an hour. Job-queue
-		// dedupe is the retention service's responsibility (sweep is
-		// idempotent — it only deletes rows past cutoff).
-		go runRetentionScheduler(ctx, pool, logger.With("component", "retention-scheduler"))
+		dbosCfg := dbos.Config{
+			AppName:     cfg.dbosAppName,
+			DatabaseURL: cfg.dbosSystemDatabaseURL,
+			Logger:      logger.With("component", "dbos"),
+		}
+		if cfg.dbosConductorURL != "" && cfg.dbosConductorAPIKey != "" {
+			dbosCfg.ConductorURL = cfg.dbosConductorURL
+			dbosCfg.ConductorAPIKey = cfg.dbosConductorAPIKey
+		}
+		dctx, err := dbos.NewDBOSContext(ctx, dbosCfg)
+		if err != nil {
+			return fmt.Errorf("dbos new context: %w", err)
+		}
+		registered, err := pulseworkflows.RegisterAll(dctx, pulseworkflows.Services{
+			Notif:     notifSvc,
+			Retention: retentionSvc,
+		})
+		if err != nil {
+			return fmt.Errorf("register workflows: %w", err)
+		}
+		if err := dbos.Launch(dctx); err != nil {
+			return fmt.Errorf("dbos launch: %w", err)
+		}
+		defer dbos.Shutdown(dctx, 30*time.Second)
+
+		drainer := &pulseoutbox.Drainer{
+			DB:         pool,
+			DSN:        cfg.databaseURL,
+			Dispatcher: registered.Dispatcher,
+			Logger:     logger.With("component", "outbox"),
+		}
+		go func() { errs <- drainer.Run(ctx) }()
 	}
 
 	select {
@@ -261,6 +287,13 @@ type appConfig struct {
 	migrationsDir string
 	webDir        string
 
+	// DBOS — only required in worker mode. Conductor is optional; set
+	// both URL and key together to point at a self-hosted Conductor.
+	dbosSystemDatabaseURL string
+	dbosAppName           string
+	dbosConductorURL      string
+	dbosConductorAPIKey   string
+
 	s3Endpoint  string
 	s3Region    string
 	s3Bucket    string
@@ -275,6 +308,11 @@ func configFromEnv() appConfig {
 		databaseURL:   envOrDefault("DATABASE_URL", "postgres://pulse:pulse@127.0.0.1:5432/pulse?sslmode=disable"),
 		migrationsDir: envOrDefault("GOOSE_MIGRATION_DIR", "db/migrations"),
 		webDir:        os.Getenv("PULSE_WEB_DIR"),
+
+		dbosSystemDatabaseURL: os.Getenv("DBOS_SYSTEM_DATABASE_URL"),
+		dbosAppName:           envOrDefault("DBOS_APP_NAME", "pulse"),
+		dbosConductorURL:      os.Getenv("DBOS_CONDUCTOR_URL"),
+		dbosConductorAPIKey:   os.Getenv("DBOS_CONDUCTOR_API_KEY"),
 
 		// S3-compatible config. Defaults target a local MinIO. Production
 		// deployments override AWS_S3_* / S3_ENDPOINT / S3_BUCKET.
@@ -319,16 +357,6 @@ func buildAttachmentService(ctx context.Context, pool *pgxpool.Pool, cfg appConf
 		Bucket:   cfg.s3Bucket,
 		S3Client: s3Client,
 	}, nil
-}
-
-// newJobRegistry returns the worker registry shared by api+worker modes.
-// Both modes register the same kinds so producers and consumers agree
-// on what's recognized even though only worker mode polls.
-func newJobRegistry(notifSvc *pulsenotification.Service, retentionSvc *pulseretention.Service) *pulsejob.Registry {
-	registry := pulsejob.NewRegistry()
-	registry.Register("notification.fanout", notifSvc.Handler)
-	registry.Register(pulseretention.JobKind, retentionSvc.Handler)
-	return registry
 }
 
 func envOrDefault(key, fallback string) string {
@@ -379,35 +407,6 @@ func buildPushProvider(ctx context.Context, logger *slog.Logger) pulsepush.Provi
 		return &pulsepush.LogProvider{Logger: logger}
 	}
 	return &pulsepush.Selector{APNs: apns, FCM: fcm}
-}
-
-// runRetentionScheduler enqueues retention.sweep jobs on a fixed
-// cadence. Single-instance deployments use this; multi-replica
-// deployments should pin one replica as the scheduler (e.g. by
-// running --mode=worker with PULSE_SCHEDULE=retention on exactly one
-// pod).
-func runRetentionScheduler(ctx context.Context, pool *pgxpool.Pool, logger *slog.Logger) {
-	if os.Getenv("PULSE_DISABLE_RETENTION_SCHEDULE") == "true" {
-		logger.Info("retention scheduler disabled by env")
-		return
-	}
-	// Run an initial sweep at boot and then daily.
-	tick := time.NewTicker(24 * time.Hour)
-	defer tick.Stop()
-	enqueue := func() {
-		if err := pulsejob.Enqueue(ctx, pool, pulseretention.JobKind, map[string]any{}); err != nil {
-			logger.Warn("retention enqueue failed", "err", err)
-		}
-	}
-	enqueue()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-tick.C:
-			enqueue()
-		}
-	}
 }
 
 func healthHandler(pool *pgxpool.Pool) http.HandlerFunc {

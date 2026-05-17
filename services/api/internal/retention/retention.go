@@ -3,15 +3,15 @@
 // architecture treats soft-delete as "user disappeared this from view"
 // and retention sweep as "operator promised to forget it for real".
 //
-// The sweep runs as a job kind, scheduled at boot from --mode=worker.
-// We don't pre-emptively delete bucket bytes here — the attachment
-// row's storage_key is what links to the bucket, and a bucket
-// lifecycle policy is the right tool for byte-level expiry.
+// The sweep runs as a DBOS scheduled workflow in internal/workflows.
+// Sweep is the only step; tests can call it directly without DBOS. We
+// don't pre-emptively delete bucket bytes here — the attachment row's
+// storage_key is what links to the bucket, and a bucket lifecycle
+// policy is the right tool for byte-level expiry.
 package retention
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"log/slog"
 	"time"
@@ -19,10 +19,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const JobKind = "retention.sweep"
+// WorkflowName is the schedule + workflow name registered with DBOS.
+const WorkflowName = "retention.sweep"
 
-// Service runs sweeps. Tests can call Sweep directly without the job
-// queue.
+// Service runs sweeps. Tests call Sweep directly.
 type Service struct {
 	DB     *pgxpool.Pool
 	Logger *slog.Logger
@@ -119,11 +119,4 @@ func (s *Service) Sweep(ctx context.Context) (*SweepResult, error) {
 		)
 	}
 	return out, nil
-}
-
-// Handler is the worker handler for retention.sweep jobs. Wire into
-// the registry at startup.
-func (s *Service) Handler(ctx context.Context, _ json.RawMessage) error {
-	_, err := s.Sweep(ctx)
-	return err
 }

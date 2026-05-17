@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/bcnelson/pulse/services/api/internal/outbox"
 	"github.com/bcnelson/pulse/services/api/internal/realtime"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
 	"github.com/jackc/pgx/v5"
@@ -113,7 +114,12 @@ func (s *Service) Create(ctx context.Context, in CreateInput) (int64, error) {
 		if err := notifyPostChanged(ctx, tx, id, tagIDs); err != nil {
 			return err
 		}
-		return nil
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+			"source_type": "post",
+			"source_id":   ids.FormatID(id),
+			"actor_id":    ids.FormatID(in.AuthorID),
+			"event":       "created",
+		})
 	})
 	return id, err
 }

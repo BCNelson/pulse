@@ -17,6 +17,11 @@ devenv up
 
 `devenv up` starts PostgreSQL, RustFS (a local S3-compatible server, run via Docker), and the Go API. The API watches its source tree via `air` and restarts on save. It listens on `http://127.0.0.1:8080/graphql`.
 
+PostgreSQL is provisioned with three databases:
+- `pulse` — application data
+- `pulse_dbos` — DBOS workflow state (auto-populated on first worker start)
+- `pulse_conductor` — DBOS Console / Conductor metadata (only used when the console is running)
+
 After the first `devenv up`, populate the workspace from another shell:
 
 ```sh
@@ -62,6 +67,32 @@ After changing it, run `mobile-devtools-build` and `mobile-devtools-validate`.
 The generated DevTools extension assets under
 `packages/pulse_devtools/extension/devtools/build` are intentionally ignored;
 each developer generates them locally before using the extension.
+
+## DBOS Console
+
+Pulse runs background work (notifications, retention sweep) on the [DBOS](https://docs.dbos.dev) Go SDK. The self-hosted DBOS Console is an optional web UI for inspecting workflow runs, cancelling/resuming/restarting them, and watching queue state.
+
+One-time setup:
+
+1. Sign up at https://console.dbos.dev and grab a **free dev license key** from https://console.dbos.dev/settings/license-key.
+2. Create `.envrc.local` (gitignored, sourced by `.envrc`):
+
+   ```sh
+   export DBOS_CONDUCTOR_LICENSE_KEY=ck_...
+   ```
+
+3. `direnv allow` and `devenv up`. The `dbos-conductor` and `dbos-console` processes run alongside Postgres and the API (managed by `process-compose`), each `docker run`'ing the `dbosdev/conductor` and `dbosdev/console` images. Visit http://localhost.
+4. In the local Console, register an app named `pulse-dev` and copy the API key:
+
+   ```sh
+   export DBOS_CONDUCTOR_API_KEY=...
+   ```
+
+5. Restart `devenv up`. The API binary now reports its workflow runs to your local Console.
+
+Without `DBOS_CONDUCTOR_LICENSE_KEY` both processes idle (`sleep infinity`) and the API runs normally — the Console is purely an inspection tool.
+
+Note: the free license is limited to one executor per app. Two-client tests (`mobile` + `mobile-b`) against a single API are fine; running two API processes against one Conductor is not.
 
 ## Environment overrides
 

@@ -40,6 +40,16 @@
     GOOSE_DRIVER = "postgres";
     GOOSE_MIGRATION_DIR = "${config.devenv.root}/db/migrations";
 
+    # DBOS workflow engine. The system DB stores workflow state +
+    # queue + schedule rows; kept separate from the app DB so a schema
+    # change on one side doesn't churn the other. Conductor + Console
+    # come up as processes (dbos-conductor, dbos-console) when
+    # DBOS_CONDUCTOR_LICENSE_KEY is set in .envrc.local; otherwise
+    # those processes idle and the API runs without them.
+    DBOS_SYSTEM_DATABASE_URL = "postgres://pulse:pulse@127.0.0.1:5432/pulse_dbos?sslmode=disable";
+    DBOS_APP_NAME = "pulse";
+    DBOS_CONDUCTOR_URL = "ws://localhost:8090/";
+
     # Local S3-compatible storage (RustFS, runs as a docker process — see
     # processes.rustfs below). Matches the test harness in
     # services/api/internal/pgtest/s3.go so attachments behave the same in
@@ -66,6 +76,20 @@
     initialDatabases = [
       {
         name = "pulse";
+        user = "pulse";
+        pass = "pulse";
+      }
+      {
+        # DBOS workflow checkpoints + queue + schedule state. Auto-
+        # populated by dbos.Launch on first worker start.
+        name = "pulse_dbos";
+        user = "pulse";
+        pass = "pulse";
+      }
+      {
+        # Conductor's own metadata DB (license, registered apps,
+        # operator users). Only used when running the Console.
+        name = "pulse_conductor";
         user = "pulse";
         pass = "pulse";
       }
@@ -109,6 +133,9 @@
     echo "Dropping and recreating public schema in $DATABASE_URL"
     psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
       -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
+    echo "Dropping and recreating dbos schema in $DBOS_SYSTEM_DATABASE_URL"
+    psql "$DBOS_SYSTEM_DATABASE_URL" -v ON_ERROR_STOP=1 \
+      -c 'DROP SCHEMA IF EXISTS dbos CASCADE; DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
     go run ./services/api/cmd/seed
   '';
 
@@ -214,6 +241,50 @@
       rustfs/rustfs:latest
   '';
 
+  # DBOS Conductor — the WebSocket gateway the API connects to. Skipped
+  # if no license key is set, so `devenv up` still works for operators
+  # who don't need the dashboard. Same docker-as-host-prereq pattern as
+  # RustFS above. --network host lets it reach the devenv Postgres at
+  # 127.0.0.1:5432 without per-container DNS plumbing.
+  processes.dbos-conductor = {
+    exec = ''
+      if [ -z "''${DBOS_CONDUCTOR_LICENSE_KEY:-}" ]; then
+        echo "dbos-conductor: DBOS_CONDUCTOR_LICENSE_KEY unset — skipping"
+        echo "  (set it in .envrc.local to enable; see https://console.dbos.dev/settings/license-key)"
+        sleep infinity
+      fi
+      docker rm -f pulse-conductor >/dev/null 2>&1 || true
+      exec docker run --rm --name pulse-conductor \
+        --network host \
+        -e DBOS__CONDUCTOR_DB_URL=postgres://pulse:pulse@127.0.0.1:5432/pulse_conductor?sslmode=disable \
+        -e DBOS_CONDUCTOR_LICENSE_KEY="$DBOS_CONDUCTOR_LICENSE_KEY" \
+        dbosdev/conductor:latest
+    '';
+    process-compose.depends_on = {
+      postgres.condition = "process_healthy";
+    };
+  };
+
+  # DBOS Console — the web UI on http://localhost. Talks to the
+  # conductor over the local websocket gateway.
+  processes.dbos-console = {
+    exec = ''
+      if [ -z "''${DBOS_CONDUCTOR_LICENSE_KEY:-}" ]; then
+        echo "dbos-console: DBOS_CONDUCTOR_LICENSE_KEY unset — skipping"
+        sleep infinity
+      fi
+      docker rm -f pulse-dbos-console >/dev/null 2>&1 || true
+      exec docker run --rm --name pulse-dbos-console \
+        --network host \
+        -e DBOS_CONDUCTOR_URL=ws://127.0.0.1:8090/ \
+        -e DBOS_CONSOLE_PORT=80 \
+        dbosdev/console:latest
+    '';
+    process-compose.depends_on = {
+      dbos-conductor.condition = "process_started";
+    };
+  };
+
   enterShell = ''
     echo "Pulse dev shell"
     echo "Go $(go version | cut -d' ' -f3)"
@@ -228,6 +299,8 @@
     echo "  mobile-devtools-validate  # analyze and validate Pulse DevTools extension"
     echo "  dbshell           # psql"
     echo "  migrate ...       # goose passthrough (up, down, create NAME sql)"
+    echo "                    # DBOS Console + Conductor start with devenv up if"
+    echo "                    # DBOS_CONDUCTOR_LICENSE_KEY is set in .envrc.local"
   '';
 
   enterTest = ''

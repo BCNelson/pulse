@@ -1,16 +1,16 @@
-// Package notification owns the inbox table, the fan-out worker, and the
+// Package notification owns the inbox table, the fan-out steps, and the
 // tag-typed-field registry that decides who hears about which event.
 //
 // Architecture: every relevant write (post create, comment create, task
-// create/assign, message create) enqueues a `notification.fanout` job in
-// the same transaction. This package's worker handler resolves recipients
-// — by tag-typed-field rules, tag subscriptions, per-tag urgency overrides
-// — writes notifications rows, and emits `notif.<principal_id>` NOTIFY
-// envelopes that the realtime dispatcher fans out to subscribed clients.
+// create/assign, message create) enqueues a `notification.fanout` row in
+// the dbos_outbox table within the same transaction. The DBOS workflow
+// in internal/workflows runs ResolveRecipients then WriteAndNotify as
+// durable steps; each step is checkpointed so a crash mid-fanout
+// resumes from the last completed step on restart.
 //
 // Decoupling enqueue from delivery means a hot post in a widely-subscribed
 // tag doesn't block the request path on N inserts; the worker can also be
-// scaled horizontally if v1 grows past one instance.
+// scaled horizontally.
 package notification
 
 import (
@@ -44,8 +44,10 @@ const (
 	UrgencyLow    = "low"
 )
 
-// FanoutPayload is the JSON encoded into jobs.payload for a fan-out job.
-// Producers fill it in inside the same transaction as the source write.
+// FanoutPayload is the JSON encoded into dbos_outbox.input for a fan-out
+// row. Producers fill it in inside the same transaction as the source
+// write; the DBOS workflow decodes it and runs ResolveRecipients +
+// WriteAndNotify as steps.
 type FanoutPayload struct {
 	SourceType  string  `json:"source_type"`            // 'post','comment','task','message'
 	SourceID    string  `json:"source_id"`              // uuid of the source
@@ -53,6 +55,10 @@ type FanoutPayload struct {
 	Event       string  `json:"event"`                  // 'created','assigned','mentioned','sent', etc.
 	RecipientID *string `json:"recipient_id,omitempty"` // optional: pre-resolved single recipient
 }
+
+// FanoutWorkflowName is the workflow_name written to dbos_outbox for
+// notification fan-out and the key the DBOS dispatcher routes on.
+const FanoutWorkflowName = "notification.fanout"
 
 // Querier matches *pgxpool.Pool and pgx.Tx.
 type Querier interface {
@@ -173,35 +179,25 @@ func (s *Service) Get(ctx context.Context, id int64) (*Notification, error) {
 
 var ErrNotFound = errors.New("notification: not found")
 
-// Handler is the registered worker handler for "notification.fanout"
-// jobs. Wire it into the Registry at startup:
-//
-//	registry.Register("notification.fanout", svc.Handler)
-func (s *Service) Handler(ctx context.Context, raw json.RawMessage) error {
-	var p FanoutPayload
-	if err := json.Unmarshal(raw, &p); err != nil {
-		return fmt.Errorf("unmarshal fanout payload: %w", err)
-	}
-	srcID, _, err := ids.ParseAny(p.SourceID)
+// ParseFanoutIDs decodes the typed source and actor IDs from p. Kept on
+// the Service for symmetry with the rest of the public surface and so the
+// DBOS workflow can validate inputs once before kicking off steps.
+func (s *Service) ParseFanoutIDs(p FanoutPayload) (srcID, actorID int64, err error) {
+	srcID, _, err = ids.ParseAny(p.SourceID)
 	if err != nil {
-		return fmt.Errorf("source_id: %w", err)
+		return 0, 0, fmt.Errorf("source_id: %w", err)
 	}
-	actorID, err := ids.ParseAs(ids.KindUser, p.ActorID)
+	actorID, err = ids.ParseAs(ids.KindUser, p.ActorID)
 	if err != nil {
-		return fmt.Errorf("actor_id: %w", err)
+		return 0, 0, fmt.Errorf("actor_id: %w", err)
 	}
-
-	recipients, err := s.resolveRecipients(ctx, p, srcID, actorID)
-	if err != nil {
-		return fmt.Errorf("resolve recipients: %w", err)
-	}
-
-	return s.writeAndNotify(ctx, p.SourceType, srcID, recipients)
+	return srcID, actorID, nil
 }
 
-// resolveRecipients dispatches to the source-type-specific resolver. Add
-// new sources here; the rest of the fan-out is generic.
-func (s *Service) resolveRecipients(ctx context.Context, p FanoutPayload, srcID, actorID int64) ([]Recipient, error) {
+// ResolveRecipients dispatches to the source-type-specific resolver. Add
+// new sources here; the rest of the fan-out is generic. Pure read — safe
+// to run as a DBOS step.
+func (s *Service) ResolveRecipients(ctx context.Context, p FanoutPayload, srcID, actorID int64) ([]Recipient, error) {
 	switch p.SourceType {
 	case "task":
 		return s.taskRecipients(ctx, p, srcID, actorID)
@@ -583,11 +579,12 @@ func (s *Service) subscriptionDecision(ctx context.Context, principal int64, sou
 	return urgency, &tagID
 }
 
-// writeAndNotify inserts notifications rows and emits one
+// WriteAndNotify inserts notifications rows and emits one
 // notif.<principal_id> NOTIFY per recipient. Insert and NOTIFY happen in
 // the same transaction so a recipient that observes the NOTIFY can read
 // the row. After commit, high-urgency notifications fan out to push.
-func (s *Service) writeAndNotify(ctx context.Context, sourceType string, sourceID int64, recipients []Recipient) error {
+// Designed to be invoked as a DBOS step.
+func (s *Service) WriteAndNotify(ctx context.Context, sourceType string, sourceID int64, recipients []Recipient) error {
 	if len(recipients) == 0 {
 		return nil
 	}

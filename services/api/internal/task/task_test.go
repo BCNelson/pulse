@@ -56,17 +56,17 @@ func TestCreateGetAndEditRoundTrip(t *testing.T) {
 		t.Errorf("watchers: got %v want [%d]", watchers, creator)
 	}
 
-	// Create enqueues a notification.fanout job in the same tx. Confirm
-	// the row landed — proves the cross-package job.Enqueue wiring works
-	// without booting a worker.
-	var jobs int
+	// Create enqueues a notification.fanout row in dbos_outbox in the same
+	// tx. Confirm the row landed — proves the cross-package outbox.Enqueue
+	// wiring works without booting a worker.
+	var enqueued int
 	if err := pool.QueryRow(ctx,
-		`SELECT count(*) FROM jobs WHERE kind = 'notification.fanout'`).
-		Scan(&jobs); err != nil {
-		t.Fatalf("count jobs: %v", err)
+		`SELECT count(*) FROM dbos_outbox WHERE workflow_name = 'notification.fanout'`).
+		Scan(&enqueued); err != nil {
+		t.Fatalf("count outbox: %v", err)
 	}
-	if jobs != 1 {
-		t.Errorf("expected 1 notification.fanout job after Create, got %d", jobs)
+	if enqueued != 1 {
+		t.Errorf("expected 1 notification.fanout outbox row after Create, got %d", enqueued)
 	}
 
 	newTitle := "Investigate flake (urgent)"
@@ -139,16 +139,16 @@ func TestAssignIsIdempotent(t *testing.T) {
 		t.Fatalf("assign 2: %v", err)
 	}
 
-	var assignJobs int
+	var assignEnqueues int
 	if err := pool.QueryRow(ctx, `
-        SELECT count(*) FROM jobs
-        WHERE kind = 'notification.fanout'
-          AND payload->>'event' = 'assigned'
-    `).Scan(&assignJobs); err != nil {
-		t.Fatalf("count assigned jobs: %v", err)
+        SELECT count(*) FROM dbos_outbox
+        WHERE workflow_name = 'notification.fanout'
+          AND input->>'event' = 'assigned'
+    `).Scan(&assignEnqueues); err != nil {
+		t.Fatalf("count assigned outbox rows: %v", err)
 	}
-	if assignJobs != 1 {
-		t.Errorf("expected 1 'assigned' job after duplicate Assign, got %d", assignJobs)
+	if assignEnqueues != 1 {
+		t.Errorf("expected 1 'assigned' outbox row after duplicate Assign, got %d", assignEnqueues)
 	}
 
 	got, err := svc.Assignees(ctx, id)

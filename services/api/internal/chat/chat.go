@@ -15,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/bcnelson/pulse/services/api/internal/outbox"
 	"github.com/bcnelson/pulse/services/api/internal/post"
 	"github.com/bcnelson/pulse/services/api/internal/realtime"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
@@ -308,7 +309,12 @@ func (s *Service) SendMessage(ctx context.Context, in SendInput) (int64, error) 
 		if _, err := tx.Exec(ctx, sql, args...); err != nil {
 			return fmt.Errorf("notify: %w", err)
 		}
-		return nil
+		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
+			"source_type": "message",
+			"source_id":   ids.FormatID(id),
+			"actor_id":    ids.FormatID(in.AuthorID),
+			"event":       "sent",
+		})
 	})
 	return id, err
 }
