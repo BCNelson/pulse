@@ -33,11 +33,10 @@ func TestM4_5BootstrapToFeed(t *testing.T) {
 	ctx := context.Background()
 
 	res, err := bootstrap.Run(ctx, pool, bootstrap.Input{
-		Email:       "founder@example.com",
-		DisplayName: "Founder",
-		Password:    "founder-pw-123",
-		OrgSlug:     "org",
-		OrgName:     "Org",
+		Email:         "founder@example.com",
+		DisplayName:   "Founder",
+		Password:      "founder-pw-123",
+		WorkspaceName: "Acme",
 	})
 	if err != nil {
 		t.Fatalf("bootstrap: %v", err)
@@ -75,7 +74,7 @@ func TestM4_5BootstrapToFeed(t *testing.T) {
 		resp := gqlPost(t, ts.URL, tok, `
             mutation($t:ID!, $title:String!) {
               createPost(input:{ title:$title, body:"sample body", tags:[{tagId:$t}] }) { id }
-            }`, map[string]any{"t": ids.FormatID(res.OrgTagID), "title": "post-" + string(rune('A'+i))})
+            }`, map[string]any{"t": ids.FormatID(res.RootTagID), "title": "post-" + string(rune('A'+i))})
 		assertNoErrors(t, resp)
 	}
 
@@ -87,7 +86,7 @@ func TestM4_5BootstrapToFeed(t *testing.T) {
               edges { node { title author { displayName } reactions { emoji } tags { tag { slug } } } }
             }
           }
-        }`, map[string]any{"t": ids.FormatID(res.OrgTagID)})
+        }`, map[string]any{"t": ids.FormatID(res.RootTagID)})
 	assertNoErrors(t, resp)
 
 	edges := resp.path("data", "tag", "posts", "edges").([]any)

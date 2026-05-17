@@ -48,6 +48,7 @@ import (
 	pulsetag "github.com/bcnelson/pulse/services/api/internal/tag"
 	pulsetask "github.com/bcnelson/pulse/services/api/internal/task"
 	pulseworkflows "github.com/bcnelson/pulse/services/api/internal/workflows"
+	pulseworkspace "github.com/bcnelson/pulse/services/api/internal/workspace"
 )
 
 const (
@@ -197,6 +198,7 @@ func runAPIServer(ctx context.Context, cfg appConfig, logger *slog.Logger, pool 
 		Push:          pushSvc,
 		Attachments:   attachmentSvc,
 		Realtime:      dispatcher,
+		Workspaces:    &pulseworkspace.Service{DB: pool, Perm: permSvc},
 	}
 
 	srv := handler.New(pulsegraphql.NewExecutableSchema(pulsegraphql.Config{

@@ -19,7 +19,7 @@ func TestRedactPrincipalSanitizesContent(t *testing.T) {
 
 	res, err := bootstrap.Run(ctx, pool, bootstrap.Input{
 		Email: "admin@example.com", DisplayName: "Admin", Password: "pw-1234",
-		OrgSlug: "org", OrgName: "Org",
+		WorkspaceName: "Acme",
 	})
 	if err != nil {
 		t.Fatalf("bootstrap: %v", err)
@@ -47,7 +47,7 @@ func TestRedactPrincipalSanitizesContent(t *testing.T) {
 	}
 	if _, err := pool.Exec(ctx,
 		`INSERT INTO post_tags (post_id, tag_id) VALUES ($1, $2)`,
-		postID, res.OrgTagID); err != nil {
+		postID, res.RootTagID); err != nil {
 		t.Fatalf("post_tag: %v", err)
 	}
 

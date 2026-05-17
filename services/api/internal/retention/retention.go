@@ -44,10 +44,16 @@ type SweepResult struct {
 // retention window and DELETE them. Cascading FKs handle their own
 // dependents (post_tags, comment_mentions, etc.) so the per-table
 // DELETEs are simple.
+//
+// Multi-workspace note: the sweep uses the MINIMUM retention window
+// across all workspaces, which is conservative — every workspace's
+// promise is honored (we never keep deleted content longer than that
+// workspace asked). A future iteration may sweep per-workspace if any
+// workspace wants longer retention than the global minimum allows.
 func (s *Service) Sweep(ctx context.Context) (*SweepResult, error) {
 	var window int
 	if err := s.DB.QueryRow(ctx,
-		`SELECT retention_window_days FROM workspace_config WHERE id = 1`).
+		`SELECT COALESCE(MIN(retention_window_days), 365) FROM workspace_config`).
 		Scan(&window); err != nil {
 		return nil, fmt.Errorf("load retention window: %w", err)
 	}

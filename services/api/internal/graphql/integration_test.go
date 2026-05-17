@@ -20,6 +20,7 @@ import (
 	"github.com/bcnelson/pulse/services/api/internal/perm"
 	"github.com/bcnelson/pulse/services/api/internal/pgtest"
 	"github.com/bcnelson/pulse/services/api/internal/tag"
+	"github.com/bcnelson/pulse/services/api/internal/workspace"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
 )
 
@@ -35,9 +36,9 @@ func TestM1EndToEnd(t *testing.T) {
 	// Bootstrap: alice with password, an org root tag, alice owns it.
 	alice := mustSeedUser(t, pool, authSvc, "alice@example.com", "Alice", "swordfish-1234")
 	rootID, err := tagSvc.Create(context.Background(), tag.CreateInput{
-		Slug:        "org",
-		DisplayName: "Org",
-		RootKind:    tag.RootKindOrg,
+		Slug:        "workspace",
+		DisplayName: "Workspace",
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("seed root tag: %v", err)
@@ -127,12 +128,14 @@ func TestM1EndToEnd(t *testing.T) {
 // --- harness ---
 
 func buildServer(pool *pgxpool.Pool, authSvc *auth.Service) http.Handler {
+	permSvc := &perm.Service{DB: pool}
 	resolver := &pulsegraphql.Resolver{
-		DB:    pool,
-		Auth:  authSvc,
-		Perm:  &perm.Service{DB: pool},
-		Tags:  &tag.Service{DB: pool},
-		Audit: &audit.Service{DB: pool},
+		DB:         pool,
+		Auth:       authSvc,
+		Perm:       permSvc,
+		Tags:       &tag.Service{DB: pool},
+		Audit:      &audit.Service{DB: pool},
+		Workspaces: &workspace.Service{DB: pool, Perm: permSvc},
 	}
 	srv := handler.New(pulsegraphql.NewExecutableSchema(pulsegraphql.Config{Resolvers: resolver}))
 	srv.AddTransport(transport.POST{})

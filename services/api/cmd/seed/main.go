@@ -1,13 +1,13 @@
 // Seed CLI: produces a populated demo workspace for local development.
 // Idempotent — re-running is a no-op once the demo set is in place. Pass
-// -fresh to delete the demo data first (admin and the org root tag are
+// -fresh to delete the demo data first (admin and the workspace root tag are
 // preserved). Run after `devenv up` has booted Postgres; the CLI applies
 // migrations itself, so it works against an empty database too.
 //
 // Bootstrap admin: admin@pulse.dev / pulse-dev (override via PULSE_BOOTSTRAP_*).
 // Demo users: alice@pulse.dev, bob@pulse.dev, charlie@pulse.dev, plus generated
 // teammates (password "pulse-dev").
-// Demo tags: engineering, product, plus a generated catalog under the org root.
+// Demo tags: engineering, product, plus a generated catalog under the workspace root.
 // Demo posts + comments: hand-authored threads plus hundreds of generated posts
 // with varied comment counts and a few high-volume threads.
 //
@@ -45,14 +45,13 @@ import (
 )
 
 const (
-	demoPassword       = "pulse-dev"
-	demoEmailDomain    = "@pulse.dev"
-	defaultAdminEmail  = "admin@pulse.dev"
-	defaultAdminName   = "Admin"
-	defaultOrgSlug     = "org"
-	defaultOrgName     = "Org"
-	demoAttachmentKey  = "demo/welcome.txt"
-	demoAttachmentMime = "text/plain"
+	demoPassword         = "pulse-dev"
+	demoEmailDomain      = "@pulse.dev"
+	defaultAdminEmail    = "admin@pulse.dev"
+	defaultAdminName     = "Admin"
+	defaultWorkspaceName = "Demo Workspace"
+	demoAttachmentKey    = "demo/welcome.txt"
+	demoAttachmentMime   = "text/plain"
 )
 
 var demoAttachmentBody = []byte("Welcome to Pulse!\n")
@@ -73,7 +72,7 @@ var demoUsers = buildDemoUsers()
 type demoTag struct {
 	Slug        string
 	DisplayName string
-	// ParentSlug nests this tag below another demo tag. Empty means org root.
+	// ParentSlug nests this tag below another demo tag. Empty means workspace root.
 	ParentSlug string
 	// Members is the demo users granted contributor on this tag.
 	Members []string
@@ -111,17 +110,17 @@ var baseDemoPosts = []demoPost{
 		TagSlug: "engineering",
 		Author:  "alice@pulse.dev",
 		Title:   "Welcome to Pulse Engineering",
-		Body:    "This is a seeded post under [#org/engineering](pulse-tag:org/engineering). [@bob](pulse-user:bob), [@charlie](pulse-user:charlie) — use it to poke at posts, comments, reactions.",
+		Body:    "This is a seeded post under [#engineering](pulse-tag:engineering). [@bob](pulse-user:bob), [@charlie](pulse-user:charlie) — use it to poke at posts, comments, reactions.",
 		Comments: []demoComment{
 			{Author: "bob@pulse.dev", Body: "Hello from Bob! Thanks for the heads up, [@alice](pulse-user:alice)."},
-			{Author: defaultAdminEmail, Body: "Looks good — let's iterate. Should we cross-post to [#org/product](pulse-tag:org/product)?"},
+			{Author: defaultAdminEmail, Body: "Looks good — let's iterate. Should we cross-post to [#product](pulse-tag:product)?"},
 		},
 	},
 	{
 		TagSlug: "product",
 		Author:  "charlie@pulse.dev",
 		Title:   "Roadmap discussion",
-		Body:    "Drafting Q3 themes here under [#org/product](pulse-tag:org/product). [@alice](pulse-user:alice), [@bob](pulse-user:bob) — replies welcome.",
+		Body:    "Drafting Q3 themes here under [#product](pulse-tag:product). [@alice](pulse-user:alice), [@bob](pulse-user:bob) — replies welcome.",
 		Comments: []demoComment{
 			{Author: "bob@pulse.dev", Body: "Could we link the spec doc? Also looping in [@admin](pulse-user:admin)."},
 		},
@@ -151,7 +150,7 @@ var baseDemoPosts = []demoPost{
 			{Key: "A7", ParentKey: "A6", Author: "bob@pulse.dev", Body: "Should we alert if either crosses a threshold?"},
 			{Key: "A8", ParentKey: "A7", Author: "charlie@pulse.dev", Body: "Yes. Page on-call if p99 > 2s for 5 min."},
 			{Key: "A9", ParentKey: "A8", Author: "alice@pulse.dev", Body: "Add a separate alert for sustained 5xx > 1%."},
-			{Key: "A10", ParentKey: "A9", Author: "bob@pulse.dev", Body: "Will do. Both fire to the [#org/engineering](pulse-tag:org/engineering) on-call room."},
+			{Key: "A10", ParentKey: "A9", Author: "bob@pulse.dev", Body: "Will do. Both fire to the [#engineering](pulse-tag:engineering) on-call room."},
 			{Key: "A11", ParentKey: "A10", Author: "charlie@pulse.dev", Body: "Great — let's ship it Monday."},
 
 			// Off-spine at A (depth 0): nested two deep.
@@ -312,7 +311,7 @@ func userMentionMarkdown(email string) string {
 }
 
 // demoTagSlugPath returns the full root-to-leaf slug path for a demo tag,
-// joined by "/" and prefixed with the org root slug. Used for inline
+// joined by "/" and prefixed with the workspace root slug (now stripped). Used for inline
 // [#path](pulse-tag:path) references in generated content.
 func demoTagSlugPath(slug string) string {
 	segments := []string{slug}
@@ -331,7 +330,7 @@ func demoTagSlugPath(slug string) string {
 		segments = append([]string{parent}, segments...)
 		cursor = parent
 	}
-	return defaultOrgSlug + "/" + strings.Join(segments, "/")
+	return strings.Join(segments, "/")
 }
 
 // tagRefMarkdown builds the canonical [#path](pulse-tag:path) form.
@@ -685,7 +684,7 @@ func titleCase(s string) string {
 }
 
 func main() {
-	fresh := flag.Bool("fresh", false, "delete demo data (users/tags/posts/comments/attachments) before seeding; admin and org root are preserved")
+	fresh := flag.Bool("fresh", false, "delete demo data (users/tags/posts/comments/attachments) before seeding; admin and workspace root are preserved")
 	flag.Parse()
 
 	cfg := configFromEnv()
@@ -703,11 +702,10 @@ func main() {
 	// Bootstrap admin first so the seed has an authoritative user to attribute
 	// audit/posts to. Idempotent: skipped if any active user already exists.
 	bootRes, err := bootstrap.Run(ctx, pool, bootstrap.Input{
-		Email:       cfg.adminEmail,
-		DisplayName: cfg.adminName,
-		Password:    cfg.adminPassword,
-		OrgSlug:     cfg.orgSlug,
-		OrgName:     cfg.orgName,
+		Email:         cfg.adminEmail,
+		DisplayName:   cfg.adminName,
+		Password:      cfg.adminPassword,
+		WorkspaceName: cfg.workspaceName,
 	})
 	if err != nil {
 		fail("bootstrap: %v", err)
@@ -715,12 +713,13 @@ func main() {
 	if bootRes.AlreadyDone {
 		fmt.Println("seed: admin already present, skipping bootstrap")
 	} else {
-		fmt.Printf("seed: created admin %s and org tag %s\n", ids.FormatID(bootRes.PrincipalID), ids.FormatID(bootRes.OrgTagID))
+		fmt.Printf("seed: created admin %s, workspace %s, root tag %s\n",
+			ids.FormatID(bootRes.PrincipalID), ids.FormatID(bootRes.WorkspaceID), ids.FormatID(bootRes.RootTagID))
 	}
 
-	adminID, orgTagID, err := lookupAdminAndOrg(ctx, pool, cfg.adminEmail)
+	adminID, workspaceRootID, err := lookupAdminAndOrg(ctx, pool, cfg.adminEmail)
 	if err != nil {
-		fail("lookup admin/org: %v", err)
+		fail("lookup admin/workspace: %v", err)
 	}
 
 	if *fresh {
@@ -737,7 +736,7 @@ func main() {
 	if err := ensureUserTagRoots(ctx, pool, adminID, users); err != nil {
 		fail("seed user tag roots: %v", err)
 	}
-	tags, err := ensureDemoTags(ctx, pool, orgTagID, users)
+	tags, err := ensureDemoTags(ctx, pool, workspaceRootID, users)
 	if err != nil {
 		fail("seed tags: %v", err)
 	}
@@ -769,8 +768,7 @@ type seedConfig struct {
 	adminEmail    string
 	adminName     string
 	adminPassword string
-	orgSlug       string
-	orgName       string
+	workspaceName string
 
 	s3Endpoint  string
 	s3Region    string
@@ -792,8 +790,7 @@ func configFromEnv() seedConfig {
 		adminEmail:    envOr("PULSE_BOOTSTRAP_EMAIL", defaultAdminEmail),
 		adminName:     envOr("PULSE_BOOTSTRAP_NAME", defaultAdminName),
 		adminPassword: envOr("PULSE_BOOTSTRAP_PASSWORD", demoPassword),
-		orgSlug:       envOr("PULSE_BOOTSTRAP_ORG_SLUG", defaultOrgSlug),
-		orgName:       envOr("PULSE_BOOTSTRAP_ORG_NAME", defaultOrgName),
+		workspaceName: envOr("PULSE_BOOTSTRAP_WORKSPACE_NAME", defaultWorkspaceName),
 
 		s3Endpoint:  envOr("S3_ENDPOINT", ""),
 		s3Region:    envOr("S3_REGION", "us-east-1"),
@@ -806,6 +803,9 @@ func configFromEnv() seedConfig {
 
 // ---------- domain seeding ----------
 
+// lookupAdminAndOrg returns the admin principal id and the workspace
+// root tag id for the seed's default workspace. The seed creates content
+// inside this workspace; multi-workspace demo content lives elsewhere.
 func lookupAdminAndOrg(ctx context.Context, pool *pgxpool.Pool, adminEmail string) (int64, int64, error) {
 	var adminID int64
 	if err := pool.QueryRow(ctx,
@@ -813,13 +813,13 @@ func lookupAdminAndOrg(ctx context.Context, pool *pgxpool.Pool, adminEmail strin
 		Scan(&adminID); err != nil {
 		return int64(0), int64(0), fmt.Errorf("find admin %q: %w", adminEmail, err)
 	}
-	var orgID int64
+	var rootID int64
 	if err := pool.QueryRow(ctx,
-		`SELECT id FROM tags WHERE parent_id IS NULL AND root_kind = 'org' ORDER BY created_at LIMIT 1`).
-		Scan(&orgID); err != nil {
-		return int64(0), int64(0), fmt.Errorf("find org root: %w", err)
+		`SELECT id FROM tags WHERE parent_id IS NULL AND root_kind = 'workspace' ORDER BY created_at LIMIT 1`).
+		Scan(&rootID); err != nil {
+		return int64(0), int64(0), fmt.Errorf("find workspace root: %w", err)
 	}
-	return adminID, orgID, nil
+	return adminID, rootID, nil
 }
 
 // ensureDemoUsers creates the demo users that are missing and returns the
@@ -985,12 +985,12 @@ func createUser(ctx context.Context, pool *pgxpool.Pool, u demoUser, hash string
 
 // ensureDemoTags creates the demo sub-tags (under org root) if missing and
 // returns the slug->id map. Member grants are inserted idempotently.
-func ensureDemoTags(ctx context.Context, pool *pgxpool.Pool, orgTagID int64, users map[string]int64) (map[string]int64, error) {
+func ensureDemoTags(ctx context.Context, pool *pgxpool.Pool, workspaceRootID int64, users map[string]int64) (map[string]int64, error) {
 	tagSvc := &tag.Service{DB: pool}
 	out := map[string]int64{}
 	for _, t := range demoTags {
-		parentID := orgTagID
-		parentLabel := "org"
+		parentID := workspaceRootID
+		parentLabel := "<workspace>"
 		if t.ParentSlug != "" {
 			id, ok := out[t.ParentSlug]
 			if !ok {
@@ -1009,7 +1009,7 @@ func ensureDemoTags(ctx context.Context, pool *pgxpool.Pool, orgTagID int64, use
 				ParentID:    &parentID,
 				Slug:        t.Slug,
 				DisplayName: t.DisplayName,
-				RootKind:    tag.RootKindOrg,
+				RootKind:    tag.RootKindWorkspace,
 			})
 			if err != nil {
 				return nil, fmt.Errorf("create tag %s: %w", t.Slug, err)
@@ -1167,10 +1167,10 @@ var demoChatRooms = []demoChatRoom{
 		TagSlug:      "engineering",
 		Participants: []string{"alice@pulse.dev", "bob@pulse.dev", defaultAdminEmail},
 		Messages: []demoMessage{
-			{Author: "alice@pulse.dev", Body: "morning [@bob](pulse-user:bob), did the [#org/engineering](pulse-tag:org/engineering) deploy land?"},
+			{Author: "alice@pulse.dev", Body: "morning [@bob](pulse-user:bob), did the [#engineering](pulse-tag:engineering) deploy land?"},
 			{Author: "bob@pulse.dev", Body: "[@alice](pulse-user:alice) yes — pushed at 9:12. holding rollout until [@admin](pulse-user:admin) green-lights the cutover."},
-			{Author: defaultAdminEmail, Body: "thumbs up. [@alice](pulse-user:alice) [@bob](pulse-user:bob) — please file a follow-up in [#org/engineering](pulse-tag:org/engineering) once metrics settle."},
-			{Author: "alice@pulse.dev", Body: "will do. [@charlie](pulse-user:charlie) might want eyes on the [#org/product](pulse-tag:org/product) thread too."},
+			{Author: defaultAdminEmail, Body: "thumbs up. [@alice](pulse-user:alice) [@bob](pulse-user:bob) — please file a follow-up in [#engineering](pulse-tag:engineering) once metrics settle."},
+			{Author: "alice@pulse.dev", Body: "will do. [@charlie](pulse-user:charlie) might want eyes on the [#product](pulse-tag:product) thread too."},
 			{Author: "bob@pulse.dev", Body: "looping in [@charlie](pulse-user:charlie) now."},
 		},
 	},
@@ -1181,7 +1181,7 @@ var demoChatRooms = []demoChatRoom{
 		Messages: []demoMessage{
 			{Author: "alice@pulse.dev", Body: "hey [@bob](pulse-user:bob) — got a sec to look at the retry logic?"},
 			{Author: "bob@pulse.dev", Body: "yep. send the PR, [@alice](pulse-user:alice)."},
-			{Author: "alice@pulse.dev", Body: "linked in the [#org/engineering](pulse-tag:org/engineering) thread. ping if anything looks off."},
+			{Author: "alice@pulse.dev", Body: "linked in the [#engineering](pulse-tag:engineering) thread. ping if anything looks off."},
 			{Author: "bob@pulse.dev", Body: "reading now."},
 		},
 	},

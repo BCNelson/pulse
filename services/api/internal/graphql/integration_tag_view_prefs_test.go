@@ -30,7 +30,7 @@ func TestTagFeedSettingsAndDescendantPosts(t *testing.T) {
 
 	tags := &tag.Service{DB: pool}
 	rootID, err := tags.Create(context.Background(), tag.CreateInput{
-		Slug: "org", DisplayName: "Org", RootKind: tag.RootKindOrg,
+		Slug: "workspace", DisplayName: "Workspace", RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root: %v", err)

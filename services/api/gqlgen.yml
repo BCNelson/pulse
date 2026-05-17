@@ -47,6 +47,14 @@ models:
         resolver: true
       myFeedSettings:
         resolver: true
+      workspace:
+        resolver: true
+  Workspace:
+    fields:
+      members:
+        resolver: true
+      myAccess:
+        resolver: true
   Post:
     fields:
       comments:
@@ -72,4 +80,8 @@ models:
   User:
     fields:
       recentPosts:
+        resolver: true
+      workspaces:
+        resolver: true
+      isServerOwner:
         resolver: true

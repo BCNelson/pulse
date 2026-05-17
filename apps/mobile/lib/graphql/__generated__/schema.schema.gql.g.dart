@@ -6,13 +6,13 @@ part of 'schema.schema.gql.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const GTagRootKind _$gTagRootKindORG = const GTagRootKind._('ORG');
+const GTagRootKind _$gTagRootKindWORKSPACE = const GTagRootKind._('WORKSPACE');
 const GTagRootKind _$gTagRootKindUSER = const GTagRootKind._('USER');
 
 GTagRootKind _$gTagRootKindValueOf(String name) {
   switch (name) {
-    case 'ORG':
-      return _$gTagRootKindORG;
+    case 'WORKSPACE':
+      return _$gTagRootKindWORKSPACE;
     case 'USER':
       return _$gTagRootKindUSER;
     default:
@@ -22,7 +22,7 @@ GTagRootKind _$gTagRootKindValueOf(String name) {
 
 final BuiltSet<GTagRootKind> _$gTagRootKindValues =
     BuiltSet<GTagRootKind>(const <GTagRootKind>[
-  _$gTagRootKindORG,
+  _$gTagRootKindWORKSPACE,
   _$gTagRootKindUSER,
 ]);
 
@@ -379,6 +379,12 @@ Serializer<GNotificationFilter> _$gNotificationFilterSerializer =
 Serializer<GIssueAttachmentUploadInput>
     _$gIssueAttachmentUploadInputSerializer =
     _$GIssueAttachmentUploadInputSerializer();
+Serializer<GCreateWorkspaceInput> _$gCreateWorkspaceInputSerializer =
+    _$GCreateWorkspaceInputSerializer();
+Serializer<GUpdateWorkspaceInput> _$gUpdateWorkspaceInputSerializer =
+    _$GUpdateWorkspaceInputSerializer();
+Serializer<GWorkspaceMembershipInput> _$gWorkspaceMembershipInputSerializer =
+    _$GWorkspaceMembershipInputSerializer();
 Serializer<GCreateTagInput> _$gCreateTagInputSerializer =
     _$GCreateTagInputSerializer();
 Serializer<GGrantTagInput> _$gGrantTagInputSerializer =
@@ -817,6 +823,171 @@ class _$GIssueAttachmentUploadInputSerializer
         case 'sizeBytes':
           result.sizeBytes = serializers.deserialize(value,
               specifiedType: const FullType(int))! as int;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateWorkspaceInputSerializer
+    implements StructuredSerializer<GCreateWorkspaceInput> {
+  @override
+  final Iterable<Type> types = const [
+    GCreateWorkspaceInput,
+    _$GCreateWorkspaceInput
+  ];
+  @override
+  final String wireName = 'GCreateWorkspaceInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GCreateWorkspaceInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateWorkspaceInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateWorkspaceInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GUpdateWorkspaceInputSerializer
+    implements StructuredSerializer<GUpdateWorkspaceInput> {
+  @override
+  final Iterable<Type> types = const [
+    GUpdateWorkspaceInput,
+    _$GUpdateWorkspaceInput
+  ];
+  @override
+  final String wireName = 'GUpdateWorkspaceInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GUpdateWorkspaceInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.displayName;
+    if (value != null) {
+      result
+        ..add('displayName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.retentionWindowDays;
+    if (value != null) {
+      result
+        ..add('retentionWindowDays')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    return result;
+  }
+
+  @override
+  GUpdateWorkspaceInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GUpdateWorkspaceInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'retentionWindowDays':
+          result.retentionWindowDays = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GWorkspaceMembershipInputSerializer
+    implements StructuredSerializer<GWorkspaceMembershipInput> {
+  @override
+  final Iterable<Type> types = const [
+    GWorkspaceMembershipInput,
+    _$GWorkspaceMembershipInput
+  ];
+  @override
+  final String wireName = 'GWorkspaceMembershipInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GWorkspaceMembershipInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'workspaceId',
+      serializers.serialize(object.workspaceId,
+          specifiedType: const FullType(String)),
+      'principalId',
+      serializers.serialize(object.principalId,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GWorkspaceMembershipInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GWorkspaceMembershipInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'workspaceId':
+          result.workspaceId = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'principalId':
+          result.principalId = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
           break;
       }
     }
@@ -2182,6 +2353,297 @@ class GIssueAttachmentUploadInputBuilder
               mimeType, r'GIssueAttachmentUploadInput', 'mimeType'),
           sizeBytes: BuiltValueNullFieldError.checkNotNull(
               sizeBytes, r'GIssueAttachmentUploadInput', 'sizeBytes'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateWorkspaceInput extends GCreateWorkspaceInput {
+  @override
+  final String displayName;
+
+  factory _$GCreateWorkspaceInput(
+          [void Function(GCreateWorkspaceInputBuilder)? updates]) =>
+      (GCreateWorkspaceInputBuilder()..update(updates))._build();
+
+  _$GCreateWorkspaceInput._({required this.displayName}) : super._();
+  @override
+  GCreateWorkspaceInput rebuild(
+          void Function(GCreateWorkspaceInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateWorkspaceInputBuilder toBuilder() =>
+      GCreateWorkspaceInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateWorkspaceInput && displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateWorkspaceInput')
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GCreateWorkspaceInputBuilder
+    implements Builder<GCreateWorkspaceInput, GCreateWorkspaceInputBuilder> {
+  _$GCreateWorkspaceInput? _$v;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GCreateWorkspaceInputBuilder();
+
+  GCreateWorkspaceInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateWorkspaceInput other) {
+    _$v = other as _$GCreateWorkspaceInput;
+  }
+
+  @override
+  void update(void Function(GCreateWorkspaceInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateWorkspaceInput build() => _build();
+
+  _$GCreateWorkspaceInput _build() {
+    final _$result = _$v ??
+        _$GCreateWorkspaceInput._(
+          displayName: BuiltValueNullFieldError.checkNotNull(
+              displayName, r'GCreateWorkspaceInput', 'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GUpdateWorkspaceInput extends GUpdateWorkspaceInput {
+  @override
+  final String id;
+  @override
+  final String? displayName;
+  @override
+  final int? retentionWindowDays;
+
+  factory _$GUpdateWorkspaceInput(
+          [void Function(GUpdateWorkspaceInputBuilder)? updates]) =>
+      (GUpdateWorkspaceInputBuilder()..update(updates))._build();
+
+  _$GUpdateWorkspaceInput._(
+      {required this.id, this.displayName, this.retentionWindowDays})
+      : super._();
+  @override
+  GUpdateWorkspaceInput rebuild(
+          void Function(GUpdateWorkspaceInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GUpdateWorkspaceInputBuilder toBuilder() =>
+      GUpdateWorkspaceInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GUpdateWorkspaceInput &&
+        id == other.id &&
+        displayName == other.displayName &&
+        retentionWindowDays == other.retentionWindowDays;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, retentionWindowDays.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GUpdateWorkspaceInput')
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('retentionWindowDays', retentionWindowDays))
+        .toString();
+  }
+}
+
+class GUpdateWorkspaceInputBuilder
+    implements Builder<GUpdateWorkspaceInput, GUpdateWorkspaceInputBuilder> {
+  _$GUpdateWorkspaceInput? _$v;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  int? _retentionWindowDays;
+  int? get retentionWindowDays => _$this._retentionWindowDays;
+  set retentionWindowDays(int? retentionWindowDays) =>
+      _$this._retentionWindowDays = retentionWindowDays;
+
+  GUpdateWorkspaceInputBuilder();
+
+  GUpdateWorkspaceInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _retentionWindowDays = $v.retentionWindowDays;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GUpdateWorkspaceInput other) {
+    _$v = other as _$GUpdateWorkspaceInput;
+  }
+
+  @override
+  void update(void Function(GUpdateWorkspaceInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GUpdateWorkspaceInput build() => _build();
+
+  _$GUpdateWorkspaceInput _build() {
+    final _$result = _$v ??
+        _$GUpdateWorkspaceInput._(
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GUpdateWorkspaceInput', 'id'),
+          displayName: displayName,
+          retentionWindowDays: retentionWindowDays,
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GWorkspaceMembershipInput extends GWorkspaceMembershipInput {
+  @override
+  final String workspaceId;
+  @override
+  final String principalId;
+
+  factory _$GWorkspaceMembershipInput(
+          [void Function(GWorkspaceMembershipInputBuilder)? updates]) =>
+      (GWorkspaceMembershipInputBuilder()..update(updates))._build();
+
+  _$GWorkspaceMembershipInput._(
+      {required this.workspaceId, required this.principalId})
+      : super._();
+  @override
+  GWorkspaceMembershipInput rebuild(
+          void Function(GWorkspaceMembershipInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GWorkspaceMembershipInputBuilder toBuilder() =>
+      GWorkspaceMembershipInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GWorkspaceMembershipInput &&
+        workspaceId == other.workspaceId &&
+        principalId == other.principalId;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, workspaceId.hashCode);
+    _$hash = $jc(_$hash, principalId.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GWorkspaceMembershipInput')
+          ..add('workspaceId', workspaceId)
+          ..add('principalId', principalId))
+        .toString();
+  }
+}
+
+class GWorkspaceMembershipInputBuilder
+    implements
+        Builder<GWorkspaceMembershipInput, GWorkspaceMembershipInputBuilder> {
+  _$GWorkspaceMembershipInput? _$v;
+
+  String? _workspaceId;
+  String? get workspaceId => _$this._workspaceId;
+  set workspaceId(String? workspaceId) => _$this._workspaceId = workspaceId;
+
+  String? _principalId;
+  String? get principalId => _$this._principalId;
+  set principalId(String? principalId) => _$this._principalId = principalId;
+
+  GWorkspaceMembershipInputBuilder();
+
+  GWorkspaceMembershipInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _workspaceId = $v.workspaceId;
+      _principalId = $v.principalId;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GWorkspaceMembershipInput other) {
+    _$v = other as _$GWorkspaceMembershipInput;
+  }
+
+  @override
+  void update(void Function(GWorkspaceMembershipInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GWorkspaceMembershipInput build() => _build();
+
+  _$GWorkspaceMembershipInput _build() {
+    final _$result = _$v ??
+        _$GWorkspaceMembershipInput._(
+          workspaceId: BuiltValueNullFieldError.checkNotNull(
+              workspaceId, r'GWorkspaceMembershipInput', 'workspaceId'),
+          principalId: BuiltValueNullFieldError.checkNotNull(
+              principalId, r'GWorkspaceMembershipInput', 'principalId'),
         );
     replace(_$result);
     return _$result;

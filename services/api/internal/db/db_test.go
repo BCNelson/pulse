@@ -30,16 +30,20 @@ func TestNewPoolPingsAndQueriesMigratedSchema(t *testing.T) {
 	}
 	t.Cleanup(pool.Close)
 
-	// workspace_config is seeded by migrations with id=1 — confirms goose
-	// has run successfully against this DSN.
-	var window int
-	if err := pool.QueryRow(ctx,
-		`SELECT retention_window_days FROM workspace_config WHERE id = 1`).
-		Scan(&window); err != nil {
-		t.Fatalf("query workspace_config: %v", err)
+	// workspace_config exists (and has expected columns) — confirms goose
+	// has run successfully against this DSN. Multi-tenant: the table may
+	// be empty until bootstrap runs, so we don't assert on row count.
+	var hasRootTagCol bool
+	if err := pool.QueryRow(ctx, `
+        SELECT EXISTS (
+          SELECT 1 FROM information_schema.columns
+           WHERE table_name = 'workspace_config' AND column_name = 'root_tag_id'
+        )
+    `).Scan(&hasRootTagCol); err != nil {
+		t.Fatalf("query workspace_config schema: %v", err)
 	}
-	if window <= 0 {
-		t.Errorf("retention_window_days: got %d, expected positive seeded value", window)
+	if !hasRootTagCol {
+		t.Error("workspace_config.root_tag_id should exist after migrations")
 	}
 }
 

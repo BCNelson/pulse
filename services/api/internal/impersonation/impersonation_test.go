@@ -17,10 +17,10 @@ func TestImpersonationOnlyAdmins(t *testing.T) {
 	pool := pgtest.Pool(t)
 	ctx := context.Background()
 
-	// Bootstrap creates an org admin.
+	// Bootstrap creates the server owner.
 	_, _ = bootstrap.Run(ctx, pool, bootstrap.Input{
 		Email: "owner@example.com", DisplayName: "Owner", Password: "pw-1234",
-		OrgSlug: "org", OrgName: "Org",
+		WorkspaceName: "Acme",
 	})
 
 	// Seed a non-admin user (no grant).

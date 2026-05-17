@@ -24,7 +24,7 @@ type PageInfo {
 # ----- enums -----
 
 enum TagRootKind {
-  ORG
+  WORKSPACE
   USER
 }
 
@@ -129,6 +129,20 @@ type User implements Principal {
   cap 25.
   """
   recentPosts(first: Int): [Post!]!
+  """
+  Workspaces this user is a member of, ordered by joined_at ascending.
+  When queried via `viewer`, this enumerates every workspace whose
+  content the client should render — Pulse's multi-workspace UI is
+  unified, not a switcher.
+  """
+  workspaces: [Workspace!]!
+  """
+  True iff this user holds the server-owner flag. Server owners may
+  create new workspaces, impersonate other principals, and manage
+  server-level settings. Only meaningful for the viewer themselves;
+  other users' value is hidden as false.
+  """
+  isServerOwner: Boolean!
 }
 
 type Bot implements Principal {
@@ -174,6 +188,12 @@ type Tag {
   globalUri: String!
   slug: String!
   displayName: String!
+  """
+  Hierarchical slug path. The workspace root segment is elided — a
+  top-level tag inside a workspace renders as `engineering`, nested
+  ones as `engineering/backend`. User-root tags keep their prefix:
+  `alice/notes`. URLs and mention links use this stripped form.
+  """
   path: String!
   rootKind: TagRootKind!
   parent: Tag
@@ -185,11 +205,44 @@ type Tag {
   myPermissions: TagPermissions!
   mySubscription: TagSubscription
   myFeedSettings: TagFeedSettings!
+  """
+  The workspace this tag belongs to (its workspace-root ancestor in
+  closure). Null for user-rooted tags (which live outside any
+  workspace) and for the workspace root itself if you query it with
+  this field — workspace roots map to a Workspace entity directly.
+  """
+  workspace: Workspace
   # `includeDescendants` defaults to the viewer's saved myFeedSettings
   # value when omitted. Pass an explicit boolean to override the saved
   # pref for this single request (useful for previews / tests).
   posts(first: Int, after: String, sort: PostSort, includeDescendants: Boolean): PostConnection!
   tasks(first: Int, after: String, status: TaskStatus): TaskConnection!
+}
+
+# A workspace is a tenant on the server. Multi-tenant: a single server
+# hosts many workspaces; a principal can belong to many; the client
+# renders all of them concurrently without a switcher.
+type Workspace {
+  id: ID!
+  displayName: String!
+  retentionWindowDays: Int!
+  """
+  The workspace's root tag. Top-level workspace tags hang under it; the
+  root's slug is the sentinel "workspace" and is never displayed in
+  paths or URLs. Display the workspace's `displayName` instead.
+  """
+  rootTag: Tag!
+  """
+  The viewer's permission bundle on this workspace's root tag (with
+  cascade), or null if the viewer holds no grant. Drives "can I
+  manage this workspace?" UI affordances.
+  """
+  myAccess: PermissionBundle
+  """
+  Members of this workspace. Visible to any current member; non-members
+  see an empty list. Pagination is left to a future iteration.
+  """
+  members: [Principal!]!
 }
 
 # ----- posts -----
@@ -480,6 +533,21 @@ input IssueAttachmentUploadInput {
 
 # ----- mutations -----
 
+input CreateWorkspaceInput {
+  displayName: String!
+}
+
+input UpdateWorkspaceInput {
+  id: ID!
+  displayName: String
+  retentionWindowDays: Int
+}
+
+input WorkspaceMembershipInput {
+  workspaceId: ID!
+  principalId: ID!
+}
+
 input CreateTagInput {
   parentId: ID!
   slug: String!
@@ -672,13 +740,37 @@ type Mutation {
 
   """
   Impersonate another principal for the current session. Reason is
-  recorded in audit. Only callers with a workspace admin grant on the
-  org root may impersonate. The session token does not rotate — the
-  same bearer continues to work, but acting/effective diverge until
-  endImpersonation is called.
+  recorded in audit. Only server owners may impersonate. The session
+  token does not rotate — the same bearer continues to work, but
+  acting/effective diverge until endImpersonation is called.
   """
   impersonate(principalId: ID!, reason: String!): ImpersonationState!
   endImpersonation: ImpersonationState!
+
+  """
+  Create a new workspace. Server-owner only. The caller is granted
+  OWNER+cascade on the new workspace's root tag and is automatically
+  enrolled as a member.
+  """
+  createWorkspace(input: CreateWorkspaceInput!): Workspace!
+  """
+  Update workspace metadata. Server owners and workspace owners
+  (OWNER+cascade on the workspace root) may call this. The root tag's
+  display_name is mirrored when displayName changes.
+  """
+  updateWorkspace(input: UpdateWorkspaceInput!): Workspace!
+  """
+  Add a principal to a workspace's membership. Server owners and
+  workspace owners may call. Idempotent — adding an existing member is
+  a no-op error (ErrAlreadyMember).
+  """
+  addWorkspaceMember(input: WorkspaceMembershipInput!): Workspace!
+  """
+  Remove a principal from a workspace's membership. Server owners and
+  workspace owners may call. Does not revoke any tag_grants — those
+  must be cleaned up explicitly via revokeTagGrant if intended.
+  """
+  removeWorkspaceMember(input: WorkspaceMembershipInput!): Workspace!
 
   """
   Register the device's push token (FCM/APNs). Idempotent on (principal,

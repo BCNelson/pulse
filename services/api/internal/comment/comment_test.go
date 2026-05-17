@@ -21,7 +21,7 @@ func TestCreateTopLevelAndChild(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	postID, _ := posts.Create(context.Background(), post.CreateInput{
 		AuthorID: alice, Title: "T", Body: "B",
 		Tags: []post.TagAttachment{{TagID: root, ViewRole: true, InteractRole: true, ModerateRole: true}},
@@ -61,7 +61,7 @@ func TestCreateRejectsCrossPostParent(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	postA, _ := posts.Create(context.Background(), post.CreateInput{
 		AuthorID: alice, Title: "A", Body: "B",
 		Tags: []post.TagAttachment{{TagID: root, ViewRole: true, InteractRole: true, ModerateRole: true}},
@@ -87,7 +87,7 @@ func TestEditWritesHistory(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	postID, _ := posts.Create(context.Background(), post.CreateInput{
 		AuthorID: alice, Title: "T", Body: "B",
 		Tags: []post.TagAttachment{{TagID: root, ViewRole: true, InteractRole: true, ModerateRole: true}},
@@ -126,7 +126,7 @@ func mustCreatePrincipal(t *testing.T, pool *pgxpool.Pool, name string) int64 {
 func mustCreateRoot(t *testing.T, svc *tag.Service, slug string) int64 {
 	t.Helper()
 	id, err := svc.Create(context.Background(), tag.CreateInput{
-		Slug: slug, DisplayName: slug, RootKind: tag.RootKindOrg,
+		Slug: slug, DisplayName: slug, RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root: %v", err)

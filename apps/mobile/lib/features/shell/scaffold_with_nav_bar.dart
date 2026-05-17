@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/auth_controller.dart';
+import '../../core/ferry_client.dart';
 import '../../core/router.dart';
 import '../../design/atoms/pulse_status_bar.dart';
 import '../../design/tokens.dart';
 import '../../design/typography.dart';
+import '../../graphql/operations/__generated__/viewer.req.gql.dart';
 import '../feed/tag_panel_visibility.dart';
 import '../impersonation/impersonation_banner.dart';
 import '../mention_preview/mention_preview_overlay.dart';
@@ -190,6 +192,7 @@ class _PulseAppBar extends ConsumerWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final client = ref.watch(ferryClientProvider);
     return AppBar(
       toolbarHeight: 40,
       titleSpacing: 12,
@@ -201,15 +204,34 @@ class _PulseAppBar extends ConsumerWidget implements PreferredSizeWidget {
             decoration: BoxDecoration(color: t.ink, shape: BoxShape.circle),
           ),
           const SizedBox(width: 8),
-          Text(
-            'pulse',
-            style: TextStyle(
-              fontFamily: pulseMonoFamily,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.04 * 12,
-              color: t.ink,
-            ),
+          // Workspace name(s) from the viewer query. Multi-workspace
+          // members see their workspaces comma-joined; single-workspace
+          // users see just the workspace name. Empty (no memberships)
+          // falls back to "pulse".
+          StreamBuilder(
+            stream: client.request(GViewerReq()),
+            builder: (context, snap) {
+              final viewer = snap.data?.data?.viewer;
+              String title = 'pulse';
+              if (viewer != null) {
+                final names = viewer.workspaces
+                    .map((w) => w.displayName)
+                    .toList();
+                if (names.isNotEmpty) {
+                  title = names.join(' · ');
+                }
+              }
+              return Text(
+                title,
+                style: TextStyle(
+                  fontFamily: pulseMonoFamily,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.04 * 12,
+                  color: t.ink,
+                ),
+              );
+            },
           ),
         ],
       ),

@@ -2,8 +2,10 @@
 // ignore_for_file: type=lint
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
+import 'package:pulse/graphql/__generated__/schema.schema.gql.dart' as _i2;
 import 'package:pulse/graphql/__generated__/serializers.gql.dart' as _i1;
 
 part 'viewer.data.gql.g.dart';
@@ -51,7 +53,9 @@ abstract class GViewerData_viewer
   String get globalUri;
   String get displayName;
   String? get email;
+  bool get isServerOwner;
   GViewerData_viewer_homeTag? get homeTag;
+  BuiltList<GViewerData_viewer_workspaces> get workspaces;
   static Serializer<GViewerData_viewer> get serializer =>
       _$gViewerDataViewerSerializer;
 
@@ -95,6 +99,76 @@ abstract class GViewerData_viewer_homeTag
   static GViewerData_viewer_homeTag? fromJson(Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GViewerData_viewer_homeTag.serializer,
+        json,
+      );
+}
+
+abstract class GViewerData_viewer_workspaces
+    implements
+        Built<GViewerData_viewer_workspaces,
+            GViewerData_viewer_workspacesBuilder> {
+  GViewerData_viewer_workspaces._();
+
+  factory GViewerData_viewer_workspaces(
+          [void Function(GViewerData_viewer_workspacesBuilder b) updates]) =
+      _$GViewerData_viewer_workspaces;
+
+  static void _initializeBuilder(GViewerData_viewer_workspacesBuilder b) =>
+      b..G__typename = 'Workspace';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  String get id;
+  String get displayName;
+  int get retentionWindowDays;
+  _i2.GPermissionBundle? get myAccess;
+  GViewerData_viewer_workspaces_rootTag get rootTag;
+  static Serializer<GViewerData_viewer_workspaces> get serializer =>
+      _$gViewerDataViewerWorkspacesSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GViewerData_viewer_workspaces.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GViewerData_viewer_workspaces? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GViewerData_viewer_workspaces.serializer,
+        json,
+      );
+}
+
+abstract class GViewerData_viewer_workspaces_rootTag
+    implements
+        Built<GViewerData_viewer_workspaces_rootTag,
+            GViewerData_viewer_workspaces_rootTagBuilder> {
+  GViewerData_viewer_workspaces_rootTag._();
+
+  factory GViewerData_viewer_workspaces_rootTag(
+      [void Function(GViewerData_viewer_workspaces_rootTagBuilder b)
+          updates]) = _$GViewerData_viewer_workspaces_rootTag;
+
+  static void _initializeBuilder(
+          GViewerData_viewer_workspaces_rootTagBuilder b) =>
+      b..G__typename = 'Tag';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  String get id;
+  String get slug;
+  String get displayName;
+  static Serializer<GViewerData_viewer_workspaces_rootTag> get serializer =>
+      _$gViewerDataViewerWorkspacesRootTagSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GViewerData_viewer_workspaces_rootTag.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GViewerData_viewer_workspaces_rootTag? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GViewerData_viewer_workspaces_rootTag.serializer,
         json,
       );
 }

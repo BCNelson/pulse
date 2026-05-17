@@ -18,7 +18,7 @@ func TestDirectGrantConfersBundle(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 
 	mustGrant(t, pool, root, alice, "viewer", true, nil)
 
@@ -41,7 +41,7 @@ func TestCascadingGrantReachesDescendants(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	child := mustCreateTagChild(t, tags, root, "team-a")
 	grandchild := mustCreateTagChild(t, tags, child, "feature-x")
 
@@ -68,7 +68,7 @@ func TestNonCascadingGrantConfinedToTag(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	child := mustCreateTagChild(t, tags, root, "team-a")
 
 	// cascade=false: grant applies only at root, not its descendants.
@@ -88,7 +88,7 @@ func TestMaxBundleAcrossMultipleGrants(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	child := mustCreateTagChild(t, tags, root, "team-a")
 
 	// Grant viewer at root (cascading) and owner at child (direct).
@@ -111,7 +111,7 @@ func TestExtraPermsUnion(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	child := mustCreateTagChild(t, tags, root, "team-a")
 
 	// viewer + extra "delete" at root, viewer + extra "publish" at child.
@@ -137,7 +137,7 @@ func TestRequestCacheReusesResult(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	mustGrant(t, pool, root, alice, "viewer", true, nil)
 
 	ctx := perm.WithRequestCache(context.Background())
@@ -188,7 +188,7 @@ func mustCreateTagRoot(t *testing.T, svc *tag.Service, slug string) int64 {
 	id, err := svc.Create(context.Background(), tag.CreateInput{
 		Slug:        slug,
 		DisplayName: slug,
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root %q: %v", slug, err)
@@ -203,7 +203,7 @@ func mustCreateTagChild(t *testing.T, svc *tag.Service, parent int64, slug strin
 		ParentID:    &p,
 		Slug:        slug,
 		DisplayName: slug,
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create child %q: %v", slug, err)

@@ -178,7 +178,7 @@ func mustCreatePrincipal(t *testing.T, pool *pgxpool.Pool, kind, name string) in
 func mustCreateTagRoot(t *testing.T, svc *tag.Service, slug string) int64 {
 	t.Helper()
 	id, err := svc.Create(context.Background(), tag.CreateInput{
-		Slug: slug, DisplayName: slug, RootKind: tag.RootKindOrg,
+		Slug: slug, DisplayName: slug, RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root: %v", err)

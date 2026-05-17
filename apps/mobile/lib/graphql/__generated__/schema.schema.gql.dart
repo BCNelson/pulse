@@ -38,7 +38,7 @@ abstract class GJSON implements Built<GJSON, GJSONBuilder> {
 class GTagRootKind extends EnumClass {
   const GTagRootKind._(String name) : super(name);
 
-  static const GTagRootKind ORG = _$gTagRootKindORG;
+  static const GTagRootKind WORKSPACE = _$gTagRootKindWORKSPACE;
 
   static const GTagRootKind USER = _$gTagRootKindUSER;
 
@@ -343,6 +343,82 @@ abstract class GIssueAttachmentUploadInput
   static GIssueAttachmentUploadInput? fromJson(Map<String, dynamic> json) =>
       _i2.serializers.deserializeWith(
         GIssueAttachmentUploadInput.serializer,
+        json,
+      );
+}
+
+abstract class GCreateWorkspaceInput
+    implements Built<GCreateWorkspaceInput, GCreateWorkspaceInputBuilder> {
+  GCreateWorkspaceInput._();
+
+  factory GCreateWorkspaceInput(
+          [void Function(GCreateWorkspaceInputBuilder b) updates]) =
+      _$GCreateWorkspaceInput;
+
+  String get displayName;
+  static Serializer<GCreateWorkspaceInput> get serializer =>
+      _$gCreateWorkspaceInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GCreateWorkspaceInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GCreateWorkspaceInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GCreateWorkspaceInput.serializer,
+        json,
+      );
+}
+
+abstract class GUpdateWorkspaceInput
+    implements Built<GUpdateWorkspaceInput, GUpdateWorkspaceInputBuilder> {
+  GUpdateWorkspaceInput._();
+
+  factory GUpdateWorkspaceInput(
+          [void Function(GUpdateWorkspaceInputBuilder b) updates]) =
+      _$GUpdateWorkspaceInput;
+
+  String get id;
+  String? get displayName;
+  int? get retentionWindowDays;
+  static Serializer<GUpdateWorkspaceInput> get serializer =>
+      _$gUpdateWorkspaceInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GUpdateWorkspaceInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GUpdateWorkspaceInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GUpdateWorkspaceInput.serializer,
+        json,
+      );
+}
+
+abstract class GWorkspaceMembershipInput
+    implements
+        Built<GWorkspaceMembershipInput, GWorkspaceMembershipInputBuilder> {
+  GWorkspaceMembershipInput._();
+
+  factory GWorkspaceMembershipInput(
+          [void Function(GWorkspaceMembershipInputBuilder b) updates]) =
+      _$GWorkspaceMembershipInput;
+
+  String get workspaceId;
+  String get principalId;
+  static Serializer<GWorkspaceMembershipInput> get serializer =>
+      _$gWorkspaceMembershipInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GWorkspaceMembershipInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GWorkspaceMembershipInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GWorkspaceMembershipInput.serializer,
         json,
       );
 }

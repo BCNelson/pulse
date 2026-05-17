@@ -169,6 +169,20 @@ func (s *Service) Filter(ctx context.Context, principal int64, action Action, ta
 	return out, nil
 }
 
+// IsServerOwner reports whether principal P holds the server-wide
+// administrative flag. Server owners can create workspaces, manage server
+// settings, and impersonate any user. The flag is set at bootstrap time
+// and managed via dedicated admin tooling (not via tag_grants).
+func (s *Service) IsServerOwner(ctx context.Context, principal int64) (bool, error) {
+	var ok bool
+	err := s.DB.QueryRow(ctx,
+		`SELECT server_owner FROM principals WHERE id = $1`, principal).Scan(&ok)
+	if err != nil {
+		return false, fmt.Errorf("query server_owner: %w", err)
+	}
+	return ok, nil
+}
+
 // VisibilityPredicateSQL returns a Postgres `EXISTS (...)` fragment that
 // evaluates to true when principal P has any cascading grant whose tag is
 // an ancestor of the named content_tag column. Compose into list queries

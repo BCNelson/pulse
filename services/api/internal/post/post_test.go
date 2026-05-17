@@ -29,7 +29,7 @@ func TestCreateAndGet(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 
 	id, err := svc.Create(context.Background(), post.CreateInput{
 		AuthorID: alice,
@@ -66,7 +66,7 @@ func TestEditWritesHistoryRow(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	id, err := svc.Create(context.Background(), post.CreateInput{
 		AuthorID: alice, Title: "v1", Body: "b1",
 		Tags: []post.TagAttachment{{TagID: root, ViewRole: true, InteractRole: true, ModerateRole: true}},
@@ -101,7 +101,7 @@ func TestReactTallyAndIdempotency(t *testing.T) {
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
 	bob := mustCreatePrincipal(t, pool, "Bob")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	id, _ := svc.Create(context.Background(), post.CreateInput{
 		AuthorID: alice, Title: "T", Body: "B",
 		Tags: []post.TagAttachment{{TagID: root, ViewRole: true, InteractRole: true, ModerateRole: true}},
@@ -142,15 +142,15 @@ func TestListByTagIncludeDescendants(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "Alice")
-	root := mustCreateRoot(t, tags, "org")
+	root := mustCreateRoot(t, tags, "workspace")
 	childA, err := tags.Create(context.Background(), tag.CreateInput{
-		ParentID: &root, Slug: "a", DisplayName: "A", RootKind: tag.RootKindOrg,
+		ParentID: &root, Slug: "a", DisplayName: "A", RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create childA: %v", err)
 	}
 	childB, err := tags.Create(context.Background(), tag.CreateInput{
-		ParentID: &root, Slug: "b", DisplayName: "B", RootKind: tag.RootKindOrg,
+		ParentID: &root, Slug: "b", DisplayName: "B", RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create childB: %v", err)
@@ -230,7 +230,7 @@ func mustCreatePrincipal(t *testing.T, pool *pgxpool.Pool, name string) int64 {
 func mustCreateRoot(t *testing.T, svc *tag.Service, slug string) int64 {
 	t.Helper()
 	id, err := svc.Create(context.Background(), tag.CreateInput{
-		Slug: slug, DisplayName: slug, RootKind: tag.RootKindOrg,
+		Slug: slug, DisplayName: slug, RootKind: tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root: %v", err)

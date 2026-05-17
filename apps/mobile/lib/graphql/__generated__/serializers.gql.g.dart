@@ -8,6 +8,11 @@ part of 'serializers.gql.dart';
 
 Serializers _$serializers = (Serializers().toBuilder()
       ..add(FetchPolicy.serializer)
+      ..add(GAddWorkspaceMemberData.serializer)
+      ..add(GAddWorkspaceMemberData_addWorkspaceMember.serializer)
+      ..add(GAddWorkspaceMemberData_addWorkspaceMember_members.serializer)
+      ..add(GAddWorkspaceMemberReq.serializer)
+      ..add(GAddWorkspaceMemberVars.serializer)
       ..add(GAttachmentOwnerKind.serializer)
       ..add(GChatRoomDetailData.serializer)
       ..add(GChatRoomDetailData_chatRoom.serializer)
@@ -80,6 +85,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GCreatePostVars.serializer)
       ..add(GCreateTagInput.serializer)
       ..add(GCreateTaskInput.serializer)
+      ..add(GCreateWorkspaceData.serializer)
+      ..add(GCreateWorkspaceData_createWorkspace.serializer)
+      ..add(GCreateWorkspaceData_createWorkspace_rootTag.serializer)
+      ..add(GCreateWorkspaceInput.serializer)
+      ..add(GCreateWorkspaceReq.serializer)
+      ..add(GCreateWorkspaceVars.serializer)
       ..add(GDecisionStatus.serializer)
       ..add(GDevicePlatform.serializer)
       ..add(GEditPostInput.serializer)
@@ -294,6 +305,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GRegisterDeviceTokenData.serializer)
       ..add(GRegisterDeviceTokenReq.serializer)
       ..add(GRegisterDeviceTokenVars.serializer)
+      ..add(GRemoveWorkspaceMemberData.serializer)
+      ..add(GRemoveWorkspaceMemberData_removeWorkspaceMember.serializer)
+      ..add(GRemoveWorkspaceMemberData_removeWorkspaceMember_members.serializer)
+      ..add(GRemoveWorkspaceMemberReq.serializer)
+      ..add(GRemoveWorkspaceMemberVars.serializer)
       ..add(GSearchData.serializer)
       ..add(GSearchData_search.serializer)
       ..add(GSearchData_search_edges.serializer)
@@ -365,9 +381,16 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GUnregisterDeviceTokenData.serializer)
       ..add(GUnregisterDeviceTokenReq.serializer)
       ..add(GUnregisterDeviceTokenVars.serializer)
+      ..add(GUpdateWorkspaceData.serializer)
+      ..add(GUpdateWorkspaceData_updateWorkspace.serializer)
+      ..add(GUpdateWorkspaceInput.serializer)
+      ..add(GUpdateWorkspaceReq.serializer)
+      ..add(GUpdateWorkspaceVars.serializer)
       ..add(GViewerData.serializer)
       ..add(GViewerData_viewer.serializer)
       ..add(GViewerData_viewer_homeTag.serializer)
+      ..add(GViewerData_viewer_workspaces.serializer)
+      ..add(GViewerData_viewer_workspaces_rootTag.serializer)
       ..add(GViewerImpersonationStateData.serializer)
       ..add(GViewerImpersonationStateData_viewerImpersonationState.serializer)
       ..add(GViewerImpersonationStateData_viewerImpersonationState_acting
@@ -378,6 +401,20 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GViewerImpersonationStateVars.serializer)
       ..add(GViewerReq.serializer)
       ..add(GViewerVars.serializer)
+      ..add(GWorkspaceMembersData.serializer)
+      ..add(GWorkspaceMembersData_viewer.serializer)
+      ..add(GWorkspaceMembersData_viewer_workspaces.serializer)
+      ..add(GWorkspaceMembersData_viewer_workspaces_members__asUser.serializer)
+      ..add(GWorkspaceMembersData_viewer_workspaces_members__base.serializer)
+      ..add(GWorkspaceMembersReq.serializer)
+      ..add(GWorkspaceMembersVars.serializer)
+      ..add(GWorkspaceMembershipInput.serializer)
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GAddWorkspaceMemberData_addWorkspaceMember_members)
+          ]),
+          () =>
+              ListBuilder<GAddWorkspaceMemberData_addWorkspaceMember_members>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(GChatRoomDetailData_chatRoom_messages_edges)
@@ -611,6 +648,13 @@ Serializers _$serializers = (Serializers().toBuilder()
               const [const FullType(GReactToPostData_reactToPost_reactions)]),
           () => ListBuilder<GReactToPostData_reactToPost_reactions>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                GRemoveWorkspaceMemberData_removeWorkspaceMember_members)
+          ]),
+          () => ListBuilder<
+              GRemoveWorkspaceMemberData_removeWorkspaceMember_members>())
+      ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(GSearchData_search_edges)]),
           () => ListBuilder<GSearchData_search_edges>())
@@ -674,6 +718,19 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType(GUnreactToPostData_unreactToPost_reactions)
           ]),
           () => ListBuilder<GUnreactToPostData_unreactToPost_reactions>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(GViewerData_viewer_workspaces)]),
+          () => ListBuilder<GViewerData_viewer_workspaces>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(GWorkspaceMembersData_viewer_workspaces)]),
+          () => ListBuilder<GWorkspaceMembersData_viewer_workspaces>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GWorkspaceMembersData_viewer_workspaces_members)
+          ]),
+          () => ListBuilder<GWorkspaceMembersData_viewer_workspaces_members>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())

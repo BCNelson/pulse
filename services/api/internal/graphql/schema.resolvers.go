@@ -133,7 +133,7 @@ func (r *mutationResolver) CreateTag(ctx context.Context, input model.CreateTagI
 		ParentID:    &parentID,
 		Slug:        input.Slug,
 		DisplayName: input.DisplayName,
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 		Defaults:    defaults,
 	})
 	if err != nil {
@@ -1304,6 +1304,26 @@ func (r *mutationResolver) EndImpersonation(ctx context.Context) (*model.Imperso
 	return r.impersonationStateForSession(ctx, sessionID)
 }
 
+// CreateWorkspace is the resolver for the createWorkspace field.
+func (r *mutationResolver) CreateWorkspace(ctx context.Context, input model.CreateWorkspaceInput) (*model.Workspace, error) {
+	return r.createWorkspace(ctx, input.DisplayName)
+}
+
+// UpdateWorkspace is the resolver for the updateWorkspace field.
+func (r *mutationResolver) UpdateWorkspace(ctx context.Context, input model.UpdateWorkspaceInput) (*model.Workspace, error) {
+	return r.updateWorkspace(ctx, input)
+}
+
+// AddWorkspaceMember is the resolver for the addWorkspaceMember field.
+func (r *mutationResolver) AddWorkspaceMember(ctx context.Context, input model.WorkspaceMembershipInput) (*model.Workspace, error) {
+	return r.addWorkspaceMember(ctx, input)
+}
+
+// RemoveWorkspaceMember is the resolver for the removeWorkspaceMember field.
+func (r *mutationResolver) RemoveWorkspaceMember(ctx context.Context, input model.WorkspaceMembershipInput) (*model.Workspace, error) {
+	return r.removeWorkspaceMember(ctx, input)
+}
+
 // RegisterDeviceToken is the resolver for the registerDeviceToken field.
 func (r *mutationResolver) RegisterDeviceToken(ctx context.Context, token string, platform model.DevicePlatform) (bool, error) {
 	identity, err := requireIdentity(ctx)
@@ -2171,30 +2191,6 @@ func (r *subscriptionResolver) PostChanged(ctx context.Context, tagID string, in
 	return out, nil
 }
 
-// descendantTagIDs returns the closure subtree under ancestor (self at
-// depth 0 included). Used to fan PostChanged subscriptions across an
-// entire subtree when the caller asks for descendants.
-func (r *Resolver) descendantTagIDs(ctx context.Context, ancestor int64) ([]int64, error) {
-	rows, err := r.DB.Query(ctx,
-		`SELECT descendant_id FROM tag_closure WHERE ancestor_id = $1`, ancestor)
-	if err != nil {
-		return nil, fmt.Errorf("descendants: %w", err)
-	}
-	defer rows.Close()
-	var out []int64
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		out = append(out, id)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // TagStructureChanged is the resolver for the tagStructureChanged field.
 func (r *subscriptionResolver) TagStructureChanged(ctx context.Context, tagID string) (<-chan *model.TagStructureEvent, error) {
 	identity, err := requireIdentity(ctx)
@@ -2349,6 +2345,18 @@ func (r *tagResolver) MyFeedSettings(ctx context.Context, obj *model.Tag) (*mode
 	return r.loadFeedSettings(ctx, identity.EffectiveID, tagID)
 }
 
+// Workspace is the resolver for the workspace field.
+func (r *tagResolver) Workspace(ctx context.Context, obj *model.Tag) (*model.Workspace, error) {
+	tagID, err := r.resolveTagRef(ctx, obj.ID)
+	if err != nil {
+		return nil, fmt.Errorf("invalid tag id: %w", err)
+	}
+	if tagID == 0 {
+		return nil, nil
+	}
+	return r.workspaceForTag(ctx, tagID)
+}
+
 // Posts is the resolver for the posts field.
 func (r *tagResolver) Posts(ctx context.Context, obj *model.Tag, first *int, after *string, sort *model.PostSort, includeDescendants *bool) (*model.PostConnection, error) {
 	identity := auth.FromContext(ctx)
@@ -2495,6 +2503,34 @@ func (r *userResolver) RecentPosts(ctx context.Context, obj *model.User, first *
 	return out, nil
 }
 
+// Workspaces is the resolver for the workspaces field.
+func (r *userResolver) Workspaces(ctx context.Context, obj *model.User) ([]*model.Workspace, error) {
+	uid, err := ids.ParseAs(ids.KindUser, obj.ID)
+	if err != nil {
+		return nil, fmt.Errorf("invalid user id: %w", err)
+	}
+	return r.viewerWorkspaces(ctx, uid)
+}
+
+// IsServerOwner is the resolver for the isServerOwner field.
+func (r *userResolver) IsServerOwner(ctx context.Context, obj *model.User) (bool, error) {
+	uid, err := ids.ParseAs(ids.KindUser, obj.ID)
+	if err != nil {
+		return false, fmt.Errorf("invalid user id: %w", err)
+	}
+	return r.viewerIsServerOwner(ctx, uid)
+}
+
+// MyAccess is the resolver for the myAccess field.
+func (r *workspaceResolver) MyAccess(ctx context.Context, obj *model.Workspace) (*model.PermissionBundle, error) {
+	return r.viewerWorkspaceMyAccess(ctx, obj)
+}
+
+// Members is the resolver for the members field.
+func (r *workspaceResolver) Members(ctx context.Context, obj *model.Workspace) ([]model.Principal, error) {
+	return r.workspaceMembers(ctx, obj)
+}
+
 // Attachment returns AttachmentResolver implementation.
 func (r *Resolver) Attachment() AttachmentResolver { return &attachmentResolver{r} }
 
@@ -2525,6 +2561,9 @@ func (r *Resolver) Tag() TagResolver { return &tagResolver{r} }
 // User returns UserResolver implementation.
 func (r *Resolver) User() UserResolver { return &userResolver{r} }
 
+// Workspace returns WorkspaceResolver implementation.
+func (r *Resolver) Workspace() WorkspaceResolver { return &workspaceResolver{r} }
+
 type attachmentResolver struct{ *Resolver }
 type chatRoomResolver struct{ *Resolver }
 type commentResolver struct{ *Resolver }
@@ -2535,3 +2574,4 @@ type queryResolver struct{ *Resolver }
 type subscriptionResolver struct{ *Resolver }
 type tagResolver struct{ *Resolver }
 type userResolver struct{ *Resolver }
+type workspaceResolver struct{ *Resolver }

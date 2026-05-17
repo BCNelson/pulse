@@ -178,7 +178,7 @@ func seedTag(t *testing.T, pool *pgxpool.Pool, slug string) int64 {
 	ctx := context.Background()
 	if _, err := pool.Exec(ctx, `
         INSERT INTO tags (id, parent_id, slug, display_name, root_kind, defaults)
-        VALUES ($1, NULL, $2, $2, 'org', '{}')
+        VALUES ($1, NULL, $2, $2, 'workspace', '{}')
     `, id, slug); err != nil {
 		t.Fatalf("seed tag: %v", err)
 	}

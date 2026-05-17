@@ -16,8 +16,8 @@ import (
 )
 
 const (
-	RootKindOrg  = "org"
-	RootKindUser = "user"
+	RootKindWorkspace = "workspace"
+	RootKindUser      = "user"
 )
 
 var (
@@ -36,8 +36,8 @@ type Service struct {
 }
 
 // CreateInput is what callers fill in to add a tag. ParentID is nil for a
-// root tag; in that case RootKind selects 'org' or 'user' and BoundPrincipal
-// must be non-nil iff RootKind == 'user'.
+// root tag; in that case RootKind selects 'workspace' or 'user' and
+// BoundPrincipal must be non-nil iff RootKind == 'user'.
 type CreateInput struct {
 	ParentID       *int64
 	Slug           string
@@ -241,7 +241,7 @@ func validateCreate(in CreateInput) error {
 	}
 	if in.ParentID == nil {
 		switch in.RootKind {
-		case RootKindOrg:
+		case RootKindWorkspace:
 			if in.BoundPrincipal != nil {
 				return ErrInvalidRootArg
 			}

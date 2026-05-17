@@ -17,7 +17,7 @@ func TestCanOnPostHonorsRoleFlag(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	mustGrant(t, pool, root, alice, "moderator", true, nil)
 
 	// post with view_role=true on root: alice can view it.
@@ -77,7 +77,7 @@ func TestCanOnPostContributeNeedsInteractRole(t *testing.T) {
 	tags := &tag.Service{DB: pool}
 
 	alice := mustCreatePrincipal(t, pool, "alice")
-	root := mustCreateTagRoot(t, tags, "org")
+	root := mustCreateTagRoot(t, tags, "workspace")
 	// Contributor bundle (covers contribute action at the tag level).
 	mustGrant(t, pool, root, alice, "contributor", true, nil)
 

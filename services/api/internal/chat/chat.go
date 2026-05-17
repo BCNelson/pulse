@@ -183,20 +183,20 @@ func (s *Service) RemoveTag(ctx context.Context, roomID, tagID int64) error {
 
 // recomputeIsDMTx evaluates the DM rule against the current state.
 // is_dm = true iff:
-//   - no org-kind tag attached, AND
+//   - no workspace-kind tag attached, AND
 //   - every active participant is a user (not a bot)
 //
 // Anything else falls back to false.
 func (s *Service) recomputeIsDMTx(ctx context.Context, tx pgx.Tx, roomID int64) error {
-	var hasOrgTag bool
+	var hasWorkspaceTag bool
 	if err := tx.QueryRow(ctx, `
         SELECT EXISTS (
           SELECT 1 FROM chat_room_tags crt
           JOIN tags t ON t.id = crt.tag_id
-          WHERE crt.chat_room_id = $1 AND t.root_kind = 'org'
+          WHERE crt.chat_room_id = $1 AND t.root_kind = 'workspace'
         )
-    `, roomID).Scan(&hasOrgTag); err != nil {
-		return fmt.Errorf("check org tag: %w", err)
+    `, roomID).Scan(&hasWorkspaceTag); err != nil {
+		return fmt.Errorf("check workspace tag: %w", err)
 	}
 	var allUsers bool
 	if err := tx.QueryRow(ctx, `
@@ -208,7 +208,7 @@ func (s *Service) recomputeIsDMTx(ctx context.Context, tx pgx.Tx, roomID int64) 
     `, roomID).Scan(&allUsers); err != nil {
 		return fmt.Errorf("check participants: %w", err)
 	}
-	isDM := !hasOrgTag && allUsers
+	isDM := !hasWorkspaceTag && allUsers
 	if _, err := tx.Exec(ctx, `UPDATE chat_rooms SET is_dm = $1 WHERE id = $2`, isDM, roomID); err != nil {
 		return fmt.Errorf("update is_dm: %w", err)
 	}

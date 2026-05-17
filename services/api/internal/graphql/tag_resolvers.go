@@ -123,22 +123,49 @@ func (r *Resolver) resolveTagRef(ctx context.Context, ref string) (int64, error)
 // SQL plan: anchor against the root row (parent_id IS NULL, slug = $1[1]),
 // then recursively match each next slug against children of the prior
 // match's id. The unique-slug-per-parent index makes each hop O(log N).
+// resolveTagSlugPath resolves a slug path to a tag id by walking the
+// closure. Multi-workspace: top-level workspace tags are addressed by
+// their short path (e.g. `engineering`), with the implicit workspace
+// root acting as parent. The CTE tries two anchorings — at a true root
+// matching the first segment (covers user-rooted paths like
+// `alice/notes`) and one hop below a workspace root (covers
+// `engineering`, `engineering/backend`). The first hit wins.
 func (r *Resolver) resolveTagSlugPath(ctx context.Context, path []string) (int64, error) {
 	if len(path) == 0 {
 		return 0, nil
 	}
 	row := r.DB.QueryRow(ctx, `
-        WITH RECURSIVE walk(id, depth) AS (
+        WITH RECURSIVE
+        -- Anchor A: first segment matches a true root (user-rooted or
+        -- explicit workspace-rooted access).
+        anchor_root(id, depth) AS (
           SELECT id, 0
           FROM tags
           WHERE parent_id IS NULL AND slug = ($1::text[])[1]
+        ),
+        -- Anchor B: first segment matches a child of any workspace
+        -- root (the implicit-workspace short form).
+        anchor_under_ws(id, depth) AS (
+          SELECT t.id, 0
+          FROM tags t
+          JOIN tags p ON p.id = t.parent_id
+          WHERE p.parent_id IS NULL
+            AND p.root_kind = 'workspace'
+            AND t.slug = ($1::text[])[1]
+        ),
+        walk(id, depth) AS (
+          SELECT id, depth FROM anchor_root
+          UNION ALL
+          SELECT id, depth FROM anchor_under_ws
           UNION ALL
           SELECT t.id, walk.depth + 1
           FROM tags t
           JOIN walk ON t.parent_id = walk.id
           WHERE t.slug = ($1::text[])[walk.depth + 2]
         )
-        SELECT id FROM walk WHERE depth = array_length($1::text[], 1) - 1
+        SELECT id FROM walk
+         WHERE depth = array_length($1::text[], 1) - 1
+         LIMIT 1
     `, path)
 	var id int64
 	if err := row.Scan(&id); err != nil {
@@ -255,9 +282,16 @@ func (r *Resolver) loadVisibleChildren(ctx context.Context, parentID, viewer int
 	return children, nil
 }
 
+// computePath returns the human-facing slug path for a tag.
+//
+// The workspace-root segment is elided: a top-level workspace tag
+// renders as `engineering`, nested as `engineering/backend`. The
+// workspace identity lives in `Tag.workspace.displayName`, not in the
+// path. User-rooted tags keep their root segment because the username
+// genuinely disambiguates: `alice/notes`.
 func (r *Resolver) computePath(ctx context.Context, leaf int64) (string, error) {
 	rows, err := r.DB.Query(ctx, `
-        SELECT t.slug
+        SELECT t.slug, t.root_kind, t.parent_id
         FROM tag_closure c
         JOIN tags t ON t.id = c.ancestor_id
         WHERE c.descendant_id = $1
@@ -269,11 +303,18 @@ func (r *Resolver) computePath(ctx context.Context, leaf int64) (string, error) 
 	defer rows.Close()
 	var parts []string
 	for rows.Next() {
-		var s string
-		if err := rows.Scan(&s); err != nil {
+		var slug, rootKind string
+		var parentID *int64
+		if err := rows.Scan(&slug, &rootKind, &parentID); err != nil {
 			return "", err
 		}
-		parts = append(parts, s)
+		// Elide the workspace-root segment from the displayed path.
+		// True roots are parent_id IS NULL; only workspace roots are
+		// stripped, user roots stay.
+		if parentID == nil && rootKind == tag.RootKindWorkspace {
+			continue
+		}
+		parts = append(parts, slug)
 	}
 	if err := rows.Err(); err != nil {
 		return "", err
@@ -401,8 +442,8 @@ func (r *Resolver) toModelTag(t tagRow) *model.Tag {
 
 func mapRootKindDBToGQL(s string) model.TagRootKind {
 	switch s {
-	case tag.RootKindOrg:
-		return model.TagRootKindOrg
+	case tag.RootKindWorkspace:
+		return model.TagRootKindWorkspace
 	case tag.RootKindUser:
 		return model.TagRootKindUser
 	}

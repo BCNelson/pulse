@@ -1,13 +1,13 @@
-// Bootstrap CLI: seeds the first user + org root tag for a fresh
-// deployment. Idempotent: a second run is a no-op if a user already
-// exists.
+// Bootstrap CLI: seeds the first user (server owner) and an initial
+// workspace for a fresh deployment. Idempotent: a second run is a no-op
+// if a user already exists.
 //
 // Usage:
 //
-//	pulse-bootstrap -email alice@example.com -name "Alice" -password 'sup3r-secret'
+//	pulse-bootstrap -email alice@example.com -name "Alice" -password 'sup3r-secret' -workspace-name "Acme"
 //
 // All values can also come from PULSE_BOOTSTRAP_* env vars; the flag
-// takes precedence. Defaults: org slug "org", org name "Org".
+// takes precedence. Default workspace name is "My Workspace".
 package main
 
 import (
@@ -25,8 +25,7 @@ func main() {
 	email := flag.String("email", os.Getenv("PULSE_BOOTSTRAP_EMAIL"), "first user's email")
 	name := flag.String("name", os.Getenv("PULSE_BOOTSTRAP_NAME"), "first user's display name")
 	password := flag.String("password", os.Getenv("PULSE_BOOTSTRAP_PASSWORD"), "first user's password")
-	orgSlug := flag.String("org-slug", envOr("PULSE_BOOTSTRAP_ORG_SLUG", "org"), "org root tag slug")
-	orgName := flag.String("org-name", envOr("PULSE_BOOTSTRAP_ORG_NAME", "Org"), "org root tag display name")
+	workspaceName := flag.String("workspace-name", envOr("PULSE_BOOTSTRAP_WORKSPACE_NAME", "My Workspace"), "initial workspace display name")
 	flag.Parse()
 
 	dsn := envOr("DATABASE_URL", "postgres://pulse:pulse@127.0.0.1:5432/pulse?sslmode=disable")
@@ -45,21 +44,21 @@ func main() {
 	defer pool.Close()
 
 	res, err := bootstrap.Run(ctx, pool, bootstrap.Input{
-		Email:       *email,
-		DisplayName: *name,
-		Password:    *password,
-		OrgSlug:     *orgSlug,
-		OrgName:     *orgName,
+		Email:         *email,
+		DisplayName:   *name,
+		Password:      *password,
+		WorkspaceName: *workspaceName,
 	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "bootstrap: %v\n", err)
 		os.Exit(1)
 	}
 	if res.AlreadyDone {
-		fmt.Println("bootstrap: already done — workspace has at least one active user.")
+		fmt.Println("bootstrap: already done — server has at least one active user.")
 		return
 	}
-	fmt.Printf("bootstrap: created principal %s and org tag %s\n", ids.FormatID(res.PrincipalID), ids.FormatID(res.OrgTagID))
+	fmt.Printf("bootstrap: created server-owner principal %s, workspace %s, root tag %s\n",
+		ids.FormatID(res.PrincipalID), ids.FormatID(res.WorkspaceID), ids.FormatID(res.RootTagID))
 }
 
 func envOr(key, fallback string) string {

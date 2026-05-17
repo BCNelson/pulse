@@ -1,0 +1,58 @@
+mutation CreateWorkspace($input: CreateWorkspaceInput!) {
+  createWorkspace(input: $input) {
+    id
+    displayName
+    retentionWindowDays
+    myAccess
+    rootTag {
+      id
+      slug
+      displayName
+    }
+  }
+}
+
+mutation UpdateWorkspace($input: UpdateWorkspaceInput!) {
+  updateWorkspace(input: $input) {
+    id
+    displayName
+    retentionWindowDays
+    myAccess
+  }
+}
+
+mutation AddWorkspaceMember($input: WorkspaceMembershipInput!) {
+  addWorkspaceMember(input: $input) {
+    id
+    members {
+      id
+      displayName
+    }
+  }
+}
+
+mutation RemoveWorkspaceMember($input: WorkspaceMembershipInput!) {
+  removeWorkspaceMember(input: $input) {
+    id
+    members {
+      id
+      displayName
+    }
+  }
+}
+
+query WorkspaceMembers($id: ID!) {
+  viewer {
+    workspaces {
+      id
+      displayName
+      members {
+        id
+        displayName
+        ... on User {
+          email
+        }
+      }
+    }
+  }
+}

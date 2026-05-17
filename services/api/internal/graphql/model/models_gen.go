@@ -154,6 +154,10 @@ type CreateTaskInput struct {
 	Assignees   []string        `json:"assignees,omitempty"`
 }
 
+type CreateWorkspaceInput struct {
+	DisplayName string `json:"displayName"`
+}
+
 type EditPostInput struct {
 	PostID string `json:"postId"`
 	Title  string `json:"title"`
@@ -368,10 +372,14 @@ type Subscription struct {
 }
 
 type Tag struct {
-	ID             string           `json:"id"`
-	GlobalURI      string           `json:"globalUri"`
-	Slug           string           `json:"slug"`
-	DisplayName    string           `json:"displayName"`
+	ID          string `json:"id"`
+	GlobalURI   string `json:"globalUri"`
+	Slug        string `json:"slug"`
+	DisplayName string `json:"displayName"`
+	// Hierarchical slug path. The workspace root segment is elided — a
+	// top-level tag inside a workspace renders as `engineering`, nested
+	// ones as `engineering/backend`. User-root tags keep their prefix:
+	// `alice/notes`. URLs and mention links use this stripped form.
 	Path           string           `json:"path"`
 	RootKind       TagRootKind      `json:"rootKind"`
 	Parent         *Tag             `json:"parent,omitempty"`
@@ -383,8 +391,13 @@ type Tag struct {
 	MyPermissions  *TagPermissions  `json:"myPermissions"`
 	MySubscription *TagSubscription `json:"mySubscription,omitempty"`
 	MyFeedSettings *TagFeedSettings `json:"myFeedSettings"`
-	Posts          *PostConnection  `json:"posts"`
-	Tasks          *TaskConnection  `json:"tasks"`
+	// The workspace this tag belongs to (its workspace-root ancestor in
+	// closure). Null for user-rooted tags (which live outside any
+	// workspace) and for the workspace root itself if you query it with
+	// this field — workspace roots map to a Workspace entity directly.
+	Workspace *Workspace      `json:"workspace,omitempty"`
+	Posts     *PostConnection `json:"posts"`
+	Tasks     *TaskConnection `json:"tasks"`
 }
 
 type TagFeedSettings struct {
@@ -468,6 +481,12 @@ type TaskTagInput struct {
 	ModerateRole *bool  `json:"moderateRole,omitempty"`
 }
 
+type UpdateWorkspaceInput struct {
+	ID                  string  `json:"id"`
+	DisplayName         *string `json:"displayName,omitempty"`
+	RetentionWindowDays *int    `json:"retentionWindowDays,omitempty"`
+}
+
 type User struct {
 	ID          string          `json:"id"`
 	GlobalURI   string          `json:"globalUri"`
@@ -481,6 +500,16 @@ type User struct {
 	// is checked per post; soft-deleted posts are skipped. Default first=5,
 	// cap 25.
 	RecentPosts []*Post `json:"recentPosts"`
+	// Workspaces this user is a member of, ordered by joined_at ascending.
+	// When queried via `viewer`, this enumerates every workspace whose
+	// content the client should render — Pulse's multi-workspace UI is
+	// unified, not a switcher.
+	Workspaces []*Workspace `json:"workspaces"`
+	// True iff this user holds the server-owner flag. Server owners may
+	// create new workspaces, impersonate other principals, and manage
+	// server-level settings. Only meaningful for the viewer themselves;
+	// other users' value is hidden as false.
+	IsServerOwner bool `json:"isServerOwner"`
 }
 
 func (User) IsPrincipal()                    {}
@@ -490,6 +519,28 @@ func (this User) GetKind() PrincipalKind     { return this.Kind }
 func (this User) GetStatus() PrincipalStatus { return this.Status }
 func (this User) GetDisplayName() string     { return this.DisplayName }
 func (this User) GetHomeTag() *Tag           { return this.HomeTag }
+
+type Workspace struct {
+	ID                  string `json:"id"`
+	DisplayName         string `json:"displayName"`
+	RetentionWindowDays int    `json:"retentionWindowDays"`
+	// The workspace's root tag. Top-level workspace tags hang under it; the
+	// root's slug is the sentinel "workspace" and is never displayed in
+	// paths or URLs. Display the workspace's `displayName` instead.
+	RootTag *Tag `json:"rootTag"`
+	// The viewer's permission bundle on this workspace's root tag (with
+	// cascade), or null if the viewer holds no grant. Drives "can I
+	// manage this workspace?" UI affordances.
+	MyAccess *PermissionBundle `json:"myAccess,omitempty"`
+	// Members of this workspace. Visible to any current member; non-members
+	// see an empty list. Pagination is left to a future iteration.
+	Members []Principal `json:"members"`
+}
+
+type WorkspaceMembershipInput struct {
+	WorkspaceID string `json:"workspaceId"`
+	PrincipalID string `json:"principalId"`
+}
 
 type AttachmentOwnerKind string
 
@@ -1123,18 +1174,18 @@ func (e SubscriptionUrgency) MarshalJSON() ([]byte, error) {
 type TagRootKind string
 
 const (
-	TagRootKindOrg  TagRootKind = "ORG"
-	TagRootKindUser TagRootKind = "USER"
+	TagRootKindWorkspace TagRootKind = "WORKSPACE"
+	TagRootKindUser      TagRootKind = "USER"
 )
 
 var AllTagRootKind = []TagRootKind{
-	TagRootKindOrg,
+	TagRootKindWorkspace,
 	TagRootKindUser,
 }
 
 func (e TagRootKind) IsValid() bool {
 	switch e {
-	case TagRootKindOrg, TagRootKindUser:
+	case TagRootKindWorkspace, TagRootKindUser:
 		return true
 	}
 	return false

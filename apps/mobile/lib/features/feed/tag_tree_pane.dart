@@ -98,17 +98,27 @@ class TagTreePane extends ConsumerWidget {
               subtitle: 'Ask an admin to grant you access.',
             );
           }
-          // Partition roots into "Personal" (user-scoped) and "Spaces".
+          // Workspaces become their own section headers; their children
+          // render as top-level rows inside the section. The workspace
+          // root tag itself is never displayed as a tappable row — its
+          // `displayName` is the section title. User-rooted tags are
+          // grouped under a single "PERSONAL" header.
+          final workspaceRoots = roots
+              .where((r) => r.rootKind != GTagRootKind.USER)
+              .toList();
           final personal =
               roots.where((r) => r.rootKind == GTagRootKind.USER).toList();
-          final spaces =
-              roots.where((r) => r.rootKind != GTagRootKind.USER).toList();
           return ListView(
             padding: const EdgeInsets.only(top: 4, bottom: 12),
             children: [
-              if (spaces.isNotEmpty) ...[
-                const PulseSectionHead(title: 'SPACES'),
-                for (final root in spaces) _TagNode(node: root, depth: 0),
+              for (final root in workspaceRoots) ...[
+                PulseSectionHead(title: root.displayName.toUpperCase()),
+                for (final child in root.children)
+                  _RecursiveChild(
+                    child: child,
+                    depth: 0,
+                    inlineChildLevels: _inlineChildLevels - 1,
+                  ),
               ],
               if (personal.isNotEmpty) ...[
                 const PulseSectionHead(title: 'PERSONAL'),

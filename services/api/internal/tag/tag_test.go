@@ -18,7 +18,7 @@ func TestCreateRootTagOrg(t *testing.T) {
 	id, err := svc.Create(context.Background(), tag.CreateInput{
 		Slug:        "engineering",
 		DisplayName: "Engineering",
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root: %v", err)
@@ -63,7 +63,7 @@ func TestMoveSubtreeRewritesClosure(t *testing.T) {
 	pool := pgtest.Pool(t)
 	svc := &tag.Service{DB: pool}
 
-	root := mustCreateRoot(t, svc, "org")
+	root := mustCreateRoot(t, svc, "workspace")
 	a := mustCreateChild(t, svc, root, "a")
 	b := mustCreateChild(t, svc, root, "b")
 	a1 := mustCreateChild(t, svc, a, "a1")
@@ -105,7 +105,7 @@ func TestMoveCycleRefused(t *testing.T) {
 	pool := pgtest.Pool(t)
 	svc := &tag.Service{DB: pool}
 
-	root := mustCreateRoot(t, svc, "org")
+	root := mustCreateRoot(t, svc, "workspace")
 	a := mustCreateChild(t, svc, root, "a")
 	a1 := mustCreateChild(t, svc, a, "a1")
 
@@ -123,7 +123,7 @@ func TestMoveRootRefused(t *testing.T) {
 	pool := pgtest.Pool(t)
 	svc := &tag.Service{DB: pool}
 
-	root := mustCreateRoot(t, svc, "org")
+	root := mustCreateRoot(t, svc, "workspace")
 	other := mustCreateRoot(t, svc, "other")
 	if err := svc.Move(context.Background(), root, other); err != tag.ErrRootMove {
 		t.Fatalf("expected ErrRootMove, got %v", err)
@@ -134,7 +134,7 @@ func TestArchiveCascades(t *testing.T) {
 	pool := pgtest.Pool(t)
 	svc := &tag.Service{DB: pool}
 
-	root := mustCreateRoot(t, svc, "org")
+	root := mustCreateRoot(t, svc, "workspace")
 	a := mustCreateChild(t, svc, root, "a")
 	a1 := mustCreateChild(t, svc, a, "a1")
 
@@ -157,7 +157,7 @@ func TestRebuildClosureMatchesIncremental(t *testing.T) {
 	pool := pgtest.Pool(t)
 	svc := &tag.Service{DB: pool}
 
-	root := mustCreateRoot(t, svc, "org")
+	root := mustCreateRoot(t, svc, "workspace")
 	for i := 0; i < 8; i++ {
 		mustCreateChild(t, svc, root, fmt.Sprintf("child-%d", i))
 	}
@@ -229,7 +229,7 @@ func mustCreateRoot(t *testing.T, svc *tag.Service, slug string) int64 {
 	id, err := svc.Create(context.Background(), tag.CreateInput{
 		Slug:        slug,
 		DisplayName: slug,
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create root %q: %v", slug, err)
@@ -244,7 +244,7 @@ func mustCreateChild(t *testing.T, svc *tag.Service, parent int64, slug string) 
 		ParentID:    &p,
 		Slug:        slug,
 		DisplayName: slug,
-		RootKind:    tag.RootKindOrg,
+		RootKind:    tag.RootKindWorkspace,
 	})
 	if err != nil {
 		t.Fatalf("create child %q under %d: %v", slug, parent, err)

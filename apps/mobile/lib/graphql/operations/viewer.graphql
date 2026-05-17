@@ -4,10 +4,22 @@ query Viewer {
     globalUri
     displayName
     email
+    isServerOwner
     homeTag {
       id
       slug
       displayName
+    }
+    workspaces {
+      id
+      displayName
+      retentionWindowDays
+      myAccess
+      rootTag {
+        id
+        slug
+        displayName
+      }
     }
   }
 }

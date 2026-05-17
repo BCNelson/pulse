@@ -96,7 +96,7 @@ func TestPostReactionLoaderViewerScoped(t *testing.T) {
 	tagID := ids.New(ids.KindTag)
 	if _, err := pool.Exec(ctx, `
         INSERT INTO tags (id, parent_id, slug, display_name, root_kind, defaults)
-        VALUES ($1, NULL, 'org', 'Org', 'org', '{}')
+        VALUES ($1, NULL, 'workspace', 'Workspace', 'workspace', '{}')
     `, tagID); err != nil {
 		t.Fatalf("tag: %v", err)
 	}

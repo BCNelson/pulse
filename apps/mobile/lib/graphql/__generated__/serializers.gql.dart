@@ -15,6 +15,7 @@ import 'package:pulse/graphql/__generated__/schema.schema.gql.dart'
         GCreatePostInput,
         GCreateTagInput,
         GCreateTaskInput,
+        GCreateWorkspaceInput,
         GDecisionStatus,
         GDevicePlatform,
         GEditPostInput,
@@ -38,7 +39,9 @@ import 'package:pulse/graphql/__generated__/schema.schema.gql.dart'
         GTagRootKind,
         GTaskStatus,
         GTaskTagInput,
-        GTime;
+        GTime,
+        GUpdateWorkspaceInput,
+        GWorkspaceMembershipInput;
 import 'package:pulse/graphql/operations/__generated__/chat.data.gql.dart'
     show
         GChatRoomDetailData,
@@ -392,11 +395,49 @@ import 'package:pulse/graphql/operations/__generated__/tag_tree.req.gql.dart'
 import 'package:pulse/graphql/operations/__generated__/tag_tree.var.gql.dart'
     show GTagBySlugPathVars, GTagChildrenVars, GTagSummaryVars, GTagTreeVars;
 import 'package:pulse/graphql/operations/__generated__/viewer.data.gql.dart'
-    show GViewerData, GViewerData_viewer, GViewerData_viewer_homeTag;
+    show
+        GViewerData,
+        GViewerData_viewer,
+        GViewerData_viewer_homeTag,
+        GViewerData_viewer_workspaces,
+        GViewerData_viewer_workspaces_rootTag;
 import 'package:pulse/graphql/operations/__generated__/viewer.req.gql.dart'
     show GViewerReq;
 import 'package:pulse/graphql/operations/__generated__/viewer.var.gql.dart'
     show GViewerVars;
+import 'package:pulse/graphql/operations/__generated__/workspace.data.gql.dart'
+    show
+        GWorkspaceMembersData_viewer_workspaces_members,
+        GAddWorkspaceMemberData,
+        GAddWorkspaceMemberData_addWorkspaceMember,
+        GAddWorkspaceMemberData_addWorkspaceMember_members,
+        GCreateWorkspaceData,
+        GCreateWorkspaceData_createWorkspace,
+        GCreateWorkspaceData_createWorkspace_rootTag,
+        GRemoveWorkspaceMemberData,
+        GRemoveWorkspaceMemberData_removeWorkspaceMember,
+        GRemoveWorkspaceMemberData_removeWorkspaceMember_members,
+        GUpdateWorkspaceData,
+        GUpdateWorkspaceData_updateWorkspace,
+        GWorkspaceMembersData,
+        GWorkspaceMembersData_viewer,
+        GWorkspaceMembersData_viewer_workspaces,
+        GWorkspaceMembersData_viewer_workspaces_members__asUser,
+        GWorkspaceMembersData_viewer_workspaces_members__base;
+import 'package:pulse/graphql/operations/__generated__/workspace.req.gql.dart'
+    show
+        GAddWorkspaceMemberReq,
+        GCreateWorkspaceReq,
+        GRemoveWorkspaceMemberReq,
+        GUpdateWorkspaceReq,
+        GWorkspaceMembersReq;
+import 'package:pulse/graphql/operations/__generated__/workspace.var.gql.dart'
+    show
+        GAddWorkspaceMemberVars,
+        GCreateWorkspaceVars,
+        GRemoveWorkspaceMemberVars,
+        GUpdateWorkspaceVars,
+        GWorkspaceMembersVars;
 
 part 'serializers.gql.g.dart';
 
@@ -406,8 +447,14 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   ..add(GNotificationSummaryData_source.serializer)
   ..add(GNotificationsInboxData_notifications_edges_node_source.serializer)
   ..add(GSearchData_search_edges_node.serializer)
+  ..add(GWorkspaceMembersData_viewer_workspaces_members.serializer)
   ..addPlugin(StandardJsonPlugin());
 @SerializersFor([
+  GAddWorkspaceMemberData,
+  GAddWorkspaceMemberData_addWorkspaceMember,
+  GAddWorkspaceMemberData_addWorkspaceMember_members,
+  GAddWorkspaceMemberReq,
+  GAddWorkspaceMemberVars,
   GAttachmentOwnerKind,
   GChatRoomDetailData,
   GChatRoomDetailData_chatRoom,
@@ -475,6 +522,12 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GCreatePostVars,
   GCreateTagInput,
   GCreateTaskInput,
+  GCreateWorkspaceData,
+  GCreateWorkspaceData_createWorkspace,
+  GCreateWorkspaceData_createWorkspace_rootTag,
+  GCreateWorkspaceInput,
+  GCreateWorkspaceReq,
+  GCreateWorkspaceVars,
   GDecisionStatus,
   GDevicePlatform,
   GEditPostInput,
@@ -675,6 +728,11 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GRegisterDeviceTokenData,
   GRegisterDeviceTokenReq,
   GRegisterDeviceTokenVars,
+  GRemoveWorkspaceMemberData,
+  GRemoveWorkspaceMemberData_removeWorkspaceMember,
+  GRemoveWorkspaceMemberData_removeWorkspaceMember_members,
+  GRemoveWorkspaceMemberReq,
+  GRemoveWorkspaceMemberVars,
   GSearchData,
   GSearchData_search,
   GSearchData_search_edges,
@@ -746,9 +804,16 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GUnregisterDeviceTokenData,
   GUnregisterDeviceTokenReq,
   GUnregisterDeviceTokenVars,
+  GUpdateWorkspaceData,
+  GUpdateWorkspaceData_updateWorkspace,
+  GUpdateWorkspaceInput,
+  GUpdateWorkspaceReq,
+  GUpdateWorkspaceVars,
   GViewerData,
   GViewerData_viewer,
   GViewerData_viewer_homeTag,
+  GViewerData_viewer_workspaces,
+  GViewerData_viewer_workspaces_rootTag,
   GViewerImpersonationStateData,
   GViewerImpersonationStateData_viewerImpersonationState,
   GViewerImpersonationStateData_viewerImpersonationState_acting,
@@ -757,5 +822,13 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GViewerImpersonationStateVars,
   GViewerReq,
   GViewerVars,
+  GWorkspaceMembersData,
+  GWorkspaceMembersData_viewer,
+  GWorkspaceMembersData_viewer_workspaces,
+  GWorkspaceMembersData_viewer_workspaces_members__asUser,
+  GWorkspaceMembersData_viewer_workspaces_members__base,
+  GWorkspaceMembersReq,
+  GWorkspaceMembersVars,
+  GWorkspaceMembershipInput,
 ])
 final Serializers serializers = _serializersBuilder.build();

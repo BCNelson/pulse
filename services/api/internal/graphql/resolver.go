@@ -17,6 +17,7 @@ import (
 	"github.com/bcnelson/pulse/services/api/internal/search"
 	"github.com/bcnelson/pulse/services/api/internal/tag"
 	"github.com/bcnelson/pulse/services/api/internal/task"
+	"github.com/bcnelson/pulse/services/api/internal/workspace"
 )
 
 // Resolver carries the per-process services every GraphQL resolver leans on.
@@ -39,4 +40,5 @@ type Resolver struct {
 	Push          *push.Service
 	Attachments   *attachment.Service
 	Realtime      *realtime.Dispatcher
+	Workspaces    *workspace.Service
 }
