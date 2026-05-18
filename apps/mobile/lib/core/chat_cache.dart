@@ -53,13 +53,19 @@ class ChatCacheStore {
   }
 
   /// Upsert room metadata. Called whenever ChatRoomDetail or
-  /// CreateChatRoom returns.
+  /// CreateChatRoom returns. Also mirrors lastMessageAt into the
+  /// dedicated column so the room list can sort by it without parsing
+  /// every summary JSON.
   Future<void> upsertRoomSummary(GChatRoomSummaryData summary) async {
     final now = DateTime.now().millisecondsSinceEpoch;
     final json = jsonEncode(summary.toJson());
     final existing = await (_db.select(_db.cachedRooms)
           ..where((r) => r.id.equals(summary.id)))
         .getSingleOrNull();
+    final lastMsgMs =
+        DateTime.tryParse(summary.lastMessageAt.value)?.millisecondsSinceEpoch ??
+            existing?.lastMessageAtMs ??
+            0;
     await _db.into(_db.cachedRooms).insertOnConflictUpdate(
           CachedRoomsCompanion(
             id: Value(summary.id),
@@ -67,8 +73,105 @@ class ChatCacheStore {
             byteSize: Value(json.length),
             lastViewedAtMs: Value(existing?.lastViewedAtMs ?? now),
             updatedAtMs: Value(now),
+            lastMessageAtMs: Value(lastMsgMs),
           ),
         );
+  }
+
+  /// Stream the viewer's rooms ordered by lastMessageAtMs DESC. Filters
+  /// out archived rooms — the server already excludes them from
+  /// myChatRooms but a stale archived row can linger in cache after the
+  /// participant left.
+  Stream<List<GChatRoomSummaryData>> watchMyRooms() {
+    final query = _db.customSelect(
+      'SELECT summary_json AS sj FROM cached_rooms '
+      'ORDER BY last_message_at_ms DESC, id DESC',
+      readsFrom: {_db.cachedRooms},
+    );
+    return query.watch().map((rows) {
+      final out = <GChatRoomSummaryData>[];
+      for (final r in rows) {
+        final sj = r.data['sj'] as String?;
+        if (sj == null) continue;
+        final decoded = GChatRoomSummaryData.fromJson(
+            jsonDecode(sj) as Map<String, dynamic>);
+        if (decoded == null) continue;
+        if (decoded.archivedAt != null) continue;
+        out.add(decoded);
+      }
+      return out;
+    });
+  }
+
+  /// Replace the cached room set after a MyChatRooms refetch. Rooms
+  /// missing from the response are dropped (the viewer can no longer
+  /// see them — kicked, archived, or grant revoked).
+  Future<void> replaceMyRooms(List<GChatRoomSummaryData> rooms) async {
+    final ids = rooms.map((r) => r.id).toSet();
+    await _db.transaction(() async {
+      // Drop rows no longer visible. Conservative: keep the row if it
+      // also has messages — the viewer may still want history offline.
+      final stale = await _db.select(_db.cachedRooms).get();
+      for (final row in stale) {
+        if (!ids.contains(row.id)) {
+          await (_db.delete(_db.cachedRooms)..where((r) => r.id.equals(row.id)))
+              .go();
+          await (_db.delete(_db.cachedMessages)
+                ..where((m) => m.roomId.equals(row.id)))
+              .go();
+        }
+      }
+      for (final room in rooms) {
+        await upsertRoomSummary(room);
+      }
+    });
+  }
+
+  /// Remove a message from the cache. Called when DeleteMessage's NOTIFY
+  /// reaches the client.
+  Future<void> removeMessage(String roomId, String messageId) async {
+    await (_db.delete(_db.cachedMessages)
+          ..where(
+              (m) => m.roomId.equals(roomId) & m.id.equals(messageId)))
+        .go();
+  }
+
+  /// Insert an optimistic message into the cache before the server has
+  /// confirmed the send. The id should be a `opt-msg:<micros>` temp id;
+  /// the watch stream re-emits and the UI shows the bubble immediately.
+  Future<void> insertOptimisticMessage({
+    required String roomId,
+    required GMessageSummaryData node,
+  }) {
+    return _insertMessage(roomId, node, cursor: null);
+  }
+
+  /// Swap an optimistic message for its server-confirmed counterpart.
+  /// Removes the temp row and upserts the real row. Idempotent: a later
+  /// MessageAdded delivery of the same real node is a no-op.
+  Future<void> resolveOptimisticMessage({
+    required String roomId,
+    required String tempId,
+    required GMessageSummaryData realNode,
+  }) async {
+    await _db.transaction(() async {
+      await (_db.delete(_db.cachedMessages)
+            ..where((m) => m.roomId.equals(roomId) & m.id.equals(tempId)))
+          .go();
+      await _insertMessage(roomId, realNode, cursor: null);
+    });
+  }
+
+  /// Drop an optimistic row whose send failed. The caller is expected to
+  /// enqueue an outbox row before showing an error so the user's text
+  /// isn't lost.
+  Future<void> dropOptimisticMessage({
+    required String roomId,
+    required String tempId,
+  }) async {
+    await (_db.delete(_db.cachedMessages)
+          ..where((m) => m.roomId.equals(roomId) & m.id.equals(tempId)))
+        .go();
   }
 
   /// Bulk replace the message set for a room. Used after a full

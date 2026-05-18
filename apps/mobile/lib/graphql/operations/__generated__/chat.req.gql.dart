@@ -97,6 +97,84 @@ abstract class GChatRoomDetailReq
       );
 }
 
+abstract class GMyChatRoomsReq
+    implements
+        Built<GMyChatRoomsReq, GMyChatRoomsReqBuilder>,
+        _i1.OperationRequest<_i2.GMyChatRoomsData, _i3.GMyChatRoomsVars> {
+  GMyChatRoomsReq._();
+
+  factory GMyChatRoomsReq([void Function(GMyChatRoomsReqBuilder b) updates]) =
+      _$GMyChatRoomsReq;
+
+  static void _initializeBuilder(GMyChatRoomsReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'MyChatRooms',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GMyChatRoomsVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GMyChatRoomsData? Function(
+    _i2.GMyChatRoomsData?,
+    _i2.GMyChatRoomsData?,
+  )? get updateResult;
+  @override
+  _i2.GMyChatRoomsData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GMyChatRoomsData? parseData(Map<String, dynamic> json) =>
+      _i2.GMyChatRoomsData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GMyChatRoomsData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GMyChatRoomsData, _i3.GMyChatRoomsVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GMyChatRoomsReq> get serializer =>
+      _$gMyChatRoomsReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GMyChatRoomsReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GMyChatRoomsReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GMyChatRoomsReq.serializer,
+        json,
+      );
+}
+
 abstract class GSendMessageReq
     implements
         Built<GSendMessageReq, GSendMessageReqBuilder>,
@@ -255,6 +333,320 @@ abstract class GCreateChatRoomReq
       );
 }
 
+abstract class GCreateDMReq
+    implements
+        Built<GCreateDMReq, GCreateDMReqBuilder>,
+        _i1.OperationRequest<_i2.GCreateDMData, _i3.GCreateDMVars> {
+  GCreateDMReq._();
+
+  factory GCreateDMReq([void Function(GCreateDMReqBuilder b) updates]) =
+      _$GCreateDMReq;
+
+  static void _initializeBuilder(GCreateDMReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'CreateDM',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GCreateDMVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GCreateDMData? Function(
+    _i2.GCreateDMData?,
+    _i2.GCreateDMData?,
+  )? get updateResult;
+  @override
+  _i2.GCreateDMData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GCreateDMData? parseData(Map<String, dynamic> json) =>
+      _i2.GCreateDMData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GCreateDMData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GCreateDMData, _i3.GCreateDMVars> transformOperation(
+          _i4.Operation Function(_i4.Operation) transform) =>
+      this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GCreateDMReq> get serializer => _$gCreateDMReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GCreateDMReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GCreateDMReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GCreateDMReq.serializer,
+        json,
+      );
+}
+
+abstract class GEditMessageReq
+    implements
+        Built<GEditMessageReq, GEditMessageReqBuilder>,
+        _i1.OperationRequest<_i2.GEditMessageData, _i3.GEditMessageVars> {
+  GEditMessageReq._();
+
+  factory GEditMessageReq([void Function(GEditMessageReqBuilder b) updates]) =
+      _$GEditMessageReq;
+
+  static void _initializeBuilder(GEditMessageReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'EditMessage',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GEditMessageVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GEditMessageData? Function(
+    _i2.GEditMessageData?,
+    _i2.GEditMessageData?,
+  )? get updateResult;
+  @override
+  _i2.GEditMessageData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GEditMessageData? parseData(Map<String, dynamic> json) =>
+      _i2.GEditMessageData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GEditMessageData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GEditMessageData, _i3.GEditMessageVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GEditMessageReq> get serializer =>
+      _$gEditMessageReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GEditMessageReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GEditMessageReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GEditMessageReq.serializer,
+        json,
+      );
+}
+
+abstract class GDeleteMessageReq
+    implements
+        Built<GDeleteMessageReq, GDeleteMessageReqBuilder>,
+        _i1.OperationRequest<_i2.GDeleteMessageData, _i3.GDeleteMessageVars> {
+  GDeleteMessageReq._();
+
+  factory GDeleteMessageReq(
+          [void Function(GDeleteMessageReqBuilder b) updates]) =
+      _$GDeleteMessageReq;
+
+  static void _initializeBuilder(GDeleteMessageReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'DeleteMessage',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GDeleteMessageVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GDeleteMessageData? Function(
+    _i2.GDeleteMessageData?,
+    _i2.GDeleteMessageData?,
+  )? get updateResult;
+  @override
+  _i2.GDeleteMessageData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GDeleteMessageData? parseData(Map<String, dynamic> json) =>
+      _i2.GDeleteMessageData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GDeleteMessageData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GDeleteMessageData, _i3.GDeleteMessageVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GDeleteMessageReq> get serializer =>
+      _$gDeleteMessageReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GDeleteMessageReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GDeleteMessageReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GDeleteMessageReq.serializer,
+        json,
+      );
+}
+
+abstract class GPromoteMessageReq
+    implements
+        Built<GPromoteMessageReq, GPromoteMessageReqBuilder>,
+        _i1.OperationRequest<_i2.GPromoteMessageData, _i3.GPromoteMessageVars> {
+  GPromoteMessageReq._();
+
+  factory GPromoteMessageReq(
+          [void Function(GPromoteMessageReqBuilder b) updates]) =
+      _$GPromoteMessageReq;
+
+  static void _initializeBuilder(GPromoteMessageReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'PromoteMessage',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GPromoteMessageVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GPromoteMessageData? Function(
+    _i2.GPromoteMessageData?,
+    _i2.GPromoteMessageData?,
+  )? get updateResult;
+  @override
+  _i2.GPromoteMessageData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GPromoteMessageData? parseData(Map<String, dynamic> json) =>
+      _i2.GPromoteMessageData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GPromoteMessageData data) =>
+      data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GPromoteMessageData, _i3.GPromoteMessageVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GPromoteMessageReq> get serializer =>
+      _$gPromoteMessageReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GPromoteMessageReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GPromoteMessageReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GPromoteMessageReq.serializer,
+        json,
+      );
+}
+
 abstract class GMessageAddedReq
     implements
         Built<GMessageAddedReq, GMessageAddedReqBuilder>,
@@ -329,6 +721,84 @@ abstract class GMessageAddedReq
   static GMessageAddedReq? fromJson(Map<String, dynamic> json) =>
       _i6.serializers.deserializeWith(
         GMessageAddedReq.serializer,
+        json,
+      );
+}
+
+abstract class GRoomChangedReq
+    implements
+        Built<GRoomChangedReq, GRoomChangedReqBuilder>,
+        _i1.OperationRequest<_i2.GRoomChangedData, _i3.GRoomChangedVars> {
+  GRoomChangedReq._();
+
+  factory GRoomChangedReq([void Function(GRoomChangedReqBuilder b) updates]) =
+      _$GRoomChangedReq;
+
+  static void _initializeBuilder(GRoomChangedReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'RoomChanged',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GRoomChangedVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GRoomChangedData? Function(
+    _i2.GRoomChangedData?,
+    _i2.GRoomChangedData?,
+  )? get updateResult;
+  @override
+  _i2.GRoomChangedData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GRoomChangedData? parseData(Map<String, dynamic> json) =>
+      _i2.GRoomChangedData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GRoomChangedData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GRoomChangedData, _i3.GRoomChangedVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GRoomChangedReq> get serializer =>
+      _$gRoomChangedReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GRoomChangedReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GRoomChangedReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GRoomChangedReq.serializer,
         json,
       );
 }

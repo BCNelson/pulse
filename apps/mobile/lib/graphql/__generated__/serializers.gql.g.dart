@@ -14,6 +14,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GAddWorkspaceMemberReq.serializer)
       ..add(GAddWorkspaceMemberVars.serializer)
       ..add(GAttachmentOwnerKind.serializer)
+      ..add(GChatRoomChangeKind.serializer)
       ..add(GChatRoomDetailData.serializer)
       ..add(GChatRoomDetailData_chatRoom.serializer)
       ..add(GChatRoomDetailData_chatRoom_messages.serializer)
@@ -29,6 +30,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GChatRoomDetailData_chatRoom_messages_edges_node_referencedTags
           .serializer)
       ..add(GChatRoomDetailData_chatRoom_messages_edges_node_replyTo.serializer)
+      ..add(GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author
+          .serializer)
+      ..add(
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+              .serializer)
       ..add(GChatRoomDetailData_chatRoom_participants.serializer)
       ..add(GChatRoomDetailData_chatRoom_participants_principal.serializer)
       ..add(GChatRoomDetailData_chatRoom_tags.serializer)
@@ -69,6 +75,14 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GCreateCommentInput.serializer)
       ..add(GCreateCommentReq.serializer)
       ..add(GCreateCommentVars.serializer)
+      ..add(GCreateDMData.serializer)
+      ..add(GCreateDMData_createDM.serializer)
+      ..add(GCreateDMData_createDM_participants.serializer)
+      ..add(GCreateDMData_createDM_participants_principal.serializer)
+      ..add(GCreateDMData_createDM_tags.serializer)
+      ..add(GCreateDMInput.serializer)
+      ..add(GCreateDMReq.serializer)
+      ..add(GCreateDMVars.serializer)
       ..add(GCreatePostData.serializer)
       ..add(GCreatePostData_createPost.serializer)
       ..add(GCreatePostData_createPost_author.serializer)
@@ -92,7 +106,22 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GCreateWorkspaceReq.serializer)
       ..add(GCreateWorkspaceVars.serializer)
       ..add(GDecisionStatus.serializer)
+      ..add(GDeleteMessageData.serializer)
+      ..add(GDeleteMessageReq.serializer)
+      ..add(GDeleteMessageVars.serializer)
       ..add(GDevicePlatform.serializer)
+      ..add(GEditMessageData.serializer)
+      ..add(GEditMessageData_editMessage.serializer)
+      ..add(GEditMessageData_editMessage_author.serializer)
+      ..add(GEditMessageData_editMessage_author_homeTag.serializer)
+      ..add(GEditMessageData_editMessage_mentions.serializer)
+      ..add(GEditMessageData_editMessage_mentions_homeTag.serializer)
+      ..add(GEditMessageData_editMessage_referencedTags.serializer)
+      ..add(GEditMessageData_editMessage_replyTo.serializer)
+      ..add(GEditMessageData_editMessage_replyTo_author.serializer)
+      ..add(GEditMessageData_editMessage_replyTo_author_homeTag.serializer)
+      ..add(GEditMessageReq.serializer)
+      ..add(GEditMessageVars.serializer)
       ..add(GEditPostInput.serializer)
       ..add(GEditTaskInput.serializer)
       ..add(GEndImpersonationData.serializer)
@@ -170,6 +199,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GMessageAddedData_messageAdded_mentions_homeTag.serializer)
       ..add(GMessageAddedData_messageAdded_referencedTags.serializer)
       ..add(GMessageAddedData_messageAdded_replyTo.serializer)
+      ..add(GMessageAddedData_messageAdded_replyTo_author.serializer)
+      ..add(GMessageAddedData_messageAdded_replyTo_author_homeTag.serializer)
       ..add(GMessageAddedReq.serializer)
       ..add(GMessageAddedVars.serializer)
       ..add(GMessageSummaryData.serializer)
@@ -179,8 +210,21 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GMessageSummaryData_mentions_homeTag.serializer)
       ..add(GMessageSummaryData_referencedTags.serializer)
       ..add(GMessageSummaryData_replyTo.serializer)
+      ..add(GMessageSummaryData_replyTo_author.serializer)
+      ..add(GMessageSummaryData_replyTo_author_homeTag.serializer)
       ..add(GMessageSummaryReq.serializer)
       ..add(GMessageSummaryVars.serializer)
+      ..add(GMyChatRoomsData.serializer)
+      ..add(GMyChatRoomsData_myChatRooms.serializer)
+      ..add(GMyChatRoomsData_myChatRooms_edges.serializer)
+      ..add(GMyChatRoomsData_myChatRooms_edges_node.serializer)
+      ..add(GMyChatRoomsData_myChatRooms_edges_node_participants.serializer)
+      ..add(GMyChatRoomsData_myChatRooms_edges_node_participants_principal
+          .serializer)
+      ..add(GMyChatRoomsData_myChatRooms_edges_node_tags.serializer)
+      ..add(GMyChatRoomsData_myChatRooms_pageInfo.serializer)
+      ..add(GMyChatRoomsReq.serializer)
+      ..add(GMyChatRoomsVars.serializer)
       ..add(GNotificationFilter.serializer)
       ..add(GNotificationReason.serializer)
       ..add(GNotificationReceivedData.serializer)
@@ -297,6 +341,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GPostsForTagVars.serializer)
       ..add(GPrincipalKind.serializer)
       ..add(GPrincipalStatus.serializer)
+      ..add(GPromoteMessageData.serializer)
+      ..add(GPromoteMessageData_promoteMessage.serializer)
+      ..add(GPromoteMessageReq.serializer)
+      ..add(GPromoteMessageVars.serializer)
       ..add(GReactToPostData.serializer)
       ..add(GReactToPostData_reactToPost.serializer)
       ..add(GReactToPostData_reactToPost_reactions.serializer)
@@ -310,6 +358,14 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GRemoveWorkspaceMemberData_removeWorkspaceMember_members.serializer)
       ..add(GRemoveWorkspaceMemberReq.serializer)
       ..add(GRemoveWorkspaceMemberVars.serializer)
+      ..add(GRoomChangedData.serializer)
+      ..add(GRoomChangedData_roomChanged.serializer)
+      ..add(GRoomChangedData_roomChanged_room.serializer)
+      ..add(GRoomChangedData_roomChanged_room_participants.serializer)
+      ..add(GRoomChangedData_roomChanged_room_participants_principal.serializer)
+      ..add(GRoomChangedData_roomChanged_room_tags.serializer)
+      ..add(GRoomChangedReq.serializer)
+      ..add(GRoomChangedVars.serializer)
       ..add(GSearchData.serializer)
       ..add(GSearchData_search.serializer)
       ..add(GSearchData_search_edges.serializer)
@@ -338,6 +394,8 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GSendMessageData_sendMessage_mentions_homeTag.serializer)
       ..add(GSendMessageData_sendMessage_referencedTags.serializer)
       ..add(GSendMessageData_sendMessage_replyTo.serializer)
+      ..add(GSendMessageData_sendMessage_replyTo_author.serializer)
+      ..add(GSendMessageData_sendMessage_replyTo_author_homeTag.serializer)
       ..add(GSendMessageInput.serializer)
       ..add(GSendMessageReq.serializer)
       ..add(GSendMessageVars.serializer)
@@ -488,6 +546,14 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => ListBuilder<GCreateCommentData_createComment_reactions>())
       ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(GCreateDMData_createDM_tags)]),
+          () => ListBuilder<GCreateDMData_createDM_tags>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(GCreateDMData_createDM_participants)]),
+          () => ListBuilder<GCreateDMData_createDM_participants>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(GCreatePostData_createPost_comments_edges)
           ]),
@@ -505,6 +571,15 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList,
               const [const FullType(GCreatePostData_createPost_reactions)]),
           () => ListBuilder<GCreatePostData_createPost_reactions>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(GEditMessageData_editMessage_mentions)]),
+          () => ListBuilder<GEditMessageData_editMessage_mentions>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GEditMessageData_editMessage_referencedTags)
+          ]),
+          () => ListBuilder<GEditMessageData_editMessage_referencedTags>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(GMentionPreviewTagData_tagBySlugPath_posts_edges)
@@ -532,6 +607,21 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList,
               const [const FullType(GMessageSummaryData_referencedTags)]),
           () => ListBuilder<GMessageSummaryData_referencedTags>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(GMyChatRoomsData_myChatRooms_edges)]),
+          () => ListBuilder<GMyChatRoomsData_myChatRooms_edges>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GMyChatRoomsData_myChatRooms_edges_node_tags)
+          ]),
+          () => ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_tags>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GMyChatRoomsData_myChatRooms_edges_node_participants)
+          ]),
+          () => ListBuilder<
+              GMyChatRoomsData_myChatRooms_edges_node_participants>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(GNotificationReason)]),
@@ -655,6 +745,15 @@ Serializers _$serializers = (Serializers().toBuilder()
           () => ListBuilder<
               GRemoveWorkspaceMemberData_removeWorkspaceMember_members>())
       ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(GRoomChangedData_roomChanged_room_tags)]),
+          () => ListBuilder<GRoomChangedData_roomChanged_room_tags>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(GRoomChangedData_roomChanged_room_participants)
+          ]),
+          () => ListBuilder<GRoomChangedData_roomChanged_room_participants>())
+      ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(GSearchData_search_edges)]),
           () => ListBuilder<GSearchData_search_edges>())
@@ -731,6 +830,9 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType(GWorkspaceMembersData_viewer_workspaces_members)
           ]),
           () => ListBuilder<GWorkspaceMembersData_viewer_workspaces_members>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())

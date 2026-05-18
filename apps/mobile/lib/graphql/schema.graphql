@@ -452,6 +452,13 @@ type Query {
   post(id: ID!): Post
   task(id: ID!): Task
   chatRoom(id: ID!): ChatRoom
+  """
+  Chat rooms the viewer can see (direct participant or via a tag
+  grant), ordered by most recent activity. `before` excludes rooms
+  whose lastMessageAt is at or after that timestamp; combine with
+  `first` for backwards pagination.
+  """
+  myChatRooms(first: Int, before: Time): ChatRoomConnection!
 
   """
   Visible tag roots (tags with no parent, where the viewer holds any
@@ -619,6 +626,34 @@ type ChatRoom {
   messages(first: Int): MessageConnection!
   createdAt: Time!
   archivedAt: Time
+  """
+  Wall-clock time of the most recent activity on the room. Bumped on
+  every send. Drives room-list ordering on the client.
+  """
+  lastMessageAt: Time!
+}
+
+type ChatRoomEdge {
+  node: ChatRoom!
+  cursor: String!
+}
+
+type ChatRoomConnection {
+  edges: [ChatRoomEdge!]!
+  pageInfo: PageInfo!
+}
+
+enum ChatRoomChangeKind {
+  ROOM_CREATED
+  MESSAGE_ADDED
+  PARTICIPANT_CHANGED
+  ARCHIVED
+}
+
+type ChatRoomChange {
+  room: ChatRoom!
+  kind: ChatRoomChangeKind!
+  lastMessageAt: Time
 }
 
 type Message {
@@ -663,6 +698,15 @@ type TagStructureEvent {
 input CreateChatRoomInput {
   tagIds: [ID!]
   participantIds: [ID!]
+}
+
+input CreateDMInput {
+  """
+  Participant ids excluding the caller — the caller is always added
+  with an admin role. Empty or self-only is rejected (a DM needs at
+  least two distinct participants).
+  """
+  participantIds: [ID!]!
 }
 
 input SendMessageInput {
@@ -800,6 +844,12 @@ type Mutation {
   removeAttachment(attachmentId: ID!): Boolean!
 
   createChatRoom(input: CreateChatRoomInput!): ChatRoom!
+  """
+  Idempotent shortcut for opening a DM. Returns the existing DM whose
+  active participant set is exactly {viewer ∪ participantIds}, or
+  creates one with the caller as admin and the rest as members.
+  """
+  createDM(input: CreateDMInput!): ChatRoom!
   addParticipant(roomId: ID!, principalId: ID!, role: String): ChatRoom!
   removeParticipant(roomId: ID!, principalId: ID!): ChatRoom!
   addRoomTag(roomId: ID!, tagId: ID!): ChatRoom!
@@ -839,4 +889,11 @@ type Subscription {
   on connect — notifications are scoped to recipient_id = viewer.id.
   """
   notificationReceived: Notification!
+
+  """
+  Fires when any chat room visible to the viewer changes — a new message
+  lands, a new room with the viewer is created, participants change, or
+  the room is archived. Authorization is rechecked on every event.
+  """
+  roomChanged: ChatRoomChange!
 }

@@ -1417,6 +1417,38 @@ func (r *mutationResolver) CreateChatRoom(ctx context.Context, input model.Creat
 	return r.loadChatRoom(ctx, id)
 }
 
+// CreateDm is the resolver for the createDM field.
+func (r *mutationResolver) CreateDm(ctx context.Context, input model.CreateDMInput) (*model.ChatRoom, error) {
+	identity, err := requireIdentity(ctx)
+	if err != nil {
+		return nil, err
+	}
+	others := make([]int64, 0, len(input.ParticipantIds))
+	for _, s := range input.ParticipantIds {
+		pid, err := ids.ParseAs(ids.KindUser, s)
+		if err != nil {
+			return nil, fmt.Errorf("invalid participantId: %w", err)
+		}
+		if pid == identity.EffectiveID {
+			continue
+		}
+		others = append(others, pid)
+	}
+	if len(others) == 0 {
+		return nil, fmt.Errorf("at least one other participant required")
+	}
+	id, err := r.Chat.CreateOrFindDM(ctx, identity.EffectiveID, others)
+	if err != nil {
+		return nil, err
+	}
+	if err := r.Audit.Write(ctx, audit.Event{
+		Action: "chatroom.create_dm", TargetType: "chat_room", TargetID: id,
+	}); err != nil {
+		return nil, err
+	}
+	return r.loadChatRoom(ctx, id)
+}
+
 // AddParticipant is the resolver for the addParticipant field.
 func (r *mutationResolver) AddParticipant(ctx context.Context, roomID string, principalID string, role *string) (*model.ChatRoom, error) {
 	identity, err := requireIdentity(ctx)
@@ -1778,6 +1810,45 @@ func (r *queryResolver) ChatRoom(ctx context.Context, id string) (*model.ChatRoo
 		return nil, fmt.Errorf("invalid id: %w", err)
 	}
 	return r.loadChatRoom(ctx, rid)
+}
+
+// MyChatRooms is the resolver for the myChatRooms field.
+func (r *queryResolver) MyChatRooms(ctx context.Context, first *int, before *time.Time) (*model.ChatRoomConnection, error) {
+	identity, err := requireIdentity(ctx)
+	if err != nil {
+		return nil, err
+	}
+	limit := 50
+	if first != nil && *first > 0 && *first <= 200 {
+		limit = *first
+	}
+	predicate := perm.RoomVisibilityPredicateSQL("r.id", "$1")
+	rooms, err := r.Chat.ListMyRooms(ctx, identity.EffectiveID, predicate, limit, before)
+	if err != nil {
+		return nil, err
+	}
+	edges := make([]*model.ChatRoomEdge, 0, len(rooms))
+	for _, room := range rooms {
+		mr, err := r.loadChatRoom(ctx, room.ID)
+		if err != nil {
+			return nil, err
+		}
+		if mr == nil {
+			continue
+		}
+		edges = append(edges, &model.ChatRoomEdge{
+			Node:   mr,
+			Cursor: encodeCursor(cursor{CreatedAt: room.LastMessageAt, ID: room.ID}),
+		})
+	}
+	pi := &model.PageInfo{}
+	if len(edges) > 0 {
+		s := edges[0].Cursor
+		e := edges[len(edges)-1].Cursor
+		pi.StartCursor = &s
+		pi.EndCursor = &e
+	}
+	return &model.ChatRoomConnection{Edges: edges, PageInfo: pi}, nil
 }
 
 // MyTagRoots is the resolver for the myTagRoots field.
@@ -2297,6 +2368,78 @@ func (r *subscriptionResolver) NotificationReceived(ctx context.Context) (<-chan
 		}
 	}()
 	return out, nil
+}
+
+// RoomChanged is the resolver for the roomChanged field.
+func (r *subscriptionResolver) RoomChanged(ctx context.Context) (<-chan *model.ChatRoomChange, error) {
+	identity, err := requireIdentity(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := make(chan *model.ChatRoomChange, 8)
+	sub := r.Realtime.Subscribe("chat.user." + ids.FormatID(identity.EffectiveID))
+	go func() {
+		defer close(out)
+		defer sub.Close()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case ev, ok := <-sub.Ch:
+				if !ok {
+					return
+				}
+				var p struct {
+					RoomID        string  `json:"room_id"`
+					Kind          string  `json:"kind"`
+					LastMessageAt *string `json:"last_message_at,omitempty"`
+				}
+				if err := json.Unmarshal(ev.Payload, &p); err != nil || p.RoomID == "" {
+					continue
+				}
+				rid, err := ids.ParseAs(ids.KindRoom, p.RoomID)
+				if err != nil {
+					continue
+				}
+				// Recheck visibility per event so revoked access cuts off
+				// further deliveries mid-session.
+				stillCan, err := r.Perm.CanInRoom(ctx, identity.EffectiveID, rid)
+				if err != nil || !stillCan {
+					continue
+				}
+				room, err := r.loadChatRoom(ctx, rid)
+				if err != nil || room == nil {
+					continue
+				}
+				kind := mapRoomChangeKind(p.Kind)
+				var lastAt *time.Time
+				if p.LastMessageAt != nil {
+					if t, err := time.Parse(time.RFC3339Nano, *p.LastMessageAt); err == nil {
+						lastAt = &t
+					}
+				}
+				select {
+				case out <- &model.ChatRoomChange{Room: room, Kind: kind, LastMessageAt: lastAt}:
+				case <-ctx.Done():
+					return
+				}
+			}
+		}
+	}()
+	return out, nil
+}
+
+func mapRoomChangeKind(s string) model.ChatRoomChangeKind {
+	switch s {
+	case "room_created":
+		return model.ChatRoomChangeKindRoomCreated
+	case "message_added":
+		return model.ChatRoomChangeKindMessageAdded
+	case "archived":
+		return model.ChatRoomChangeKindArchived
+	default:
+		return model.ChatRoomChangeKindParticipantChanged
+	}
 }
 
 // Children is the resolver for the children field.

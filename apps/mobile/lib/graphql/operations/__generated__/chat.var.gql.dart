@@ -33,6 +33,30 @@ abstract class GChatRoomDetailVars
       );
 }
 
+abstract class GMyChatRoomsVars
+    implements Built<GMyChatRoomsVars, GMyChatRoomsVarsBuilder> {
+  GMyChatRoomsVars._();
+
+  factory GMyChatRoomsVars([void Function(GMyChatRoomsVarsBuilder b) updates]) =
+      _$GMyChatRoomsVars;
+
+  int? get first;
+  _i2.GTime? get before;
+  static Serializer<GMyChatRoomsVars> get serializer =>
+      _$gMyChatRoomsVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GMyChatRoomsVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GMyChatRoomsVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GMyChatRoomsVars.serializer,
+        json,
+      );
+}
+
 abstract class GSendMessageVars
     implements Built<GSendMessageVars, GSendMessageVarsBuilder> {
   GSendMessageVars._();
@@ -80,6 +104,100 @@ abstract class GCreateChatRoomVars
       );
 }
 
+abstract class GCreateDMVars
+    implements Built<GCreateDMVars, GCreateDMVarsBuilder> {
+  GCreateDMVars._();
+
+  factory GCreateDMVars([void Function(GCreateDMVarsBuilder b) updates]) =
+      _$GCreateDMVars;
+
+  _i2.GCreateDMInput get input;
+  static Serializer<GCreateDMVars> get serializer => _$gCreateDMVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GCreateDMVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GCreateDMVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GCreateDMVars.serializer,
+        json,
+      );
+}
+
+abstract class GEditMessageVars
+    implements Built<GEditMessageVars, GEditMessageVarsBuilder> {
+  GEditMessageVars._();
+
+  factory GEditMessageVars([void Function(GEditMessageVarsBuilder b) updates]) =
+      _$GEditMessageVars;
+
+  String get messageId;
+  String get body;
+  static Serializer<GEditMessageVars> get serializer =>
+      _$gEditMessageVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GEditMessageVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GEditMessageVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GEditMessageVars.serializer,
+        json,
+      );
+}
+
+abstract class GDeleteMessageVars
+    implements Built<GDeleteMessageVars, GDeleteMessageVarsBuilder> {
+  GDeleteMessageVars._();
+
+  factory GDeleteMessageVars(
+          [void Function(GDeleteMessageVarsBuilder b) updates]) =
+      _$GDeleteMessageVars;
+
+  String get messageId;
+  static Serializer<GDeleteMessageVars> get serializer =>
+      _$gDeleteMessageVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GDeleteMessageVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GDeleteMessageVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GDeleteMessageVars.serializer,
+        json,
+      );
+}
+
+abstract class GPromoteMessageVars
+    implements Built<GPromoteMessageVars, GPromoteMessageVarsBuilder> {
+  GPromoteMessageVars._();
+
+  factory GPromoteMessageVars(
+          [void Function(GPromoteMessageVarsBuilder b) updates]) =
+      _$GPromoteMessageVars;
+
+  String get messageId;
+  static Serializer<GPromoteMessageVars> get serializer =>
+      _$gPromoteMessageVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GPromoteMessageVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GPromoteMessageVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GPromoteMessageVars.serializer,
+        json,
+      );
+}
+
 abstract class GMessageAddedVars
     implements Built<GMessageAddedVars, GMessageAddedVarsBuilder> {
   GMessageAddedVars._();
@@ -100,6 +218,28 @@ abstract class GMessageAddedVars
   static GMessageAddedVars? fromJson(Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GMessageAddedVars.serializer,
+        json,
+      );
+}
+
+abstract class GRoomChangedVars
+    implements Built<GRoomChangedVars, GRoomChangedVarsBuilder> {
+  GRoomChangedVars._();
+
+  factory GRoomChangedVars([void Function(GRoomChangedVarsBuilder b) updates]) =
+      _$GRoomChangedVars;
+
+  static Serializer<GRoomChangedVars> get serializer =>
+      _$gRoomChangedVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GRoomChangedVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GRoomChangedVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GRoomChangedVars.serializer,
         json,
       );
 }

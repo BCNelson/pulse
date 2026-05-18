@@ -3,6 +3,7 @@ fragment MessageSummary on Message {
   body
   createdAt
   editedAt
+  deletedAt
   author {
     id
     displayName
@@ -28,6 +29,15 @@ fragment MessageSummary on Message {
   replyTo {
     id
     body
+    createdAt
+    author {
+      id
+      displayName
+      homeTag {
+        slug
+        path
+      }
+    }
   }
 }
 
@@ -36,6 +46,7 @@ fragment ChatRoomSummary on ChatRoom {
   isDM
   createdAt
   archivedAt
+  lastMessageAt
   tags {
     id
     slug
@@ -63,6 +74,21 @@ query ChatRoomDetail($id: ID!) {
   }
 }
 
+query MyChatRooms($first: Int, $before: Time) {
+  myChatRooms(first: $first, before: $before) {
+    edges {
+      cursor
+      node {
+        ...ChatRoomSummary
+      }
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}
+
 mutation SendMessage($input: SendMessageInput!) {
   sendMessage(input: $input) {
     ...MessageSummary
@@ -75,8 +101,40 @@ mutation CreateChatRoom($input: CreateChatRoomInput!) {
   }
 }
 
+mutation CreateDM($input: CreateDMInput!) {
+  createDM(input: $input) {
+    ...ChatRoomSummary
+  }
+}
+
+mutation EditMessage($messageId: ID!, $body: String!) {
+  editMessage(messageId: $messageId, body: $body) {
+    ...MessageSummary
+  }
+}
+
+mutation DeleteMessage($messageId: ID!) {
+  deleteMessage(messageId: $messageId)
+}
+
+mutation PromoteMessage($messageId: ID!) {
+  promoteMessage(messageId: $messageId) {
+    id
+  }
+}
+
 subscription MessageAdded($roomId: ID!) {
   messageAdded(roomId: $roomId) {
     ...MessageSummary
+  }
+}
+
+subscription RoomChanged {
+  roomChanged {
+    kind
+    lastMessageAt
+    room {
+      ...ChatRoomSummary
+    }
   }
 }

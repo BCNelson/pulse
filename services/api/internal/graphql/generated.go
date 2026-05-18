@@ -77,14 +77,31 @@ type ComplexityRoot struct {
 	}
 
 	ChatRoom struct {
-		ArchivedAt   func(childComplexity int) int
-		CreatedAt    func(childComplexity int) int
-		GlobalURI    func(childComplexity int) int
-		ID           func(childComplexity int) int
-		IsDm         func(childComplexity int) int
-		Messages     func(childComplexity int, first *int) int
-		Participants func(childComplexity int) int
-		Tags         func(childComplexity int) int
+		ArchivedAt    func(childComplexity int) int
+		CreatedAt     func(childComplexity int) int
+		GlobalURI     func(childComplexity int) int
+		ID            func(childComplexity int) int
+		IsDm          func(childComplexity int) int
+		LastMessageAt func(childComplexity int) int
+		Messages      func(childComplexity int, first *int) int
+		Participants  func(childComplexity int) int
+		Tags          func(childComplexity int) int
+	}
+
+	ChatRoomChange struct {
+		Kind          func(childComplexity int) int
+		LastMessageAt func(childComplexity int) int
+		Room          func(childComplexity int) int
+	}
+
+	ChatRoomConnection struct {
+		Edges    func(childComplexity int) int
+		PageInfo func(childComplexity int) int
+	}
+
+	ChatRoomEdge struct {
+		Cursor func(childComplexity int) int
+		Node   func(childComplexity int) int
 	}
 
 	ChatRoomParticipant struct {
@@ -167,6 +184,7 @@ type ComplexityRoot struct {
 		ConfirmAttachmentUpload  func(childComplexity int, attachmentID string, sha256 *string) int
 		CreateChatRoom           func(childComplexity int, input model.CreateChatRoomInput) int
 		CreateComment            func(childComplexity int, input model.CreateCommentInput) int
+		CreateDm                 func(childComplexity int, input model.CreateDMInput) int
 		CreatePost               func(childComplexity int, input model.CreatePostInput) int
 		CreateTag                func(childComplexity int, input model.CreateTagInput) int
 		CreateTask               func(childComplexity int, input model.CreateTaskInput) int
@@ -295,6 +313,7 @@ type ComplexityRoot struct {
 	Query struct {
 		ChatRoom                 func(childComplexity int, id string) int
 		Health                   func(childComplexity int) int
+		MyChatRooms              func(childComplexity int, first *int, before *time.Time) int
 		MyTagRoots               func(childComplexity int) int
 		Notifications            func(childComplexity int, first *int, after *string, filter *model.NotificationFilter) int
 		Post                     func(childComplexity int, id string) int
@@ -331,6 +350,7 @@ type ComplexityRoot struct {
 		MessageAdded         func(childComplexity int, roomID string) int
 		NotificationReceived func(childComplexity int) int
 		PostChanged          func(childComplexity int, tagID string, includeDescendants *bool) int
+		RoomChanged          func(childComplexity int) int
 		TagStructureChanged  func(childComplexity int, tagID string) int
 	}
 
@@ -510,6 +530,7 @@ type MutationResolver interface {
 	ConfirmAttachmentUpload(ctx context.Context, attachmentID string, sha256 *string) (*model.Attachment, error)
 	RemoveAttachment(ctx context.Context, attachmentID string) (bool, error)
 	CreateChatRoom(ctx context.Context, input model.CreateChatRoomInput) (*model.ChatRoom, error)
+	CreateDm(ctx context.Context, input model.CreateDMInput) (*model.ChatRoom, error)
 	AddParticipant(ctx context.Context, roomID string, principalID string, role *string) (*model.ChatRoom, error)
 	RemoveParticipant(ctx context.Context, roomID string, principalID string) (*model.ChatRoom, error)
 	AddRoomTag(ctx context.Context, roomID string, tagID string) (*model.ChatRoom, error)
@@ -533,6 +554,7 @@ type QueryResolver interface {
 	Post(ctx context.Context, id string) (*model.Post, error)
 	Task(ctx context.Context, id string) (*model.Task, error)
 	ChatRoom(ctx context.Context, id string) (*model.ChatRoom, error)
+	MyChatRooms(ctx context.Context, first *int, before *time.Time) (*model.ChatRoomConnection, error)
 	MyTagRoots(ctx context.Context) ([]*model.Tag, error)
 	ViewerImpersonationState(ctx context.Context) (*model.ImpersonationState, error)
 	Notifications(ctx context.Context, first *int, after *string, filter *model.NotificationFilter) (*model.NotificationConnection, error)
@@ -546,6 +568,7 @@ type SubscriptionResolver interface {
 	PostChanged(ctx context.Context, tagID string, includeDescendants *bool) (<-chan *model.Post, error)
 	TagStructureChanged(ctx context.Context, tagID string) (<-chan *model.TagStructureEvent, error)
 	NotificationReceived(ctx context.Context) (<-chan *model.Notification, error)
+	RoomChanged(ctx context.Context) (<-chan *model.ChatRoomChange, error)
 }
 type TagResolver interface {
 	Children(ctx context.Context, obj *model.Tag) ([]*model.Tag, error)
@@ -739,6 +762,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ChatRoom.IsDm(childComplexity), true
+	case "ChatRoom.lastMessageAt":
+		if e.ComplexityRoot.ChatRoom.LastMessageAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoom.LastMessageAt(childComplexity), true
 	case "ChatRoom.messages":
 		if e.ComplexityRoot.ChatRoom.Messages == nil {
 			break
@@ -762,6 +791,51 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ChatRoom.Tags(childComplexity), true
+
+	case "ChatRoomChange.kind":
+		if e.ComplexityRoot.ChatRoomChange.Kind == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomChange.Kind(childComplexity), true
+	case "ChatRoomChange.lastMessageAt":
+		if e.ComplexityRoot.ChatRoomChange.LastMessageAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomChange.LastMessageAt(childComplexity), true
+	case "ChatRoomChange.room":
+		if e.ComplexityRoot.ChatRoomChange.Room == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomChange.Room(childComplexity), true
+
+	case "ChatRoomConnection.edges":
+		if e.ComplexityRoot.ChatRoomConnection.Edges == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomConnection.Edges(childComplexity), true
+	case "ChatRoomConnection.pageInfo":
+		if e.ComplexityRoot.ChatRoomConnection.PageInfo == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomConnection.PageInfo(childComplexity), true
+
+	case "ChatRoomEdge.cursor":
+		if e.ComplexityRoot.ChatRoomEdge.Cursor == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomEdge.Cursor(childComplexity), true
+	case "ChatRoomEdge.node":
+		if e.ComplexityRoot.ChatRoomEdge.Node == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChatRoomEdge.Node(childComplexity), true
 
 	case "ChatRoomParticipant.joinedAt":
 		if e.ComplexityRoot.ChatRoomParticipant.JoinedAt == nil {
@@ -1124,6 +1198,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.CreateComment(childComplexity, args["input"].(model.CreateCommentInput)), true
+	case "Mutation.createDM":
+		if e.ComplexityRoot.Mutation.CreateDm == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_createDM_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.CreateDm(childComplexity, args["input"].(model.CreateDMInput)), true
 	case "Mutation.createPost":
 		if e.ComplexityRoot.Mutation.CreatePost == nil {
 			break
@@ -1953,6 +2038,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Query.Health(childComplexity), true
 
+	case "Query.myChatRooms":
+		if e.ComplexityRoot.Query.MyChatRooms == nil {
+			break
+		}
+
+		args, err := ec.field_Query_myChatRooms_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.MyChatRooms(childComplexity, args["first"].(*int), args["before"].(*time.Time)), true
 	case "Query.myTagRoots":
 		if e.ComplexityRoot.Query.MyTagRoots == nil {
 			break
@@ -2156,6 +2252,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Subscription.PostChanged(childComplexity, args["tagId"].(string), args["includeDescendants"].(*bool)), true
+	case "Subscription.roomChanged":
+		if e.ComplexityRoot.Subscription.RoomChanged == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Subscription.RoomChanged(childComplexity), true
 	case "Subscription.tagStructureChanged":
 		if e.ComplexityRoot.Subscription.TagStructureChanged == nil {
 			break
@@ -2662,6 +2764,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
 		ec.unmarshalInputCreateChatRoomInput,
 		ec.unmarshalInputCreateCommentInput,
+		ec.unmarshalInputCreateDMInput,
 		ec.unmarshalInputCreatePostInput,
 		ec.unmarshalInputCreateTagInput,
 		ec.unmarshalInputCreateTaskInput,
@@ -3224,6 +3327,13 @@ type Query {
   post(id: ID!): Post
   task(id: ID!): Task
   chatRoom(id: ID!): ChatRoom
+  """
+  Chat rooms the viewer can see (direct participant or via a tag
+  grant), ordered by most recent activity. ` + "`" + `before` + "`" + ` excludes rooms
+  whose lastMessageAt is at or after that timestamp; combine with
+  ` + "`" + `first` + "`" + ` for backwards pagination.
+  """
+  myChatRooms(first: Int, before: Time): ChatRoomConnection!
 
   """
   Visible tag roots (tags with no parent, where the viewer holds any
@@ -3391,6 +3501,34 @@ type ChatRoom {
   messages(first: Int): MessageConnection!
   createdAt: Time!
   archivedAt: Time
+  """
+  Wall-clock time of the most recent activity on the room. Bumped on
+  every send. Drives room-list ordering on the client.
+  """
+  lastMessageAt: Time!
+}
+
+type ChatRoomEdge {
+  node: ChatRoom!
+  cursor: String!
+}
+
+type ChatRoomConnection {
+  edges: [ChatRoomEdge!]!
+  pageInfo: PageInfo!
+}
+
+enum ChatRoomChangeKind {
+  ROOM_CREATED
+  MESSAGE_ADDED
+  PARTICIPANT_CHANGED
+  ARCHIVED
+}
+
+type ChatRoomChange {
+  room: ChatRoom!
+  kind: ChatRoomChangeKind!
+  lastMessageAt: Time
 }
 
 type Message {
@@ -3435,6 +3573,15 @@ type TagStructureEvent {
 input CreateChatRoomInput {
   tagIds: [ID!]
   participantIds: [ID!]
+}
+
+input CreateDMInput {
+  """
+  Participant ids excluding the caller — the caller is always added
+  with an admin role. Empty or self-only is rejected (a DM needs at
+  least two distinct participants).
+  """
+  participantIds: [ID!]!
 }
 
 input SendMessageInput {
@@ -3572,6 +3719,12 @@ type Mutation {
   removeAttachment(attachmentId: ID!): Boolean!
 
   createChatRoom(input: CreateChatRoomInput!): ChatRoom!
+  """
+  Idempotent shortcut for opening a DM. Returns the existing DM whose
+  active participant set is exactly {viewer ∪ participantIds}, or
+  creates one with the caller as admin and the rest as members.
+  """
+  createDM(input: CreateDMInput!): ChatRoom!
   addParticipant(roomId: ID!, principalId: ID!, role: String): ChatRoom!
   removeParticipant(roomId: ID!, principalId: ID!): ChatRoom!
   addRoomTag(roomId: ID!, tagId: ID!): ChatRoom!
@@ -3611,6 +3764,13 @@ type Subscription {
   on connect — notifications are scoped to recipient_id = viewer.id.
   """
   notificationReceived: Notification!
+
+  """
+  Fires when any chat room visible to the viewer changes — a new message
+  lands, a new room with the viewer is created, participants change, or
+  the room is archived. Authorization is rechecked on every event.
+  """
+  roomChanged: ChatRoomChange!
 }
 `, BuiltIn: false},
 }
@@ -3678,8 +3838,42 @@ func (ec *executionContext) childFields_ChatRoom(ctx context.Context, field grap
 		return ec.fieldContext_ChatRoom_createdAt(ctx, field)
 	case "archivedAt":
 		return ec.fieldContext_ChatRoom_archivedAt(ctx, field)
+	case "lastMessageAt":
+		return ec.fieldContext_ChatRoom_lastMessageAt(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type ChatRoom", field.Name)
+}
+
+func (ec *executionContext) childFields_ChatRoomChange(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "room":
+		return ec.fieldContext_ChatRoomChange_room(ctx, field)
+	case "kind":
+		return ec.fieldContext_ChatRoomChange_kind(ctx, field)
+	case "lastMessageAt":
+		return ec.fieldContext_ChatRoomChange_lastMessageAt(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ChatRoomChange", field.Name)
+}
+
+func (ec *executionContext) childFields_ChatRoomConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_ChatRoomConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_ChatRoomConnection_pageInfo(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ChatRoomConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_ChatRoomEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_ChatRoomEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_ChatRoomEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ChatRoomEdge", field.Name)
 }
 
 func (ec *executionContext) childFields_ChatRoomParticipant(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -4514,6 +4708,20 @@ func (ec *executionContext) field_Mutation_createComment_args(ctx context.Contex
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateCommentInput, error) {
 			return ec.unmarshalNCreateCommentInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐCreateCommentInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_createDM_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.CreateDMInput, error) {
+			return ec.unmarshalNCreateDMInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐCreateDMInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5385,6 +5593,28 @@ func (ec *executionContext) field_Query_chatRoom_args(ctx context.Context, rawAr
 		return nil, err
 	}
 	args["id"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_myChatRooms_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "first",
+		func(ctx context.Context, v any) (*int, error) {
+			return ec.unmarshalOInt2ᚖint(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["first"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "before",
+		func(ctx context.Context, v any) (*time.Time, error) {
+			return ec.unmarshalOTime2ᚖtimeᚐTime(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["before"] = arg1
 	return args, nil
 }
 
@@ -6489,6 +6719,226 @@ func (ec *executionContext) _ChatRoom_archivedAt(ctx context.Context, field grap
 }
 func (ec *executionContext) fieldContext_ChatRoom_archivedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("ChatRoom", field, false, false, errors.New("field of type Time does not have child fields"))
+}
+
+func (ec *executionContext) _ChatRoom_lastMessageAt(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoom) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoom_lastMessageAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LastMessageAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoom_lastMessageAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChatRoom", field, false, false, errors.New("field of type Time does not have child fields"))
+}
+
+func (ec *executionContext) _ChatRoomChange_room(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomChange) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomChange_room(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Room, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChatRoom) graphql.Marshaler {
+			return ec.marshalNChatRoom2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoom(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomChange_room(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ChatRoomChange",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoom(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ChatRoomChange_kind(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomChange) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomChange_kind(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Kind, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.ChatRoomChangeKind) graphql.Marshaler {
+			return ec.marshalNChatRoomChangeKind2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChangeKind(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomChange_kind(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChatRoomChange", field, false, false, errors.New("field of type ChatRoomChangeKind does not have child fields"))
+}
+
+func (ec *executionContext) _ChatRoomChange_lastMessageAt(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomChange) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomChange_lastMessageAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LastMessageAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *time.Time) graphql.Marshaler {
+			return ec.marshalOTime2ᚖtimeᚐTime(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomChange_lastMessageAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChatRoomChange", field, false, false, errors.New("field of type Time does not have child fields"))
+}
+
+func (ec *executionContext) _ChatRoomConnection_edges(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomConnection) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomConnection_edges(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Edges, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []*model.ChatRoomEdge) graphql.Marshaler {
+			return ec.marshalNChatRoomEdge2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomEdgeᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomConnection_edges(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ChatRoomConnection",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoomEdge(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ChatRoomConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomConnection) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomConnection_pageInfo(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PageInfo, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.PageInfo) graphql.Marshaler {
+			return ec.marshalNPageInfo2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐPageInfo(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomConnection_pageInfo(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ChatRoomConnection",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_PageInfo(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ChatRoomEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomEdge) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomEdge_node(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Node, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChatRoom) graphql.Marshaler {
+			return ec.marshalNChatRoom2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoom(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomEdge_node(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ChatRoomEdge",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoom(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ChatRoomEdge_cursor(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomEdge) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChatRoomEdge_cursor(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Cursor, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChatRoomEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChatRoomEdge", field, false, false, errors.New("field of type String does not have child fields"))
 }
 
 func (ec *executionContext) _ChatRoomParticipant_principal(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoomParticipant) (ret graphql.Marshaler) {
@@ -9715,6 +10165,50 @@ func (ec *executionContext) fieldContext_Mutation_createChatRoom(ctx context.Con
 	return fc, nil
 }
 
+func (ec *executionContext) _Mutation_createDM(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createDM(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateDm(ctx, fc.Args["input"].(model.CreateDMInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChatRoom) graphql.Marshaler {
+			return ec.marshalNChatRoom2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoom(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_createDM(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoom(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_createDM_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Mutation_addParticipant(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -11657,6 +12151,50 @@ func (ec *executionContext) fieldContext_Query_chatRoom(ctx context.Context, fie
 	return fc, nil
 }
 
+func (ec *executionContext) _Query_myChatRooms(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_myChatRooms(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().MyChatRooms(ctx, fc.Args["first"].(*int), fc.Args["before"].(*time.Time))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChatRoomConnection) graphql.Marshaler {
+			return ec.marshalNChatRoomConnection2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomConnection(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_myChatRooms(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoomConnection(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_myChatRooms_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Query_myTagRoots(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -12378,6 +12916,38 @@ func (ec *executionContext) fieldContext_Subscription_notificationReceived(_ con
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_Notification(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Subscription_roomChanged(ctx context.Context, field graphql.CollectedField) (ret func(ctx context.Context) graphql.Marshaler) {
+	return graphql.ResolveFieldStream(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Subscription_roomChanged(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Subscription().RoomChanged(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChatRoomChange) graphql.Marshaler {
+			return ec.marshalNChatRoomChange2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChange(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Subscription_roomChanged(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Subscription",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChatRoomChange(ctx, field)
 		},
 	}
 	return fc, nil
@@ -15532,6 +16102,36 @@ func (ec *executionContext) unmarshalInputCreateCommentInput(ctx context.Context
 	return it, nil
 }
 
+func (ec *executionContext) unmarshalInputCreateDMInput(ctx context.Context, obj any) (model.CreateDMInput, error) {
+	var it model.CreateDMInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"participantIds"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "participantIds":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("participantIds"))
+			data, err := ec.unmarshalNID2ᚕstringᚄ(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ParticipantIds = data
+		}
+	}
+	return it, nil
+}
+
 func (ec *executionContext) unmarshalInputCreatePostInput(ctx context.Context, obj any) (model.CreatePostInput, error) {
 	var it model.CreatePostInput
 	if obj == nil {
@@ -16699,6 +17299,145 @@ func (ec *executionContext) _ChatRoom(ctx context.Context, sel ast.SelectionSet,
 			}
 		case "archivedAt":
 			out.Values[i] = ec._ChatRoom_archivedAt(ctx, field, obj)
+		case "lastMessageAt":
+			out.Values[i] = ec._ChatRoom_lastMessageAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				atomic.AddUint32(&out.Invalids, 1)
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var chatRoomChangeImplementors = []string{"ChatRoomChange"}
+
+func (ec *executionContext) _ChatRoomChange(ctx context.Context, sel ast.SelectionSet, obj *model.ChatRoomChange) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, chatRoomChangeImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ChatRoomChange")
+		case "room":
+			out.Values[i] = ec._ChatRoomChange_room(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "kind":
+			out.Values[i] = ec._ChatRoomChange_kind(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "lastMessageAt":
+			out.Values[i] = ec._ChatRoomChange_lastMessageAt(ctx, field, obj)
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var chatRoomConnectionImplementors = []string{"ChatRoomConnection"}
+
+func (ec *executionContext) _ChatRoomConnection(ctx context.Context, sel ast.SelectionSet, obj *model.ChatRoomConnection) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, chatRoomConnectionImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ChatRoomConnection")
+		case "edges":
+			out.Values[i] = ec._ChatRoomConnection_edges(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "pageInfo":
+			out.Values[i] = ec._ChatRoomConnection_pageInfo(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var chatRoomEdgeImplementors = []string{"ChatRoomEdge"}
+
+func (ec *executionContext) _ChatRoomEdge(ctx context.Context, sel ast.SelectionSet, obj *model.ChatRoomEdge) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, chatRoomEdgeImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ChatRoomEdge")
+		case "node":
+			out.Values[i] = ec._ChatRoomEdge_node(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "cursor":
+			out.Values[i] = ec._ChatRoomEdge_cursor(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -17628,6 +18367,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "createDM":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_createDM(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "addParticipant":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_addParticipant(ctx, field)
@@ -18467,6 +19213,28 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
+		case "myChatRooms":
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._Query_myChatRooms(ctx, field)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
+			}
+
+			rrm := func(ctx context.Context) graphql.Marshaler {
+				return ec.OperationContext.RootResolverMiddleware(ctx,
+					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "myTagRoots":
 			field := field
 
@@ -18812,6 +19580,8 @@ func (ec *executionContext) _Subscription(ctx context.Context, sel ast.Selection
 		return ec._Subscription_tagStructureChanged(ctx, fields[0])
 	case "notificationReceived":
 		return ec._Subscription_notificationReceived(ctx, fields[0])
+	case "roomChanged":
+		return ec._Subscription_roomChanged(ctx, fields[0])
 	default:
 		panic("unknown field " + strconv.Quote(fields[0].Name))
 	}
@@ -20354,6 +21124,70 @@ func (ec *executionContext) marshalNChatRoom2ᚖgithubᚗcomᚋbcnelsonᚋpulse�
 	return ec._ChatRoom(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalNChatRoomChange2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChange(ctx context.Context, sel ast.SelectionSet, v model.ChatRoomChange) graphql.Marshaler {
+	return ec._ChatRoomChange(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNChatRoomChange2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChange(ctx context.Context, sel ast.SelectionSet, v *model.ChatRoomChange) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ChatRoomChange(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalNChatRoomChangeKind2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChangeKind(ctx context.Context, v any) (model.ChatRoomChangeKind, error) {
+	var res model.ChatRoomChangeKind
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNChatRoomChangeKind2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomChangeKind(ctx context.Context, sel ast.SelectionSet, v model.ChatRoomChangeKind) graphql.Marshaler {
+	return v
+}
+
+func (ec *executionContext) marshalNChatRoomConnection2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomConnection(ctx context.Context, sel ast.SelectionSet, v model.ChatRoomConnection) graphql.Marshaler {
+	return ec._ChatRoomConnection(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNChatRoomConnection2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomConnection(ctx context.Context, sel ast.SelectionSet, v *model.ChatRoomConnection) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ChatRoomConnection(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNChatRoomEdge2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomEdgeᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.ChatRoomEdge) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNChatRoomEdge2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomEdge(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNChatRoomEdge2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomEdge(ctx context.Context, sel ast.SelectionSet, v *model.ChatRoomEdge) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ChatRoomEdge(ctx, sel, v)
+}
+
 func (ec *executionContext) marshalNChatRoomParticipant2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoomParticipantᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.ChatRoomParticipant) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
@@ -20441,6 +21275,11 @@ func (ec *executionContext) unmarshalNCreateChatRoomInput2githubᚗcomᚋbcnelso
 
 func (ec *executionContext) unmarshalNCreateCommentInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐCreateCommentInput(ctx context.Context, v any) (model.CreateCommentInput, error) {
 	res, err := ec.unmarshalInputCreateCommentInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNCreateDMInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐCreateDMInput(ctx context.Context, v any) (model.CreateDMInput, error) {
+	res, err := ec.unmarshalInputCreateDMInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 

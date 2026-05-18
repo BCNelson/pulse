@@ -982,9 +982,17 @@ class $CachedRoomsTable extends CachedRooms
   late final GeneratedColumn<int> updatedAtMs = GeneratedColumn<int>(
       'updated_at_ms', aliasedName, false,
       type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _lastMessageAtMsMeta =
+      const VerificationMeta('lastMessageAtMs');
+  @override
+  late final GeneratedColumn<int> lastMessageAtMs = GeneratedColumn<int>(
+      'last_message_at_ms', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
   @override
   List<GeneratedColumn> get $columns =>
-      [id, summaryJson, byteSize, lastViewedAtMs, updatedAtMs];
+      [id, summaryJson, byteSize, lastViewedAtMs, updatedAtMs, lastMessageAtMs];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1030,6 +1038,12 @@ class $CachedRoomsTable extends CachedRooms
     } else if (isInserting) {
       context.missing(_updatedAtMsMeta);
     }
+    if (data.containsKey('last_message_at_ms')) {
+      context.handle(
+          _lastMessageAtMsMeta,
+          lastMessageAtMs.isAcceptableOrUnknown(
+              data['last_message_at_ms']!, _lastMessageAtMsMeta));
+    }
     return context;
   }
 
@@ -1049,6 +1063,8 @@ class $CachedRoomsTable extends CachedRooms
           .read(DriftSqlType.int, data['${effectivePrefix}last_viewed_at_ms'])!,
       updatedAtMs: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}updated_at_ms'])!,
+      lastMessageAtMs: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}last_message_at_ms'])!,
     );
   }
 
@@ -1064,12 +1080,14 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
   final int byteSize;
   final int lastViewedAtMs;
   final int updatedAtMs;
+  final int lastMessageAtMs;
   const CachedRoomRow(
       {required this.id,
       required this.summaryJson,
       required this.byteSize,
       required this.lastViewedAtMs,
-      required this.updatedAtMs});
+      required this.updatedAtMs,
+      required this.lastMessageAtMs});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1078,6 +1096,7 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
     map['byte_size'] = Variable<int>(byteSize);
     map['last_viewed_at_ms'] = Variable<int>(lastViewedAtMs);
     map['updated_at_ms'] = Variable<int>(updatedAtMs);
+    map['last_message_at_ms'] = Variable<int>(lastMessageAtMs);
     return map;
   }
 
@@ -1088,6 +1107,7 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
       byteSize: Value(byteSize),
       lastViewedAtMs: Value(lastViewedAtMs),
       updatedAtMs: Value(updatedAtMs),
+      lastMessageAtMs: Value(lastMessageAtMs),
     );
   }
 
@@ -1100,6 +1120,7 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
       byteSize: serializer.fromJson<int>(json['byteSize']),
       lastViewedAtMs: serializer.fromJson<int>(json['lastViewedAtMs']),
       updatedAtMs: serializer.fromJson<int>(json['updatedAtMs']),
+      lastMessageAtMs: serializer.fromJson<int>(json['lastMessageAtMs']),
     );
   }
   @override
@@ -1111,6 +1132,7 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
       'byteSize': serializer.toJson<int>(byteSize),
       'lastViewedAtMs': serializer.toJson<int>(lastViewedAtMs),
       'updatedAtMs': serializer.toJson<int>(updatedAtMs),
+      'lastMessageAtMs': serializer.toJson<int>(lastMessageAtMs),
     };
   }
 
@@ -1119,13 +1141,15 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
           String? summaryJson,
           int? byteSize,
           int? lastViewedAtMs,
-          int? updatedAtMs}) =>
+          int? updatedAtMs,
+          int? lastMessageAtMs}) =>
       CachedRoomRow(
         id: id ?? this.id,
         summaryJson: summaryJson ?? this.summaryJson,
         byteSize: byteSize ?? this.byteSize,
         lastViewedAtMs: lastViewedAtMs ?? this.lastViewedAtMs,
         updatedAtMs: updatedAtMs ?? this.updatedAtMs,
+        lastMessageAtMs: lastMessageAtMs ?? this.lastMessageAtMs,
       );
   CachedRoomRow copyWithCompanion(CachedRoomsCompanion data) {
     return CachedRoomRow(
@@ -1138,6 +1162,9 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
           : this.lastViewedAtMs,
       updatedAtMs:
           data.updatedAtMs.present ? data.updatedAtMs.value : this.updatedAtMs,
+      lastMessageAtMs: data.lastMessageAtMs.present
+          ? data.lastMessageAtMs.value
+          : this.lastMessageAtMs,
     );
   }
 
@@ -1148,14 +1175,15 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
           ..write('summaryJson: $summaryJson, ')
           ..write('byteSize: $byteSize, ')
           ..write('lastViewedAtMs: $lastViewedAtMs, ')
-          ..write('updatedAtMs: $updatedAtMs')
+          ..write('updatedAtMs: $updatedAtMs, ')
+          ..write('lastMessageAtMs: $lastMessageAtMs')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, summaryJson, byteSize, lastViewedAtMs, updatedAtMs);
+  int get hashCode => Object.hash(
+      id, summaryJson, byteSize, lastViewedAtMs, updatedAtMs, lastMessageAtMs);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1164,7 +1192,8 @@ class CachedRoomRow extends DataClass implements Insertable<CachedRoomRow> {
           other.summaryJson == this.summaryJson &&
           other.byteSize == this.byteSize &&
           other.lastViewedAtMs == this.lastViewedAtMs &&
-          other.updatedAtMs == this.updatedAtMs);
+          other.updatedAtMs == this.updatedAtMs &&
+          other.lastMessageAtMs == this.lastMessageAtMs);
 }
 
 class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
@@ -1173,6 +1202,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
   final Value<int> byteSize;
   final Value<int> lastViewedAtMs;
   final Value<int> updatedAtMs;
+  final Value<int> lastMessageAtMs;
   final Value<int> rowid;
   const CachedRoomsCompanion({
     this.id = const Value.absent(),
@@ -1180,6 +1210,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
     this.byteSize = const Value.absent(),
     this.lastViewedAtMs = const Value.absent(),
     this.updatedAtMs = const Value.absent(),
+    this.lastMessageAtMs = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CachedRoomsCompanion.insert({
@@ -1188,6 +1219,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
     required int byteSize,
     required int lastViewedAtMs,
     required int updatedAtMs,
+    this.lastMessageAtMs = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         summaryJson = Value(summaryJson),
@@ -1200,6 +1232,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
     Expression<int>? byteSize,
     Expression<int>? lastViewedAtMs,
     Expression<int>? updatedAtMs,
+    Expression<int>? lastMessageAtMs,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1208,6 +1241,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
       if (byteSize != null) 'byte_size': byteSize,
       if (lastViewedAtMs != null) 'last_viewed_at_ms': lastViewedAtMs,
       if (updatedAtMs != null) 'updated_at_ms': updatedAtMs,
+      if (lastMessageAtMs != null) 'last_message_at_ms': lastMessageAtMs,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1218,6 +1252,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
       Value<int>? byteSize,
       Value<int>? lastViewedAtMs,
       Value<int>? updatedAtMs,
+      Value<int>? lastMessageAtMs,
       Value<int>? rowid}) {
     return CachedRoomsCompanion(
       id: id ?? this.id,
@@ -1225,6 +1260,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
       byteSize: byteSize ?? this.byteSize,
       lastViewedAtMs: lastViewedAtMs ?? this.lastViewedAtMs,
       updatedAtMs: updatedAtMs ?? this.updatedAtMs,
+      lastMessageAtMs: lastMessageAtMs ?? this.lastMessageAtMs,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1247,6 +1283,9 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
     if (updatedAtMs.present) {
       map['updated_at_ms'] = Variable<int>(updatedAtMs.value);
     }
+    if (lastMessageAtMs.present) {
+      map['last_message_at_ms'] = Variable<int>(lastMessageAtMs.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1261,6 +1300,7 @@ class CachedRoomsCompanion extends UpdateCompanion<CachedRoomRow> {
           ..write('byteSize: $byteSize, ')
           ..write('lastViewedAtMs: $lastViewedAtMs, ')
           ..write('updatedAtMs: $updatedAtMs, ')
+          ..write('lastMessageAtMs: $lastMessageAtMs, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2164,6 +2204,7 @@ typedef $$CachedRoomsTableCreateCompanionBuilder = CachedRoomsCompanion
   required int byteSize,
   required int lastViewedAtMs,
   required int updatedAtMs,
+  Value<int> lastMessageAtMs,
   Value<int> rowid,
 });
 typedef $$CachedRoomsTableUpdateCompanionBuilder = CachedRoomsCompanion
@@ -2173,6 +2214,7 @@ typedef $$CachedRoomsTableUpdateCompanionBuilder = CachedRoomsCompanion
   Value<int> byteSize,
   Value<int> lastViewedAtMs,
   Value<int> updatedAtMs,
+  Value<int> lastMessageAtMs,
   Value<int> rowid,
 });
 
@@ -2200,6 +2242,10 @@ class $$CachedRoomsTableFilterComposer
 
   ColumnFilters<int> get updatedAtMs => $composableBuilder(
       column: $table.updatedAtMs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get lastMessageAtMs => $composableBuilder(
+      column: $table.lastMessageAtMs,
+      builder: (column) => ColumnFilters(column));
 }
 
 class $$CachedRoomsTableOrderingComposer
@@ -2226,6 +2272,10 @@ class $$CachedRoomsTableOrderingComposer
 
   ColumnOrderings<int> get updatedAtMs => $composableBuilder(
       column: $table.updatedAtMs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get lastMessageAtMs => $composableBuilder(
+      column: $table.lastMessageAtMs,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$CachedRoomsTableAnnotationComposer
@@ -2251,6 +2301,9 @@ class $$CachedRoomsTableAnnotationComposer
 
   GeneratedColumn<int> get updatedAtMs => $composableBuilder(
       column: $table.updatedAtMs, builder: (column) => column);
+
+  GeneratedColumn<int> get lastMessageAtMs => $composableBuilder(
+      column: $table.lastMessageAtMs, builder: (column) => column);
 }
 
 class $$CachedRoomsTableTableManager extends RootTableManager<
@@ -2284,6 +2337,7 @@ class $$CachedRoomsTableTableManager extends RootTableManager<
             Value<int> byteSize = const Value.absent(),
             Value<int> lastViewedAtMs = const Value.absent(),
             Value<int> updatedAtMs = const Value.absent(),
+            Value<int> lastMessageAtMs = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               CachedRoomsCompanion(
@@ -2292,6 +2346,7 @@ class $$CachedRoomsTableTableManager extends RootTableManager<
             byteSize: byteSize,
             lastViewedAtMs: lastViewedAtMs,
             updatedAtMs: updatedAtMs,
+            lastMessageAtMs: lastMessageAtMs,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -2300,6 +2355,7 @@ class $$CachedRoomsTableTableManager extends RootTableManager<
             required int byteSize,
             required int lastViewedAtMs,
             required int updatedAtMs,
+            Value<int> lastMessageAtMs = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               CachedRoomsCompanion.insert(
@@ -2308,6 +2364,7 @@ class $$CachedRoomsTableTableManager extends RootTableManager<
             byteSize: byteSize,
             lastViewedAtMs: lastViewedAtMs,
             updatedAtMs: updatedAtMs,
+            lastMessageAtMs: lastMessageAtMs,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

@@ -604,6 +604,30 @@ abstract class GCreateCommentInput
       );
 }
 
+class GChatRoomChangeKind extends EnumClass {
+  const GChatRoomChangeKind._(String name) : super(name);
+
+  static const GChatRoomChangeKind ROOM_CREATED =
+      _$gChatRoomChangeKindROOM_CREATED;
+
+  static const GChatRoomChangeKind MESSAGE_ADDED =
+      _$gChatRoomChangeKindMESSAGE_ADDED;
+
+  static const GChatRoomChangeKind PARTICIPANT_CHANGED =
+      _$gChatRoomChangeKindPARTICIPANT_CHANGED;
+
+  static const GChatRoomChangeKind ARCHIVED = _$gChatRoomChangeKindARCHIVED;
+
+  static Serializer<GChatRoomChangeKind> get serializer =>
+      _$gChatRoomChangeKindSerializer;
+
+  static BuiltSet<GChatRoomChangeKind> get values =>
+      _$gChatRoomChangeKindValues;
+
+  static GChatRoomChangeKind valueOf(String name) =>
+      _$gChatRoomChangeKindValueOf(name);
+}
+
 abstract class GCreateChatRoomInput
     implements Built<GCreateChatRoomInput, GCreateChatRoomInputBuilder> {
   GCreateChatRoomInput._();
@@ -625,6 +649,29 @@ abstract class GCreateChatRoomInput
   static GCreateChatRoomInput? fromJson(Map<String, dynamic> json) =>
       _i2.serializers.deserializeWith(
         GCreateChatRoomInput.serializer,
+        json,
+      );
+}
+
+abstract class GCreateDMInput
+    implements Built<GCreateDMInput, GCreateDMInputBuilder> {
+  GCreateDMInput._();
+
+  factory GCreateDMInput([void Function(GCreateDMInputBuilder b) updates]) =
+      _$GCreateDMInput;
+
+  BuiltList<String> get participantIds;
+  static Serializer<GCreateDMInput> get serializer =>
+      _$gCreateDMInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GCreateDMInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GCreateDMInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GCreateDMInput.serializer,
         json,
       );
 }

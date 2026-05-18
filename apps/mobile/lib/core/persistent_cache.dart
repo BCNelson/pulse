@@ -60,7 +60,8 @@ class CachedPosts extends Table {
 
 /// CachedRooms holds the per-room metadata (participants, tags, isDM,
 /// archivedAt) as a single ChatRoomSummary JSON blob. Messages live in
-/// [CachedMessages].
+/// [CachedMessages]. [lastMessageAtMs] mirrors the server-side
+/// last_message_at and drives room-list ordering offline.
 @DataClassName('CachedRoomRow')
 class CachedRooms extends Table {
   TextColumn get id => text()();
@@ -68,6 +69,7 @@ class CachedRooms extends Table {
   IntColumn get byteSize => integer()();
   IntColumn get lastViewedAtMs => integer()();
   IntColumn get updatedAtMs => integer()();
+  IntColumn get lastMessageAtMs => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -105,11 +107,19 @@ class CacheDatabase extends _$CacheDatabase {
   CacheDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            // Add last_message_at_ms to existing installs. Default 0 means
+            // pre-bump rooms sort to the bottom until the first refetch
+            // populates real values.
+            await m.addColumn(cachedRooms, cachedRooms.lastMessageAtMs);
+          }
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
           await customStatement(
@@ -127,6 +137,10 @@ class CacheDatabase extends _$CacheDatabase {
           await customStatement(
             'CREATE INDEX IF NOT EXISTS idx_rooms_last_viewed '
             'ON cached_rooms (last_viewed_at_ms)',
+          );
+          await customStatement(
+            'CREATE INDEX IF NOT EXISTS idx_rooms_last_message '
+            'ON cached_rooms (last_message_at_ms DESC)',
           );
         },
       );

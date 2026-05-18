@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../graphql/__generated__/schema.schema.gql.dart';
 import '../graphql/cache_handlers.dart';
+import '../graphql/operations/__generated__/chat.req.gql.dart';
 import '../graphql/operations/__generated__/posts.req.gql.dart';
 import 'ferry_client.dart';
 import 'outbox.dart';
@@ -68,6 +69,30 @@ class OutboxReplayer {
         );
         final resp = await client.request(req).first;
         if (resp.hasErrors) throw Exception('replay failed: createComment');
+        return;
+      case 'sendMessage':
+        final req = GSendMessageReq(
+          (b) {
+            b
+              ..vars.input.roomId = payload['roomId'] as String
+              ..vars.input.body = payload['body'] as String;
+            final replyTo = payload['replyTo'];
+            if (replyTo is String) {
+              b.vars.input.replyTo = replyTo;
+            }
+          },
+        );
+        final resp = await client.request(req).first;
+        if (resp.hasErrors) throw Exception('replay failed: sendMessage');
+        return;
+      case 'createDM':
+        final participants =
+            (payload['participantIds'] as List).cast<String>();
+        final req = GCreateDMReq(
+          (b) => b..vars.input.participantIds.addAll(participants),
+        );
+        final resp = await client.request(req).first;
+        if (resp.hasErrors) throw Exception('replay failed: createDM');
         return;
       default:
         throw UnsupportedError('Unknown outbox kind: $kind');

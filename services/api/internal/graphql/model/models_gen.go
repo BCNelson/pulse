@@ -81,6 +81,25 @@ type ChatRoom struct {
 	Messages     *MessageConnection     `json:"messages"`
 	CreatedAt    time.Time              `json:"createdAt"`
 	ArchivedAt   *time.Time             `json:"archivedAt,omitempty"`
+	// Wall-clock time of the most recent activity on the room. Bumped on
+	// every send. Drives room-list ordering on the client.
+	LastMessageAt time.Time `json:"lastMessageAt"`
+}
+
+type ChatRoomChange struct {
+	Room          *ChatRoom          `json:"room"`
+	Kind          ChatRoomChangeKind `json:"kind"`
+	LastMessageAt *time.Time         `json:"lastMessageAt,omitempty"`
+}
+
+type ChatRoomConnection struct {
+	Edges    []*ChatRoomEdge `json:"edges"`
+	PageInfo *PageInfo       `json:"pageInfo"`
+}
+
+type ChatRoomEdge struct {
+	Node   *ChatRoom `json:"node"`
+	Cursor string    `json:"cursor"`
 }
 
 type ChatRoomParticipant struct {
@@ -131,6 +150,13 @@ type CreateCommentInput struct {
 	PostID   string  `json:"postId"`
 	ParentID *string `json:"parentId,omitempty"`
 	Body     string  `json:"body"`
+}
+
+type CreateDMInput struct {
+	// Participant ids excluding the caller — the caller is always added
+	// with an admin role. Empty or self-only is rejected (a DM needs at
+	// least two distinct participants).
+	ParticipantIds []string `json:"participantIds"`
 }
 
 type CreatePostInput struct {
@@ -594,6 +620,65 @@ func (e *AttachmentOwnerKind) UnmarshalJSON(b []byte) error {
 }
 
 func (e AttachmentOwnerKind) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+type ChatRoomChangeKind string
+
+const (
+	ChatRoomChangeKindRoomCreated        ChatRoomChangeKind = "ROOM_CREATED"
+	ChatRoomChangeKindMessageAdded       ChatRoomChangeKind = "MESSAGE_ADDED"
+	ChatRoomChangeKindParticipantChanged ChatRoomChangeKind = "PARTICIPANT_CHANGED"
+	ChatRoomChangeKindArchived           ChatRoomChangeKind = "ARCHIVED"
+)
+
+var AllChatRoomChangeKind = []ChatRoomChangeKind{
+	ChatRoomChangeKindRoomCreated,
+	ChatRoomChangeKindMessageAdded,
+	ChatRoomChangeKindParticipantChanged,
+	ChatRoomChangeKindArchived,
+}
+
+func (e ChatRoomChangeKind) IsValid() bool {
+	switch e {
+	case ChatRoomChangeKindRoomCreated, ChatRoomChangeKindMessageAdded, ChatRoomChangeKindParticipantChanged, ChatRoomChangeKindArchived:
+		return true
+	}
+	return false
+}
+
+func (e ChatRoomChangeKind) String() string {
+	return string(e)
+}
+
+func (e *ChatRoomChangeKind) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = ChatRoomChangeKind(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ChatRoomChangeKind", str)
+	}
+	return nil
+}
+
+func (e ChatRoomChangeKind) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *ChatRoomChangeKind) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e ChatRoomChangeKind) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil

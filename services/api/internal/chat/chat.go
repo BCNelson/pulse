@@ -35,10 +35,11 @@ type Service struct {
 
 // Room is the read-side row for a chat room.
 type Room struct {
-	ID         int64
-	IsDM       bool
-	CreatedAt  time.Time
-	ArchivedAt *time.Time
+	ID            int64
+	IsDM          bool
+	CreatedAt     time.Time
+	ArchivedAt    *time.Time
+	LastMessageAt time.Time
 }
 
 // Participant is a (room, principal, role) row.
@@ -112,7 +113,10 @@ func (s *Service) CreateRoom(ctx context.Context, in CreateRoomInput) (int64, er
 				return fmt.Errorf("add participant: %w", err)
 			}
 		}
-		return s.recomputeIsDMTx(ctx, tx, id)
+		if err := s.recomputeIsDMTx(ctx, tx, id); err != nil {
+			return err
+		}
+		return s.notifyParticipantsTx(ctx, tx, id, "room_created", nil)
 	})
 	return id, err
 }
@@ -133,7 +137,10 @@ func (s *Service) AddParticipant(ctx context.Context, roomID, principalID int64,
         `, roomID, principalID, role); err != nil {
 			return fmt.Errorf("add participant: %w", err)
 		}
-		return s.recomputeIsDMTx(ctx, tx, roomID)
+		if err := s.recomputeIsDMTx(ctx, tx, roomID); err != nil {
+			return err
+		}
+		return s.notifyParticipantsTx(ctx, tx, roomID, "participant_changed", nil)
 	})
 }
 
@@ -151,7 +158,22 @@ func (s *Service) RemoveParticipant(ctx context.Context, roomID, principalID int
 		if tag.RowsAffected() == 0 {
 			return ErrNotFound
 		}
-		return s.recomputeIsDMTx(ctx, tx, roomID)
+		if err := s.recomputeIsDMTx(ctx, tx, roomID); err != nil {
+			return err
+		}
+		// Notify the removed principal too — their list view needs to drop
+		// the room. notifyParticipantsTx only covers active members, so
+		// emit one extra envelope for the departing principal.
+		if err := s.notifyParticipantsTx(ctx, tx, roomID, "participant_changed", nil); err != nil {
+			return err
+		}
+		payload := json.RawMessage(fmt.Sprintf(
+			`{"room_id":"%s","kind":"participant_changed"}`, ids.FormatID(roomID)))
+		sql, args := realtime.NotifySQL("chat.user."+ids.FormatID(principalID), payload)
+		if _, err := tx.Exec(ctx, sql, args...); err != nil {
+			return fmt.Errorf("notify removed user: %w", err)
+		}
+		return nil
 	})
 }
 
@@ -165,7 +187,10 @@ func (s *Service) AddTag(ctx context.Context, roomID, tagID int64) error {
         `, roomID, tagID); err != nil {
 			return fmt.Errorf("attach tag: %w", err)
 		}
-		return s.recomputeIsDMTx(ctx, tx, roomID)
+		if err := s.recomputeIsDMTx(ctx, tx, roomID); err != nil {
+			return err
+		}
+		return s.notifyParticipantsTx(ctx, tx, roomID, "participant_changed", nil)
 	})
 }
 
@@ -177,7 +202,10 @@ func (s *Service) RemoveTag(ctx context.Context, roomID, tagID int64) error {
         `, roomID, tagID); err != nil {
 			return fmt.Errorf("detach tag: %w", err)
 		}
-		return s.recomputeIsDMTx(ctx, tx, roomID)
+		if err := s.recomputeIsDMTx(ctx, tx, roomID); err != nil {
+			return err
+		}
+		return s.notifyParticipantsTx(ctx, tx, roomID, "participant_changed", nil)
 	})
 }
 
@@ -219,8 +247,9 @@ func (s *Service) recomputeIsDMTx(ctx context.Context, tx pgx.Tx, roomID int64) 
 func (s *Service) GetRoom(ctx context.Context, id int64) (*Room, error) {
 	var r Room
 	err := s.DB.QueryRow(ctx, `
-        SELECT id, is_dm, created_at, archived_at FROM chat_rooms WHERE id = $1
-    `, id).Scan(&r.ID, &r.IsDM, &r.CreatedAt, &r.ArchivedAt)
+        SELECT id, is_dm, created_at, archived_at, last_message_at
+        FROM chat_rooms WHERE id = $1
+    `, id).Scan(&r.ID, &r.IsDM, &r.CreatedAt, &r.ArchivedAt, &r.LastMessageAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -271,9 +300,135 @@ func (s *Service) RoomTags(ctx context.Context, roomID int64) ([]int64, error) {
 	return out, rows.Err()
 }
 
+// ListMyRooms returns the chat rooms the viewer can see, ordered by
+// last_message_at DESC. Visibility is enforced as a SQL predicate
+// (perm.RoomVisibilityPredicateSQL) so a viewer never receives rows they
+// can't access — no post-fetch filtering.
+//
+// Caller passes the predicate SQL fragment to keep the perm package out
+// of the chat service's import graph. limit is capped at 200; before is
+// optional and excludes rooms whose last_message_at >= before (i.e.
+// "older than"). Archived rooms are excluded.
+func (s *Service) ListMyRooms(ctx context.Context, viewer int64, predicateSQL string, limit int, before *time.Time) ([]*Room, error) {
+	if limit <= 0 || limit > 200 {
+		limit = 50
+	}
+	q := `
+        SELECT r.id, r.is_dm, r.created_at, r.archived_at, r.last_message_at
+        FROM chat_rooms r
+        WHERE r.archived_at IS NULL
+          AND ` + predicateSQL + `
+          AND ($3::timestamptz IS NULL OR r.last_message_at < $3)
+        ORDER BY r.last_message_at DESC
+        LIMIT $2
+    `
+	rows, err := s.DB.Query(ctx, q, viewer, limit, before)
+	if err != nil {
+		return nil, fmt.Errorf("list my rooms: %w", err)
+	}
+	defer rows.Close()
+	var out []*Room
+	for rows.Next() {
+		var r Room
+		if err := rows.Scan(&r.ID, &r.IsDM, &r.CreatedAt, &r.ArchivedAt, &r.LastMessageAt); err != nil {
+			return nil, err
+		}
+		out = append(out, &r)
+	}
+	return out, rows.Err()
+}
+
+// FindDMByParticipants returns the id of an active DM whose participant
+// set is exactly the given principals. Returns ErrNotFound when no such
+// room exists. The match is strict: extra or missing active participants
+// disqualify the room. Archived rooms are excluded.
+//
+// Used by CreateOrFindDM to make createDM idempotent.
+func (s *Service) FindDMByParticipants(ctx context.Context, principalIDs []int64) (int64, error) {
+	if len(principalIDs) == 0 {
+		return 0, ErrNotFound
+	}
+	var id int64
+	err := s.DB.QueryRow(ctx, `
+        SELECT crp.chat_room_id
+        FROM chat_room_participants crp
+        JOIN chat_rooms r ON r.id = crp.chat_room_id
+        WHERE r.is_dm = TRUE
+          AND r.archived_at IS NULL
+          AND crp.left_at IS NULL
+          AND crp.principal_id = ANY($1::bigint[])
+        GROUP BY crp.chat_room_id
+        HAVING COUNT(*) = $2::int
+           AND COUNT(*) = (
+             SELECT COUNT(*) FROM chat_room_participants
+             WHERE chat_room_id = crp.chat_room_id AND left_at IS NULL
+           )
+        LIMIT 1
+    `, principalIDs, len(principalIDs)).Scan(&id)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return 0, ErrNotFound
+	}
+	if err != nil {
+		return 0, fmt.Errorf("find dm: %w", err)
+	}
+	return id, nil
+}
+
+// CreateOrFindDM returns an existing DM room with exactly the set
+// {viewer ∪ others} if one exists, otherwise creates a new DM with
+// viewer as admin and the rest as members. Idempotent for repeated calls
+// with the same participant set. Concurrent calls may race; this is
+// acceptable — a duplicate room is the worst case and stops being a
+// problem after the second client also calls CreateOrFindDM.
+func (s *Service) CreateOrFindDM(ctx context.Context, viewer int64, others []int64) (int64, error) {
+	set := make(map[int64]struct{}, len(others)+1)
+	set[viewer] = struct{}{}
+	for _, p := range others {
+		set[p] = struct{}{}
+	}
+	if len(set) < 2 {
+		return 0, fmt.Errorf("dm needs at least 2 distinct participants")
+	}
+	all := make([]int64, 0, len(set))
+	for p := range set {
+		all = append(all, p)
+	}
+	if id, err := s.FindDMByParticipants(ctx, all); err == nil {
+		return id, nil
+	} else if !errors.Is(err, ErrNotFound) {
+		return 0, err
+	}
+	parts := make([]ParticipantInput, 0, len(all))
+	for _, p := range all {
+		role := "member"
+		if p == viewer {
+			role = "admin"
+		}
+		parts = append(parts, ParticipantInput{PrincipalID: p, Role: role})
+	}
+	id, err := s.CreateRoom(ctx, CreateRoomInput{Participants: parts})
+	if err != nil {
+		return 0, err
+	}
+	// One more lookup after creation to handle the rare race where another
+	// client created the same DM between our miss and our insert. If a
+	// duplicate exists, prefer the older one (smallest id).
+	if dup, err := s.FindDMByParticipants(ctx, all); err == nil && dup != id {
+		// Both rooms exist; we keep the duplicate row but return the older
+		// one so subsequent callers converge. The orphan can be reaped by
+		// a later sweep if needed.
+		if dup < id {
+			return dup, nil
+		}
+	}
+	return id, nil
+}
+
 // SendMessage inserts a chat message, writes mention/tag-ref junctions,
-// and emits a chat.room.<id> NOTIFY in the same transaction. Subscribers
-// receive the id and re-fetch.
+// emits a chat.room.<id> NOTIFY (per-room open subscribers re-fetch and
+// recheck visibility) and a chat.user.<pid> NOTIFY for every active
+// participant so each one's room-list view can splice the bump without
+// polling.
 func (s *Service) SendMessage(ctx context.Context, in SendInput) (int64, error) {
 	var id int64
 	err := s.runInTx(ctx, func(tx pgx.Tx) error {
@@ -300,14 +455,25 @@ func (s *Service) SendMessage(ctx context.Context, in SendInput) (int64, error) 
 				return fmt.Errorf("insert tag ref: %w", err)
 			}
 		}
+		// Bump denormalized recency so the room-list query is one index scan.
+		var lastAt time.Time
+		if err := tx.QueryRow(ctx, `
+            UPDATE chat_rooms SET last_message_at = now() WHERE id = $1
+            RETURNING last_message_at
+        `, in.RoomID).Scan(&lastAt); err != nil {
+			return fmt.Errorf("bump last_message_at: %w", err)
+		}
 		// pg_notify is the realtime hook — payload carries IDs only,
 		// subscribers re-fetch + recheck visibility before emitting.
 		payload := json.RawMessage(fmt.Sprintf(
-			`{"message_id":"%s","author_id":"%s","room_id":"%s"}`,
+			`{"message_id":"%s","author_id":"%s","room_id":"%s","kind":"sent"}`,
 			ids.FormatID(id), ids.FormatID(in.AuthorID), ids.FormatID(in.RoomID)))
 		sql, args := realtime.NotifySQL("chat.room."+ids.FormatID(in.RoomID), payload)
 		if _, err := tx.Exec(ctx, sql, args...); err != nil {
 			return fmt.Errorf("notify: %w", err)
+		}
+		if err := s.notifyParticipantsTx(ctx, tx, in.RoomID, "message_added", &lastAt); err != nil {
+			return err
 		}
 		return outbox.Enqueue(ctx, tx, "notification.fanout", map[string]any{
 			"source_type": "message",
@@ -317,6 +483,55 @@ func (s *Service) SendMessage(ctx context.Context, in SendInput) (int64, error) 
 		})
 	})
 	return id, err
+}
+
+// notifyParticipantsTx emits one chat.user.<pid> envelope per active
+// participant of the room. Used by SendMessage, CreateRoom,
+// AddParticipant, RemoveParticipant, AddTag, RemoveTag — the client uses
+// this to live-update its room list without polling.
+//
+// Reads the participant set inside the same tx so a concurrent join/leave
+// can't slip past the snapshot.
+func (s *Service) notifyParticipantsTx(ctx context.Context, tx pgx.Tx, roomID int64, kind string, lastAt *time.Time) error {
+	rows, err := tx.Query(ctx, `
+        SELECT principal_id FROM chat_room_participants
+        WHERE chat_room_id = $1 AND left_at IS NULL
+    `, roomID)
+	if err != nil {
+		return fmt.Errorf("load participants for notify: %w", err)
+	}
+	defer rows.Close()
+	var pids []int64
+	for rows.Next() {
+		var pid int64
+		if err := rows.Scan(&pid); err != nil {
+			return err
+		}
+		pids = append(pids, pid)
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	roomStr := ids.FormatID(roomID)
+	var lastStr string
+	if lastAt != nil {
+		lastStr = lastAt.UTC().Format(time.RFC3339Nano)
+	}
+	for _, pid := range pids {
+		var payload json.RawMessage
+		if lastStr != "" {
+			payload = json.RawMessage(fmt.Sprintf(
+				`{"room_id":"%s","kind":%q,"last_message_at":%q}`, roomStr, kind, lastStr))
+		} else {
+			payload = json.RawMessage(fmt.Sprintf(
+				`{"room_id":"%s","kind":%q}`, roomStr, kind))
+		}
+		sql, args := realtime.NotifySQL("chat.user."+ids.FormatID(pid), payload)
+		if _, err := tx.Exec(ctx, sql, args...); err != nil {
+			return fmt.Errorf("notify user %d: %w", pid, err)
+		}
+	}
+	return nil
 }
 
 // GetMessage returns a message by id.
@@ -342,6 +557,13 @@ func (s *Service) GetMessage(ctx context.Context, id int64) (*Message, error) {
 // milestone if user research demands it.
 func (s *Service) EditMessage(ctx context.Context, id, editor int64, body string, mentions, tagRefs []int64) error {
 	return s.runInTx(ctx, func(tx pgx.Tx) error {
+		var roomID int64
+		if err := tx.QueryRow(ctx, `SELECT chat_room_id FROM messages WHERE id = $1`, id).Scan(&roomID); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return ErrNotFound
+			}
+			return fmt.Errorf("load room id: %w", err)
+		}
 		tag, err := tx.Exec(ctx, `
             UPDATE messages SET body = $1, edited_at = now()
             WHERE id = $2 AND deleted_at IS NULL AND body <> $1
@@ -382,6 +604,15 @@ func (s *Service) EditMessage(ctx context.Context, id, editor int64, body string
             `, id, t); err != nil {
 				return fmt.Errorf("insert tag ref: %w", err)
 			}
+		}
+		// Re-fire the room topic so open subscribers refetch and surface the
+		// new body. Same payload shape as send, with kind:"edited".
+		payload := json.RawMessage(fmt.Sprintf(
+			`{"message_id":"%s","author_id":"%s","room_id":"%s","kind":"edited"}`,
+			ids.FormatID(id), ids.FormatID(editor), ids.FormatID(roomID)))
+		sql, args := realtime.NotifySQL("chat.room."+ids.FormatID(roomID), payload)
+		if _, err := tx.Exec(ctx, sql, args...); err != nil {
+			return fmt.Errorf("notify edit: %w", err)
 		}
 		return nil
 	})
@@ -425,17 +656,36 @@ func (s *Service) MessageTagRefs(ctx context.Context, id int64) ([]int64, error)
 	return out, rows.Err()
 }
 
-// DeleteMessage soft-deletes a message.
+// DeleteMessage soft-deletes a message and notifies the room topic so
+// open subscribers can drop the row.
 func (s *Service) DeleteMessage(ctx context.Context, id int64) error {
-	tag, err := s.DB.Exec(ctx,
-		`UPDATE messages SET deleted_at = now() WHERE id = $1 AND deleted_at IS NULL`, id)
-	if err != nil {
-		return fmt.Errorf("delete message: %w", err)
-	}
-	if tag.RowsAffected() == 0 {
-		return ErrNotFound
-	}
-	return nil
+	return s.runInTx(ctx, func(tx pgx.Tx) error {
+		var roomID, authorID int64
+		if err := tx.QueryRow(ctx,
+			`SELECT chat_room_id, author_id FROM messages WHERE id = $1`, id).
+			Scan(&roomID, &authorID); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return ErrNotFound
+			}
+			return fmt.Errorf("load message: %w", err)
+		}
+		tag, err := tx.Exec(ctx,
+			`UPDATE messages SET deleted_at = now() WHERE id = $1 AND deleted_at IS NULL`, id)
+		if err != nil {
+			return fmt.Errorf("delete message: %w", err)
+		}
+		if tag.RowsAffected() == 0 {
+			return ErrNotFound
+		}
+		payload := json.RawMessage(fmt.Sprintf(
+			`{"message_id":"%s","author_id":"%s","room_id":"%s","kind":"deleted"}`,
+			ids.FormatID(id), ids.FormatID(authorID), ids.FormatID(roomID)))
+		sql, args := realtime.NotifySQL("chat.room."+ids.FormatID(roomID), payload)
+		if _, err := tx.Exec(ctx, sql, args...); err != nil {
+			return fmt.Errorf("notify delete: %w", err)
+		}
+		return nil
+	})
 }
 
 // ListMessages returns active messages in a room, oldest first, capped

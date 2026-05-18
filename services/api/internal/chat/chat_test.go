@@ -160,6 +160,106 @@ func TestPromoteRequiresTag(t *testing.T) {
 	}
 }
 
+func TestListMyRoomsOrdersByLastMessage(t *testing.T) {
+	pool := pgtest.Pool(t)
+	svc := &chat.Service{DB: pool, Posts: &post.Service{DB: pool}}
+
+	alice := mustCreatePrincipal(t, pool, "user", "Alice")
+	bob := mustCreatePrincipal(t, pool, "user", "Bob")
+
+	// Predicate is the perm package's exported SQL; the chat package
+	// doesn't import perm to avoid a cycle. Tests inline the predicate
+	// shape used by the resolver layer.
+	predicate := `(
+      EXISTS (
+        SELECT 1 FROM chat_room_participants p
+        WHERE p.chat_room_id = r.id AND p.principal_id = $1 AND p.left_at IS NULL
+      )
+    )`
+
+	roomA, _ := svc.CreateRoom(context.Background(), chat.CreateRoomInput{
+		Participants: []chat.ParticipantInput{{PrincipalID: alice}, {PrincipalID: bob}},
+	})
+	roomB, _ := svc.CreateRoom(context.Background(), chat.CreateRoomInput{
+		Participants: []chat.ParticipantInput{{PrincipalID: alice}, {PrincipalID: bob}},
+	})
+	// Send into roomA first, then roomB — roomB should sort newest.
+	if _, err := svc.SendMessage(context.Background(), chat.SendInput{
+		RoomID: roomA, AuthorID: alice, Body: "hi A",
+	}); err != nil {
+		t.Fatalf("send A: %v", err)
+	}
+	if _, err := svc.SendMessage(context.Background(), chat.SendInput{
+		RoomID: roomB, AuthorID: alice, Body: "hi B",
+	}); err != nil {
+		t.Fatalf("send B: %v", err)
+	}
+
+	rooms, err := svc.ListMyRooms(context.Background(), alice, predicate, 50, nil)
+	if err != nil {
+		t.Fatalf("list: %v", err)
+	}
+	if len(rooms) != 2 {
+		t.Fatalf("expected 2 rooms, got %d", len(rooms))
+	}
+	if rooms[0].ID != roomB {
+		t.Errorf("expected roomB first, got %d", rooms[0].ID)
+	}
+}
+
+func TestFindDMByParticipantsExactMatch(t *testing.T) {
+	pool := pgtest.Pool(t)
+	svc := &chat.Service{DB: pool, Posts: &post.Service{DB: pool}}
+
+	alice := mustCreatePrincipal(t, pool, "user", "Alice")
+	bob := mustCreatePrincipal(t, pool, "user", "Bob")
+	carol := mustCreatePrincipal(t, pool, "user", "Carol")
+
+	ab, _ := svc.CreateRoom(context.Background(), chat.CreateRoomInput{
+		Participants: []chat.ParticipantInput{{PrincipalID: alice}, {PrincipalID: bob}},
+	})
+	abc, _ := svc.CreateRoom(context.Background(), chat.CreateRoomInput{
+		Participants: []chat.ParticipantInput{
+			{PrincipalID: alice}, {PrincipalID: bob}, {PrincipalID: carol},
+		},
+	})
+
+	got, err := svc.FindDMByParticipants(context.Background(), []int64{alice, bob})
+	if err != nil {
+		t.Fatalf("find ab: %v", err)
+	}
+	if got != ab {
+		t.Errorf("expected ab=%d, got %d", ab, got)
+	}
+	got, err = svc.FindDMByParticipants(context.Background(), []int64{alice, bob, carol})
+	if err != nil {
+		t.Fatalf("find abc: %v", err)
+	}
+	if got != abc {
+		t.Errorf("expected abc=%d, got %d", abc, got)
+	}
+}
+
+func TestCreateOrFindDMIdempotent(t *testing.T) {
+	pool := pgtest.Pool(t)
+	svc := &chat.Service{DB: pool, Posts: &post.Service{DB: pool}}
+
+	alice := mustCreatePrincipal(t, pool, "user", "Alice")
+	bob := mustCreatePrincipal(t, pool, "user", "Bob")
+
+	first, err := svc.CreateOrFindDM(context.Background(), alice, []int64{bob})
+	if err != nil {
+		t.Fatalf("first create: %v", err)
+	}
+	second, err := svc.CreateOrFindDM(context.Background(), alice, []int64{bob})
+	if err != nil {
+		t.Fatalf("second create: %v", err)
+	}
+	if first != second {
+		t.Errorf("expected idempotent room id, got %d then %d", first, second)
+	}
+}
+
 // --- helpers ---
 
 func mustCreatePrincipal(t *testing.T, pool *pgxpool.Pool, kind, name string) int64 {

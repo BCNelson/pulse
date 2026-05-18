@@ -47,6 +47,36 @@ Serializer<GChatRoomDetailData_chatRoom_messages_edges_node_referencedTags>
 Serializer<GChatRoomDetailData_chatRoom_messages_edges_node_replyTo>
     _$gChatRoomDetailDataChatRoomMessagesEdgesNodeReplyToSerializer =
     _$GChatRoomDetailData_chatRoom_messages_edges_node_replyToSerializer();
+Serializer<GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author>
+    _$gChatRoomDetailDataChatRoomMessagesEdgesNodeReplyToAuthorSerializer =
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorSerializer();
+Serializer<
+        GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag>
+    _$gChatRoomDetailDataChatRoomMessagesEdgesNodeReplyToAuthorHomeTagSerializer =
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagSerializer();
+Serializer<GMyChatRoomsData> _$gMyChatRoomsDataSerializer =
+    _$GMyChatRoomsDataSerializer();
+Serializer<GMyChatRoomsData_myChatRooms>
+    _$gMyChatRoomsDataMyChatRoomsSerializer =
+    _$GMyChatRoomsData_myChatRoomsSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_edges>
+    _$gMyChatRoomsDataMyChatRoomsEdgesSerializer =
+    _$GMyChatRoomsData_myChatRooms_edgesSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_edges_node>
+    _$gMyChatRoomsDataMyChatRoomsEdgesNodeSerializer =
+    _$GMyChatRoomsData_myChatRooms_edges_nodeSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_edges_node_tags>
+    _$gMyChatRoomsDataMyChatRoomsEdgesNodeTagsSerializer =
+    _$GMyChatRoomsData_myChatRooms_edges_node_tagsSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_edges_node_participants>
+    _$gMyChatRoomsDataMyChatRoomsEdgesNodeParticipantsSerializer =
+    _$GMyChatRoomsData_myChatRooms_edges_node_participantsSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_edges_node_participants_principal>
+    _$gMyChatRoomsDataMyChatRoomsEdgesNodeParticipantsPrincipalSerializer =
+    _$GMyChatRoomsData_myChatRooms_edges_node_participants_principalSerializer();
+Serializer<GMyChatRoomsData_myChatRooms_pageInfo>
+    _$gMyChatRoomsDataMyChatRoomsPageInfoSerializer =
+    _$GMyChatRoomsData_myChatRooms_pageInfoSerializer();
 Serializer<GSendMessageData> _$gSendMessageDataSerializer =
     _$GSendMessageDataSerializer();
 Serializer<GSendMessageData_sendMessage>
@@ -70,6 +100,12 @@ Serializer<GSendMessageData_sendMessage_referencedTags>
 Serializer<GSendMessageData_sendMessage_replyTo>
     _$gSendMessageDataSendMessageReplyToSerializer =
     _$GSendMessageData_sendMessage_replyToSerializer();
+Serializer<GSendMessageData_sendMessage_replyTo_author>
+    _$gSendMessageDataSendMessageReplyToAuthorSerializer =
+    _$GSendMessageData_sendMessage_replyTo_authorSerializer();
+Serializer<GSendMessageData_sendMessage_replyTo_author_homeTag>
+    _$gSendMessageDataSendMessageReplyToAuthorHomeTagSerializer =
+    _$GSendMessageData_sendMessage_replyTo_author_homeTagSerializer();
 Serializer<GCreateChatRoomData> _$gCreateChatRoomDataSerializer =
     _$GCreateChatRoomDataSerializer();
 Serializer<GCreateChatRoomData_createChatRoom>
@@ -84,6 +120,54 @@ Serializer<GCreateChatRoomData_createChatRoom_participants>
 Serializer<GCreateChatRoomData_createChatRoom_participants_principal>
     _$gCreateChatRoomDataCreateChatRoomParticipantsPrincipalSerializer =
     _$GCreateChatRoomData_createChatRoom_participants_principalSerializer();
+Serializer<GCreateDMData> _$gCreateDMDataSerializer =
+    _$GCreateDMDataSerializer();
+Serializer<GCreateDMData_createDM> _$gCreateDMDataCreateDMSerializer =
+    _$GCreateDMData_createDMSerializer();
+Serializer<GCreateDMData_createDM_tags> _$gCreateDMDataCreateDMTagsSerializer =
+    _$GCreateDMData_createDM_tagsSerializer();
+Serializer<GCreateDMData_createDM_participants>
+    _$gCreateDMDataCreateDMParticipantsSerializer =
+    _$GCreateDMData_createDM_participantsSerializer();
+Serializer<GCreateDMData_createDM_participants_principal>
+    _$gCreateDMDataCreateDMParticipantsPrincipalSerializer =
+    _$GCreateDMData_createDM_participants_principalSerializer();
+Serializer<GEditMessageData> _$gEditMessageDataSerializer =
+    _$GEditMessageDataSerializer();
+Serializer<GEditMessageData_editMessage>
+    _$gEditMessageDataEditMessageSerializer =
+    _$GEditMessageData_editMessageSerializer();
+Serializer<GEditMessageData_editMessage_author>
+    _$gEditMessageDataEditMessageAuthorSerializer =
+    _$GEditMessageData_editMessage_authorSerializer();
+Serializer<GEditMessageData_editMessage_author_homeTag>
+    _$gEditMessageDataEditMessageAuthorHomeTagSerializer =
+    _$GEditMessageData_editMessage_author_homeTagSerializer();
+Serializer<GEditMessageData_editMessage_mentions>
+    _$gEditMessageDataEditMessageMentionsSerializer =
+    _$GEditMessageData_editMessage_mentionsSerializer();
+Serializer<GEditMessageData_editMessage_mentions_homeTag>
+    _$gEditMessageDataEditMessageMentionsHomeTagSerializer =
+    _$GEditMessageData_editMessage_mentions_homeTagSerializer();
+Serializer<GEditMessageData_editMessage_referencedTags>
+    _$gEditMessageDataEditMessageReferencedTagsSerializer =
+    _$GEditMessageData_editMessage_referencedTagsSerializer();
+Serializer<GEditMessageData_editMessage_replyTo>
+    _$gEditMessageDataEditMessageReplyToSerializer =
+    _$GEditMessageData_editMessage_replyToSerializer();
+Serializer<GEditMessageData_editMessage_replyTo_author>
+    _$gEditMessageDataEditMessageReplyToAuthorSerializer =
+    _$GEditMessageData_editMessage_replyTo_authorSerializer();
+Serializer<GEditMessageData_editMessage_replyTo_author_homeTag>
+    _$gEditMessageDataEditMessageReplyToAuthorHomeTagSerializer =
+    _$GEditMessageData_editMessage_replyTo_author_homeTagSerializer();
+Serializer<GDeleteMessageData> _$gDeleteMessageDataSerializer =
+    _$GDeleteMessageDataSerializer();
+Serializer<GPromoteMessageData> _$gPromoteMessageDataSerializer =
+    _$GPromoteMessageDataSerializer();
+Serializer<GPromoteMessageData_promoteMessage>
+    _$gPromoteMessageDataPromoteMessageSerializer =
+    _$GPromoteMessageData_promoteMessageSerializer();
 Serializer<GMessageAddedData> _$gMessageAddedDataSerializer =
     _$GMessageAddedDataSerializer();
 Serializer<GMessageAddedData_messageAdded>
@@ -107,6 +191,29 @@ Serializer<GMessageAddedData_messageAdded_referencedTags>
 Serializer<GMessageAddedData_messageAdded_replyTo>
     _$gMessageAddedDataMessageAddedReplyToSerializer =
     _$GMessageAddedData_messageAdded_replyToSerializer();
+Serializer<GMessageAddedData_messageAdded_replyTo_author>
+    _$gMessageAddedDataMessageAddedReplyToAuthorSerializer =
+    _$GMessageAddedData_messageAdded_replyTo_authorSerializer();
+Serializer<GMessageAddedData_messageAdded_replyTo_author_homeTag>
+    _$gMessageAddedDataMessageAddedReplyToAuthorHomeTagSerializer =
+    _$GMessageAddedData_messageAdded_replyTo_author_homeTagSerializer();
+Serializer<GRoomChangedData> _$gRoomChangedDataSerializer =
+    _$GRoomChangedDataSerializer();
+Serializer<GRoomChangedData_roomChanged>
+    _$gRoomChangedDataRoomChangedSerializer =
+    _$GRoomChangedData_roomChangedSerializer();
+Serializer<GRoomChangedData_roomChanged_room>
+    _$gRoomChangedDataRoomChangedRoomSerializer =
+    _$GRoomChangedData_roomChanged_roomSerializer();
+Serializer<GRoomChangedData_roomChanged_room_tags>
+    _$gRoomChangedDataRoomChangedRoomTagsSerializer =
+    _$GRoomChangedData_roomChanged_room_tagsSerializer();
+Serializer<GRoomChangedData_roomChanged_room_participants>
+    _$gRoomChangedDataRoomChangedRoomParticipantsSerializer =
+    _$GRoomChangedData_roomChanged_room_participantsSerializer();
+Serializer<GRoomChangedData_roomChanged_room_participants_principal>
+    _$gRoomChangedDataRoomChangedRoomParticipantsPrincipalSerializer =
+    _$GRoomChangedData_roomChanged_room_participants_principalSerializer();
 Serializer<GMessageSummaryData> _$gMessageSummaryDataSerializer =
     _$GMessageSummaryDataSerializer();
 Serializer<GMessageSummaryData_author> _$gMessageSummaryDataAuthorSerializer =
@@ -125,6 +232,12 @@ Serializer<GMessageSummaryData_referencedTags>
     _$GMessageSummaryData_referencedTagsSerializer();
 Serializer<GMessageSummaryData_replyTo> _$gMessageSummaryDataReplyToSerializer =
     _$GMessageSummaryData_replyToSerializer();
+Serializer<GMessageSummaryData_replyTo_author>
+    _$gMessageSummaryDataReplyToAuthorSerializer =
+    _$GMessageSummaryData_replyTo_authorSerializer();
+Serializer<GMessageSummaryData_replyTo_author_homeTag>
+    _$gMessageSummaryDataReplyToAuthorHomeTagSerializer =
+    _$GMessageSummaryData_replyTo_author_homeTagSerializer();
 Serializer<GChatRoomSummaryData> _$gChatRoomSummaryDataSerializer =
     _$GChatRoomSummaryDataSerializer();
 Serializer<GChatRoomSummaryData_tags> _$gChatRoomSummaryDataTagsSerializer =
@@ -219,6 +332,9 @@ class _$GChatRoomDetailData_chatRoomSerializer
       'createdAt',
       serializers.serialize(object.createdAt,
           specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
+          specifiedType: const FullType(_i2.GTime)),
       'tags',
       serializers.serialize(object.tags,
           specifiedType: const FullType(BuiltList,
@@ -273,6 +389,10 @@ class _$GChatRoomDetailData_chatRoomSerializer
           break;
         case 'archivedAt':
           result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'tags':
@@ -654,6 +774,13 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_nodeSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(_i2.GTime)));
     }
+    value = object.deletedAt;
+    if (value != null) {
+      result
+        ..add('deletedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
     value = object.replyTo;
     if (value != null) {
       result
@@ -695,6 +822,10 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_nodeSerializer
           break;
         case 'editedAt':
           result.editedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'deletedAt':
+          result.deletedAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'author':
@@ -1108,6 +1239,13 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyToSerializer
       serializers.serialize(object.id, specifiedType: const FullType(String)),
       'body',
       serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType: const FullType(
+              GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author)),
     ];
 
     return result;
@@ -1137,6 +1275,694 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyToSerializer
         case 'body':
           result.body = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author))!
+              as GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorSerializer
+    implements
+        StructuredSerializer<
+            GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author> {
+  @override
+  final Iterable<Type> types = const [
+    GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author,
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author
+  ];
+  @override
+  final String wireName =
+      'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag))!
+              as GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagSerializer
+    implements
+        StructuredSerializer<
+            GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag,
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+  ];
+  @override
+  final String wireName =
+      'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers,
+      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+          object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+      deserialize(Serializers serializers, Iterable<Object?> serialized,
+          {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsDataSerializer
+    implements StructuredSerializer<GMyChatRoomsData> {
+  @override
+  final Iterable<Type> types = const [GMyChatRoomsData, _$GMyChatRoomsData];
+  @override
+  final String wireName = 'GMyChatRoomsData';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GMyChatRoomsData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'myChatRooms',
+      serializers.serialize(object.myChatRooms,
+          specifiedType: const FullType(GMyChatRoomsData_myChatRooms)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'myChatRooms':
+          result.myChatRooms.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GMyChatRoomsData_myChatRooms))!
+              as GMyChatRoomsData_myChatRooms);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRoomsSerializer
+    implements StructuredSerializer<GMyChatRoomsData_myChatRooms> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms,
+    _$GMyChatRoomsData_myChatRooms
+  ];
+  @override
+  final String wireName = 'GMyChatRoomsData_myChatRooms';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GMyChatRoomsData_myChatRooms object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'edges',
+      serializers.serialize(object.edges,
+          specifiedType: const FullType(BuiltList,
+              const [const FullType(GMyChatRoomsData_myChatRooms_edges)])),
+      'pageInfo',
+      serializers.serialize(object.pageInfo,
+          specifiedType: const FullType(GMyChatRoomsData_myChatRooms_pageInfo)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsData_myChatRoomsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'edges':
+          result.edges.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GMyChatRoomsData_myChatRooms_edges)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'pageInfo':
+          result.pageInfo.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GMyChatRoomsData_myChatRooms_pageInfo))!
+              as GMyChatRoomsData_myChatRooms_pageInfo);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edgesSerializer
+    implements StructuredSerializer<GMyChatRoomsData_myChatRooms_edges> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_edges,
+    _$GMyChatRoomsData_myChatRooms_edges
+  ];
+  @override
+  final String wireName = 'GMyChatRoomsData_myChatRooms_edges';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GMyChatRoomsData_myChatRooms_edges object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'cursor',
+      serializers.serialize(object.cursor,
+          specifiedType: const FullType(String)),
+      'node',
+      serializers.serialize(object.node,
+          specifiedType:
+              const FullType(GMyChatRoomsData_myChatRooms_edges_node)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsData_myChatRooms_edgesBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'cursor':
+          result.cursor = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'node':
+          result.node.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GMyChatRoomsData_myChatRooms_edges_node))!
+              as GMyChatRoomsData_myChatRooms_edges_node);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_nodeSerializer
+    implements StructuredSerializer<GMyChatRoomsData_myChatRooms_edges_node> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_edges_node,
+    _$GMyChatRoomsData_myChatRooms_edges_node
+  ];
+  @override
+  final String wireName = 'GMyChatRoomsData_myChatRooms_edges_node';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GMyChatRoomsData_myChatRooms_edges_node object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'isDM',
+      serializers.serialize(object.isDM, specifiedType: const FullType(bool)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'tags',
+      serializers.serialize(object.tags,
+          specifiedType: const FullType(BuiltList, const [
+            const FullType(GMyChatRoomsData_myChatRooms_edges_node_tags)
+          ])),
+      'participants',
+      serializers.serialize(object.participants,
+          specifiedType: const FullType(BuiltList, const [
+            const FullType(GMyChatRoomsData_myChatRooms_edges_node_participants)
+          ])),
+    ];
+    Object? value;
+    value = object.archivedAt;
+    if (value != null) {
+      result
+        ..add('archivedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsData_myChatRooms_edges_nodeBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'isDM':
+          result.isDM = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'archivedAt':
+          result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'tags':
+          result.tags.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GMyChatRoomsData_myChatRooms_edges_node_tags)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'participants':
+          result.participants.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(
+                    GMyChatRoomsData_myChatRooms_edges_node_participants)
+              ]))! as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_tagsSerializer
+    implements
+        StructuredSerializer<GMyChatRoomsData_myChatRooms_edges_node_tags> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_edges_node_tags,
+    _$GMyChatRoomsData_myChatRooms_edges_node_tags
+  ];
+  @override
+  final String wireName = 'GMyChatRoomsData_myChatRooms_edges_node_tags';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMyChatRoomsData_myChatRooms_edges_node_tags object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_tags deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_participantsSerializer
+    implements
+        StructuredSerializer<
+            GMyChatRoomsData_myChatRooms_edges_node_participants> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_edges_node_participants,
+    _$GMyChatRoomsData_myChatRooms_edges_node_participants
+  ];
+  @override
+  final String wireName =
+      'GMyChatRoomsData_myChatRooms_edges_node_participants';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMyChatRoomsData_myChatRooms_edges_node_participants object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'principal',
+      serializers.serialize(object.principal,
+          specifiedType: const FullType(
+              GMyChatRoomsData_myChatRooms_edges_node_participants_principal)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'principal':
+          result.principal.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GMyChatRoomsData_myChatRooms_edges_node_participants_principal))!
+              as GMyChatRoomsData_myChatRooms_edges_node_participants_principal);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_participants_principalSerializer
+    implements
+        StructuredSerializer<
+            GMyChatRoomsData_myChatRooms_edges_node_participants_principal> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_edges_node_participants_principal,
+    _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal
+  ];
+  @override
+  final String wireName =
+      'GMyChatRoomsData_myChatRooms_edges_node_participants_principal';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMyChatRoomsData_myChatRooms_edges_node_participants_principal object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principal deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_pageInfoSerializer
+    implements StructuredSerializer<GMyChatRoomsData_myChatRooms_pageInfo> {
+  @override
+  final Iterable<Type> types = const [
+    GMyChatRoomsData_myChatRooms_pageInfo,
+    _$GMyChatRoomsData_myChatRooms_pageInfo
+  ];
+  @override
+  final String wireName = 'GMyChatRoomsData_myChatRooms_pageInfo';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GMyChatRoomsData_myChatRooms_pageInfo object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'hasNextPage',
+      serializers.serialize(object.hasNextPage,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.endCursor;
+    if (value != null) {
+      result
+        ..add('endCursor')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_pageInfo deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMyChatRoomsData_myChatRooms_pageInfoBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'endCursor':
+          result.endCursor = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'hasNextPage':
+          result.hasNextPage = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
           break;
       }
     }
@@ -1241,6 +2067,13 @@ class _$GSendMessageData_sendMessageSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(_i2.GTime)));
     }
+    value = object.deletedAt;
+    if (value != null) {
+      result
+        ..add('deletedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
     value = object.replyTo;
     if (value != null) {
       result
@@ -1282,6 +2115,10 @@ class _$GSendMessageData_sendMessageSerializer
           break;
         case 'editedAt':
           result.editedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'deletedAt':
+          result.deletedAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'author':
@@ -1673,6 +2510,13 @@ class _$GSendMessageData_sendMessage_replyToSerializer
       serializers.serialize(object.id, specifiedType: const FullType(String)),
       'body',
       serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType:
+              const FullType(GSendMessageData_sendMessage_replyTo_author)),
     ];
 
     return result;
@@ -1700,6 +2544,150 @@ class _$GSendMessageData_sendMessage_replyToSerializer
           break;
         case 'body':
           result.body = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GSendMessageData_sendMessage_replyTo_author))!
+              as GSendMessageData_sendMessage_replyTo_author);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GSendMessageData_sendMessage_replyTo_authorSerializer
+    implements
+        StructuredSerializer<GSendMessageData_sendMessage_replyTo_author> {
+  @override
+  final Iterable<Type> types = const [
+    GSendMessageData_sendMessage_replyTo_author,
+    _$GSendMessageData_sendMessage_replyTo_author
+  ];
+  @override
+  final String wireName = 'GSendMessageData_sendMessage_replyTo_author';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GSendMessageData_sendMessage_replyTo_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GSendMessageData_sendMessage_replyTo_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GSendMessageData_sendMessage_replyTo_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GSendMessageData_sendMessage_replyTo_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GSendMessageData_sendMessage_replyTo_author_homeTag))!
+              as GSendMessageData_sendMessage_replyTo_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GSendMessageData_sendMessage_replyTo_author_homeTagSerializer
+    implements
+        StructuredSerializer<
+            GSendMessageData_sendMessage_replyTo_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GSendMessageData_sendMessage_replyTo_author_homeTag,
+    _$GSendMessageData_sendMessage_replyTo_author_homeTag
+  ];
+  @override
+  final String wireName = 'GSendMessageData_sendMessage_replyTo_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GSendMessageData_sendMessage_replyTo_author_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GSendMessageData_sendMessage_replyTo_author_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GSendMessageData_sendMessage_replyTo_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
           break;
       }
@@ -1789,6 +2777,9 @@ class _$GCreateChatRoomData_createChatRoomSerializer
       'createdAt',
       serializers.serialize(object.createdAt,
           specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
+          specifiedType: const FullType(_i2.GTime)),
       'tags',
       serializers.serialize(object.tags,
           specifiedType: const FullType(BuiltList,
@@ -1840,6 +2831,10 @@ class _$GCreateChatRoomData_createChatRoomSerializer
           break;
         case 'archivedAt':
           result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'tags':
@@ -2046,6 +3041,1222 @@ class _$GCreateChatRoomData_createChatRoom_participants_principalSerializer
   }
 }
 
+class _$GCreateDMDataSerializer implements StructuredSerializer<GCreateDMData> {
+  @override
+  final Iterable<Type> types = const [GCreateDMData, _$GCreateDMData];
+  @override
+  final String wireName = 'GCreateDMData';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GCreateDMData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'createDM',
+      serializers.serialize(object.createDM,
+          specifiedType: const FullType(GCreateDMData_createDM)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateDMData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createDM':
+          result.createDM.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GCreateDMData_createDM))!
+              as GCreateDMData_createDM);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateDMData_createDMSerializer
+    implements StructuredSerializer<GCreateDMData_createDM> {
+  @override
+  final Iterable<Type> types = const [
+    GCreateDMData_createDM,
+    _$GCreateDMData_createDM
+  ];
+  @override
+  final String wireName = 'GCreateDMData_createDM';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GCreateDMData_createDM object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'isDM',
+      serializers.serialize(object.isDM, specifiedType: const FullType(bool)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'tags',
+      serializers.serialize(object.tags,
+          specifiedType: const FullType(
+              BuiltList, const [const FullType(GCreateDMData_createDM_tags)])),
+      'participants',
+      serializers.serialize(object.participants,
+          specifiedType: const FullType(BuiltList,
+              const [const FullType(GCreateDMData_createDM_participants)])),
+    ];
+    Object? value;
+    value = object.archivedAt;
+    if (value != null) {
+      result
+        ..add('archivedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    return result;
+  }
+
+  @override
+  GCreateDMData_createDM deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMData_createDMBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'isDM':
+          result.isDM = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'archivedAt':
+          result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'tags':
+          result.tags.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GCreateDMData_createDM_tags)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'participants':
+          result.participants.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GCreateDMData_createDM_participants)
+              ]))! as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateDMData_createDM_tagsSerializer
+    implements StructuredSerializer<GCreateDMData_createDM_tags> {
+  @override
+  final Iterable<Type> types = const [
+    GCreateDMData_createDM_tags,
+    _$GCreateDMData_createDM_tags
+  ];
+  @override
+  final String wireName = 'GCreateDMData_createDM_tags';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GCreateDMData_createDM_tags object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateDMData_createDM_tags deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMData_createDM_tagsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateDMData_createDM_participantsSerializer
+    implements StructuredSerializer<GCreateDMData_createDM_participants> {
+  @override
+  final Iterable<Type> types = const [
+    GCreateDMData_createDM_participants,
+    _$GCreateDMData_createDM_participants
+  ];
+  @override
+  final String wireName = 'GCreateDMData_createDM_participants';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GCreateDMData_createDM_participants object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'principal',
+      serializers.serialize(object.principal,
+          specifiedType:
+              const FullType(GCreateDMData_createDM_participants_principal)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateDMData_createDM_participants deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMData_createDM_participantsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'principal':
+          result.principal.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GCreateDMData_createDM_participants_principal))!
+              as GCreateDMData_createDM_participants_principal);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateDMData_createDM_participants_principalSerializer
+    implements
+        StructuredSerializer<GCreateDMData_createDM_participants_principal> {
+  @override
+  final Iterable<Type> types = const [
+    GCreateDMData_createDM_participants_principal,
+    _$GCreateDMData_createDM_participants_principal
+  ];
+  @override
+  final String wireName = 'GCreateDMData_createDM_participants_principal';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GCreateDMData_createDM_participants_principal object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateDMData_createDM_participants_principal deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMData_createDM_participants_principalBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageDataSerializer
+    implements StructuredSerializer<GEditMessageData> {
+  @override
+  final Iterable<Type> types = const [GEditMessageData, _$GEditMessageData];
+  @override
+  final String wireName = 'GEditMessageData';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GEditMessageData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'editMessage',
+      serializers.serialize(object.editMessage,
+          specifiedType: const FullType(GEditMessageData_editMessage)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'editMessage':
+          result.editMessage.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GEditMessageData_editMessage))!
+              as GEditMessageData_editMessage);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessageSerializer
+    implements StructuredSerializer<GEditMessageData_editMessage> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage,
+    _$GEditMessageData_editMessage
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GEditMessageData_editMessage object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'body',
+      serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType: const FullType(GEditMessageData_editMessage_author)),
+      'mentions',
+      serializers.serialize(object.mentions,
+          specifiedType: const FullType(BuiltList,
+              const [const FullType(GEditMessageData_editMessage_mentions)])),
+      'referencedTags',
+      serializers.serialize(object.referencedTags,
+          specifiedType: const FullType(BuiltList, const [
+            const FullType(GEditMessageData_editMessage_referencedTags)
+          ])),
+    ];
+    Object? value;
+    value = object.editedAt;
+    if (value != null) {
+      result
+        ..add('editedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    value = object.deletedAt;
+    if (value != null) {
+      result
+        ..add('deletedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    value = object.replyTo;
+    if (value != null) {
+      result
+        ..add('replyTo')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(GEditMessageData_editMessage_replyTo)));
+    }
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessageBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'body':
+          result.body = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'editedAt':
+          result.editedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'deletedAt':
+          result.deletedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GEditMessageData_editMessage_author))!
+              as GEditMessageData_editMessage_author);
+          break;
+        case 'mentions':
+          result.mentions.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GEditMessageData_editMessage_mentions)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'referencedTags':
+          result.referencedTags.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GEditMessageData_editMessage_referencedTags)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'replyTo':
+          result.replyTo.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GEditMessageData_editMessage_replyTo))!
+              as GEditMessageData_editMessage_replyTo);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_authorSerializer
+    implements StructuredSerializer<GEditMessageData_editMessage_author> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_author,
+    _$GEditMessageData_editMessage_author
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_author';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GEditMessageData_editMessage_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(GEditMessageData_editMessage_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GEditMessageData_editMessage_author_homeTag))!
+              as GEditMessageData_editMessage_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_author_homeTagSerializer
+    implements
+        StructuredSerializer<GEditMessageData_editMessage_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_author_homeTag,
+    _$GEditMessageData_editMessage_author_homeTag
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GEditMessageData_editMessage_author_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_author_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_mentionsSerializer
+    implements StructuredSerializer<GEditMessageData_editMessage_mentions> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_mentions,
+    _$GEditMessageData_editMessage_mentions
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_mentions';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GEditMessageData_editMessage_mentions object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(GEditMessageData_editMessage_mentions_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_mentions deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_mentionsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GEditMessageData_editMessage_mentions_homeTag))!
+              as GEditMessageData_editMessage_mentions_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_mentions_homeTagSerializer
+    implements
+        StructuredSerializer<GEditMessageData_editMessage_mentions_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_mentions_homeTag,
+    _$GEditMessageData_editMessage_mentions_homeTag
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_mentions_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GEditMessageData_editMessage_mentions_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_mentions_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_mentions_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_referencedTagsSerializer
+    implements
+        StructuredSerializer<GEditMessageData_editMessage_referencedTags> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_referencedTags,
+    _$GEditMessageData_editMessage_referencedTags
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_referencedTags';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GEditMessageData_editMessage_referencedTags object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_referencedTags deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_referencedTagsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_replyToSerializer
+    implements StructuredSerializer<GEditMessageData_editMessage_replyTo> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_replyTo,
+    _$GEditMessageData_editMessage_replyTo
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_replyTo';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GEditMessageData_editMessage_replyTo object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'body',
+      serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType:
+              const FullType(GEditMessageData_editMessage_replyTo_author)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_replyToBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'body':
+          result.body = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GEditMessageData_editMessage_replyTo_author))!
+              as GEditMessageData_editMessage_replyTo_author);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_replyTo_authorSerializer
+    implements
+        StructuredSerializer<GEditMessageData_editMessage_replyTo_author> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_replyTo_author,
+    _$GEditMessageData_editMessage_replyTo_author
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_replyTo_author';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GEditMessageData_editMessage_replyTo_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GEditMessageData_editMessage_replyTo_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_replyTo_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GEditMessageData_editMessage_replyTo_author_homeTag))!
+              as GEditMessageData_editMessage_replyTo_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GEditMessageData_editMessage_replyTo_author_homeTagSerializer
+    implements
+        StructuredSerializer<
+            GEditMessageData_editMessage_replyTo_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GEditMessageData_editMessage_replyTo_author_homeTag,
+    _$GEditMessageData_editMessage_replyTo_author_homeTag
+  ];
+  @override
+  final String wireName = 'GEditMessageData_editMessage_replyTo_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GEditMessageData_editMessage_replyTo_author_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo_author_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GEditMessageData_editMessage_replyTo_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GDeleteMessageDataSerializer
+    implements StructuredSerializer<GDeleteMessageData> {
+  @override
+  final Iterable<Type> types = const [GDeleteMessageData, _$GDeleteMessageData];
+  @override
+  final String wireName = 'GDeleteMessageData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GDeleteMessageData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'deleteMessage',
+      serializers.serialize(object.deleteMessage,
+          specifiedType: const FullType(bool)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GDeleteMessageData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GDeleteMessageDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'deleteMessage':
+          result.deleteMessage = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GPromoteMessageDataSerializer
+    implements StructuredSerializer<GPromoteMessageData> {
+  @override
+  final Iterable<Type> types = const [
+    GPromoteMessageData,
+    _$GPromoteMessageData
+  ];
+  @override
+  final String wireName = 'GPromoteMessageData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GPromoteMessageData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'promoteMessage',
+      serializers.serialize(object.promoteMessage,
+          specifiedType: const FullType(GPromoteMessageData_promoteMessage)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GPromoteMessageData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GPromoteMessageDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'promoteMessage':
+          result.promoteMessage.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GPromoteMessageData_promoteMessage))!
+              as GPromoteMessageData_promoteMessage);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GPromoteMessageData_promoteMessageSerializer
+    implements StructuredSerializer<GPromoteMessageData_promoteMessage> {
+  @override
+  final Iterable<Type> types = const [
+    GPromoteMessageData_promoteMessage,
+    _$GPromoteMessageData_promoteMessage
+  ];
+  @override
+  final String wireName = 'GPromoteMessageData_promoteMessage';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GPromoteMessageData_promoteMessage object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GPromoteMessageData_promoteMessage deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GPromoteMessageData_promoteMessageBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
 class _$GMessageAddedDataSerializer
     implements StructuredSerializer<GMessageAddedData> {
   @override
@@ -2143,6 +4354,13 @@ class _$GMessageAddedData_messageAddedSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(_i2.GTime)));
     }
+    value = object.deletedAt;
+    if (value != null) {
+      result
+        ..add('deletedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
     value = object.replyTo;
     if (value != null) {
       result
@@ -2184,6 +4402,10 @@ class _$GMessageAddedData_messageAddedSerializer
           break;
         case 'editedAt':
           result.editedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'deletedAt':
+          result.deletedAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'author':
@@ -2575,6 +4797,13 @@ class _$GMessageAddedData_messageAdded_replyToSerializer
       serializers.serialize(object.id, specifiedType: const FullType(String)),
       'body',
       serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType:
+              const FullType(GMessageAddedData_messageAdded_replyTo_author)),
     ];
 
     return result;
@@ -2602,6 +4831,565 @@ class _$GMessageAddedData_messageAdded_replyToSerializer
           break;
         case 'body':
           result.body = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GMessageAddedData_messageAdded_replyTo_author))!
+              as GMessageAddedData_messageAdded_replyTo_author);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMessageAddedData_messageAdded_replyTo_authorSerializer
+    implements
+        StructuredSerializer<GMessageAddedData_messageAdded_replyTo_author> {
+  @override
+  final Iterable<Type> types = const [
+    GMessageAddedData_messageAdded_replyTo_author,
+    _$GMessageAddedData_messageAdded_replyTo_author
+  ];
+  @override
+  final String wireName = 'GMessageAddedData_messageAdded_replyTo_author';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMessageAddedData_messageAdded_replyTo_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GMessageAddedData_messageAdded_replyTo_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMessageAddedData_messageAdded_replyTo_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GMessageAddedData_messageAdded_replyTo_author_homeTag))!
+              as GMessageAddedData_messageAdded_replyTo_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMessageAddedData_messageAdded_replyTo_author_homeTagSerializer
+    implements
+        StructuredSerializer<
+            GMessageAddedData_messageAdded_replyTo_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GMessageAddedData_messageAdded_replyTo_author_homeTag,
+    _$GMessageAddedData_messageAdded_replyTo_author_homeTag
+  ];
+  @override
+  final String wireName =
+      'GMessageAddedData_messageAdded_replyTo_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMessageAddedData_messageAdded_replyTo_author_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_author_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedDataSerializer
+    implements StructuredSerializer<GRoomChangedData> {
+  @override
+  final Iterable<Type> types = const [GRoomChangedData, _$GRoomChangedData];
+  @override
+  final String wireName = 'GRoomChangedData';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GRoomChangedData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'roomChanged',
+      serializers.serialize(object.roomChanged,
+          specifiedType: const FullType(GRoomChangedData_roomChanged)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GRoomChangedData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GRoomChangedDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'roomChanged':
+          result.roomChanged.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GRoomChangedData_roomChanged))!
+              as GRoomChangedData_roomChanged);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedData_roomChangedSerializer
+    implements StructuredSerializer<GRoomChangedData_roomChanged> {
+  @override
+  final Iterable<Type> types = const [
+    GRoomChangedData_roomChanged,
+    _$GRoomChangedData_roomChanged
+  ];
+  @override
+  final String wireName = 'GRoomChangedData_roomChanged';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GRoomChangedData_roomChanged object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'kind',
+      serializers.serialize(object.kind,
+          specifiedType: const FullType(_i2.GChatRoomChangeKind)),
+      'room',
+      serializers.serialize(object.room,
+          specifiedType: const FullType(GRoomChangedData_roomChanged_room)),
+    ];
+    Object? value;
+    value = object.lastMessageAt;
+    if (value != null) {
+      result
+        ..add('lastMessageAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    return result;
+  }
+
+  @override
+  GRoomChangedData_roomChanged deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GRoomChangedData_roomChangedBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'kind':
+          result.kind = serializers.deserialize(value,
+                  specifiedType: const FullType(_i2.GChatRoomChangeKind))!
+              as _i2.GChatRoomChangeKind;
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'room':
+          result.room.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GRoomChangedData_roomChanged_room))!
+              as GRoomChangedData_roomChanged_room);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedData_roomChanged_roomSerializer
+    implements StructuredSerializer<GRoomChangedData_roomChanged_room> {
+  @override
+  final Iterable<Type> types = const [
+    GRoomChangedData_roomChanged_room,
+    _$GRoomChangedData_roomChanged_room
+  ];
+  @override
+  final String wireName = 'GRoomChangedData_roomChanged_room';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GRoomChangedData_roomChanged_room object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'isDM',
+      serializers.serialize(object.isDM, specifiedType: const FullType(bool)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'tags',
+      serializers.serialize(object.tags,
+          specifiedType: const FullType(BuiltList,
+              const [const FullType(GRoomChangedData_roomChanged_room_tags)])),
+      'participants',
+      serializers.serialize(object.participants,
+          specifiedType: const FullType(BuiltList, const [
+            const FullType(GRoomChangedData_roomChanged_room_participants)
+          ])),
+    ];
+    Object? value;
+    value = object.archivedAt;
+    if (value != null) {
+      result
+        ..add('archivedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
+    return result;
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GRoomChangedData_roomChanged_roomBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'isDM':
+          result.isDM = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'archivedAt':
+          result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'tags':
+          result.tags.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GRoomChangedData_roomChanged_room_tags)
+              ]))! as BuiltList<Object?>);
+          break;
+        case 'participants':
+          result.participants.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType(GRoomChangedData_roomChanged_room_participants)
+              ]))! as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_tagsSerializer
+    implements StructuredSerializer<GRoomChangedData_roomChanged_room_tags> {
+  @override
+  final Iterable<Type> types = const [
+    GRoomChangedData_roomChanged_room_tags,
+    _$GRoomChangedData_roomChanged_room_tags
+  ];
+  @override
+  final String wireName = 'GRoomChangedData_roomChanged_room_tags';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GRoomChangedData_roomChanged_room_tags object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_tags deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GRoomChangedData_roomChanged_room_tagsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_participantsSerializer
+    implements
+        StructuredSerializer<GRoomChangedData_roomChanged_room_participants> {
+  @override
+  final Iterable<Type> types = const [
+    GRoomChangedData_roomChanged_room_participants,
+    _$GRoomChangedData_roomChanged_room_participants
+  ];
+  @override
+  final String wireName = 'GRoomChangedData_roomChanged_room_participants';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GRoomChangedData_roomChanged_room_participants object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'principal',
+      serializers.serialize(object.principal,
+          specifiedType: const FullType(
+              GRoomChangedData_roomChanged_room_participants_principal)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_participants deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GRoomChangedData_roomChanged_room_participantsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'principal':
+          result.principal.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GRoomChangedData_roomChanged_room_participants_principal))!
+              as GRoomChangedData_roomChanged_room_participants_principal);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_participants_principalSerializer
+    implements
+        StructuredSerializer<
+            GRoomChangedData_roomChanged_room_participants_principal> {
+  @override
+  final Iterable<Type> types = const [
+    GRoomChangedData_roomChanged_room_participants_principal,
+    _$GRoomChangedData_roomChanged_room_participants_principal
+  ];
+  @override
+  final String wireName =
+      'GRoomChangedData_roomChanged_room_participants_principal';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GRoomChangedData_roomChanged_room_participants_principal object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_participants_principal deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        GRoomChangedData_roomChanged_room_participants_principalBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
           break;
       }
@@ -2656,6 +5444,13 @@ class _$GMessageSummaryDataSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(_i2.GTime)));
     }
+    value = object.deletedAt;
+    if (value != null) {
+      result
+        ..add('deletedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GTime)));
+    }
     value = object.replyTo;
     if (value != null) {
       result
@@ -2696,6 +5491,10 @@ class _$GMessageSummaryDataSerializer
           break;
         case 'editedAt':
           result.editedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'deletedAt':
+          result.deletedAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'author':
@@ -3081,6 +5880,12 @@ class _$GMessageSummaryData_replyToSerializer
       serializers.serialize(object.id, specifiedType: const FullType(String)),
       'body',
       serializers.serialize(object.body, specifiedType: const FullType(String)),
+      'createdAt',
+      serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'author',
+      serializers.serialize(object.author,
+          specifiedType: const FullType(GMessageSummaryData_replyTo_author)),
     ];
 
     return result;
@@ -3108,6 +5913,148 @@ class _$GMessageSummaryData_replyToSerializer
           break;
         case 'body':
           result.body = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'createdAt':
+          result.createdAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'author':
+          result.author.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GMessageSummaryData_replyTo_author))!
+              as GMessageSummaryData_replyTo_author);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMessageSummaryData_replyTo_authorSerializer
+    implements StructuredSerializer<GMessageSummaryData_replyTo_author> {
+  @override
+  final Iterable<Type> types = const [
+    GMessageSummaryData_replyTo_author,
+    _$GMessageSummaryData_replyTo_author
+  ];
+  @override
+  final String wireName = 'GMessageSummaryData_replyTo_author';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GMessageSummaryData_replyTo_author object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'id',
+      serializers.serialize(object.id, specifiedType: const FullType(String)),
+      'displayName',
+      serializers.serialize(object.displayName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.homeTag;
+    if (value != null) {
+      result
+        ..add('homeTag')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(GMessageSummaryData_replyTo_author_homeTag)));
+    }
+    return result;
+  }
+
+  @override
+  GMessageSummaryData_replyTo_author deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMessageSummaryData_replyTo_authorBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'id':
+          result.id = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'displayName':
+          result.displayName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'homeTag':
+          result.homeTag.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GMessageSummaryData_replyTo_author_homeTag))!
+              as GMessageSummaryData_replyTo_author_homeTag);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GMessageSummaryData_replyTo_author_homeTagSerializer
+    implements
+        StructuredSerializer<GMessageSummaryData_replyTo_author_homeTag> {
+  @override
+  final Iterable<Type> types = const [
+    GMessageSummaryData_replyTo_author_homeTag,
+    _$GMessageSummaryData_replyTo_author_homeTag
+  ];
+  @override
+  final String wireName = 'GMessageSummaryData_replyTo_author_homeTag';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GMessageSummaryData_replyTo_author_homeTag object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+      'slug',
+      serializers.serialize(object.slug, specifiedType: const FullType(String)),
+      'path',
+      serializers.serialize(object.path, specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GMessageSummaryData_replyTo_author_homeTag deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GMessageSummaryData_replyTo_author_homeTagBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'slug':
+          result.slug = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'path':
+          result.path = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
           break;
       }
@@ -3141,6 +6088,9 @@ class _$GChatRoomSummaryDataSerializer
       serializers.serialize(object.isDM, specifiedType: const FullType(bool)),
       'createdAt',
       serializers.serialize(object.createdAt,
+          specifiedType: const FullType(_i2.GTime)),
+      'lastMessageAt',
+      serializers.serialize(object.lastMessageAt,
           specifiedType: const FullType(_i2.GTime)),
       'tags',
       serializers.serialize(object.tags,
@@ -3192,6 +6142,10 @@ class _$GChatRoomSummaryDataSerializer
           break;
         case 'archivedAt':
           result.archivedAt.replace(serializers.deserialize(value,
+              specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
+          break;
+        case 'lastMessageAt':
+          result.lastMessageAt.replace(serializers.deserialize(value,
               specifiedType: const FullType(_i2.GTime))! as _i2.GTime);
           break;
         case 'tags':
@@ -3519,6 +6473,8 @@ class _$GChatRoomDetailData_chatRoom extends GChatRoomDetailData_chatRoom {
   @override
   final _i2.GTime? archivedAt;
   @override
+  final _i2.GTime lastMessageAt;
+  @override
   final BuiltList<GChatRoomDetailData_chatRoom_tags> tags;
   @override
   final BuiltList<GChatRoomDetailData_chatRoom_participants> participants;
@@ -3535,6 +6491,7 @@ class _$GChatRoomDetailData_chatRoom extends GChatRoomDetailData_chatRoom {
       required this.isDM,
       required this.createdAt,
       this.archivedAt,
+      required this.lastMessageAt,
       required this.tags,
       required this.participants,
       required this.messages})
@@ -3557,6 +6514,7 @@ class _$GChatRoomDetailData_chatRoom extends GChatRoomDetailData_chatRoom {
         isDM == other.isDM &&
         createdAt == other.createdAt &&
         archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
         tags == other.tags &&
         participants == other.participants &&
         messages == other.messages;
@@ -3570,6 +6528,7 @@ class _$GChatRoomDetailData_chatRoom extends GChatRoomDetailData_chatRoom {
     _$hash = $jc(_$hash, isDM.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
     _$hash = $jc(_$hash, participants.hashCode);
     _$hash = $jc(_$hash, messages.hashCode);
@@ -3585,6 +6544,7 @@ class _$GChatRoomDetailData_chatRoom extends GChatRoomDetailData_chatRoom {
           ..add('isDM', isDM)
           ..add('createdAt', createdAt)
           ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
           ..add('tags', tags)
           ..add('participants', participants)
           ..add('messages', messages))
@@ -3619,6 +6579,12 @@ class GChatRoomDetailData_chatRoomBuilder
   set archivedAt(_i2.GTimeBuilder? archivedAt) =>
       _$this._archivedAt = archivedAt;
 
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
   ListBuilder<GChatRoomDetailData_chatRoom_tags>? _tags;
   ListBuilder<GChatRoomDetailData_chatRoom_tags> get tags =>
       _$this._tags ??= ListBuilder<GChatRoomDetailData_chatRoom_tags>();
@@ -3652,6 +6618,7 @@ class GChatRoomDetailData_chatRoomBuilder
       _isDM = $v.isDM;
       _createdAt = $v.createdAt.toBuilder();
       _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
       _tags = $v.tags.toBuilder();
       _participants = $v.participants.toBuilder();
       _messages = $v.messages.toBuilder();
@@ -3686,6 +6653,7 @@ class GChatRoomDetailData_chatRoomBuilder
                 isDM, r'GChatRoomDetailData_chatRoom', 'isDM'),
             createdAt: createdAt.build(),
             archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
             tags: tags.build(),
             participants: participants.build(),
             messages: messages.build(),
@@ -3697,6 +6665,8 @@ class GChatRoomDetailData_chatRoomBuilder
         createdAt.build();
         _$failedField = 'archivedAt';
         _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
         _$failedField = 'tags';
         tags.build();
         _$failedField = 'participants';
@@ -4379,6 +7349,8 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node
   @override
   final _i2.GTime? editedAt;
   @override
+  final _i2.GTime? deletedAt;
+  @override
   final GChatRoomDetailData_chatRoom_messages_edges_node_author author;
   @override
   final BuiltList<GChatRoomDetailData_chatRoom_messages_edges_node_mentions>
@@ -4404,6 +7376,7 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node
       required this.body,
       required this.createdAt,
       this.editedAt,
+      this.deletedAt,
       required this.author,
       required this.mentions,
       required this.referencedTags,
@@ -4428,6 +7401,7 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node
         body == other.body &&
         createdAt == other.createdAt &&
         editedAt == other.editedAt &&
+        deletedAt == other.deletedAt &&
         author == other.author &&
         mentions == other.mentions &&
         referencedTags == other.referencedTags &&
@@ -4442,6 +7416,7 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node
     _$hash = $jc(_$hash, body.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, editedAt.hashCode);
+    _$hash = $jc(_$hash, deletedAt.hashCode);
     _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jc(_$hash, mentions.hashCode);
     _$hash = $jc(_$hash, referencedTags.hashCode);
@@ -4459,6 +7434,7 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node
           ..add('body', body)
           ..add('createdAt', createdAt)
           ..add('editedAt', editedAt)
+          ..add('deletedAt', deletedAt)
           ..add('author', author)
           ..add('mentions', mentions)
           ..add('referencedTags', referencedTags)
@@ -4492,6 +7468,10 @@ class GChatRoomDetailData_chatRoom_messages_edges_nodeBuilder
   _i2.GTimeBuilder? _editedAt;
   _i2.GTimeBuilder get editedAt => _$this._editedAt ??= _i2.GTimeBuilder();
   set editedAt(_i2.GTimeBuilder? editedAt) => _$this._editedAt = editedAt;
+
+  _i2.GTimeBuilder? _deletedAt;
+  _i2.GTimeBuilder get deletedAt => _$this._deletedAt ??= _i2.GTimeBuilder();
+  set deletedAt(_i2.GTimeBuilder? deletedAt) => _$this._deletedAt = deletedAt;
 
   GChatRoomDetailData_chatRoom_messages_edges_node_authorBuilder? _author;
   GChatRoomDetailData_chatRoom_messages_edges_node_authorBuilder get author =>
@@ -4545,6 +7525,7 @@ class GChatRoomDetailData_chatRoom_messages_edges_nodeBuilder
       _body = $v.body;
       _createdAt = $v.createdAt.toBuilder();
       _editedAt = $v.editedAt?.toBuilder();
+      _deletedAt = $v.deletedAt?.toBuilder();
       _author = $v.author.toBuilder();
       _mentions = $v.mentions.toBuilder();
       _referencedTags = $v.referencedTags.toBuilder();
@@ -4584,6 +7565,7 @@ class GChatRoomDetailData_chatRoom_messages_edges_nodeBuilder
                 r'GChatRoomDetailData_chatRoom_messages_edges_node', 'body'),
             createdAt: createdAt.build(),
             editedAt: _editedAt?.build(),
+            deletedAt: _deletedAt?.build(),
             author: author.build(),
             mentions: mentions.build(),
             referencedTags: referencedTags.build(),
@@ -4596,6 +7578,8 @@ class GChatRoomDetailData_chatRoom_messages_edges_nodeBuilder
         createdAt.build();
         _$failedField = 'editedAt';
         _editedAt?.build();
+        _$failedField = 'deletedAt';
+        _deletedAt?.build();
         _$failedField = 'author';
         author.build();
         _$failedField = 'mentions';
@@ -5415,6 +8399,10 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo
   final String id;
   @override
   final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author author;
 
   factory _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo(
           [void Function(
@@ -5425,7 +8413,11 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo
           ._build();
 
   _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo._(
-      {required this.G__typename, required this.id, required this.body})
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      required this.author})
       : super._();
   @override
   GChatRoomDetailData_chatRoom_messages_edges_node_replyTo rebuild(
@@ -5445,7 +8437,9 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo
     return other is GChatRoomDetailData_chatRoom_messages_edges_node_replyTo &&
         G__typename == other.G__typename &&
         id == other.id &&
-        body == other.body;
+        body == other.body &&
+        createdAt == other.createdAt &&
+        author == other.author;
   }
 
   @override
@@ -5454,6 +8448,8 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo
     _$hash = $jc(_$hash, G__typename.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -5464,7 +8460,9 @@ class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo
             r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo')
           ..add('G__typename', G__typename)
           ..add('id', id)
-          ..add('body', body))
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('author', author))
         .toString();
   }
 }
@@ -5487,6 +8485,20 @@ class GChatRoomDetailData_chatRoom_messages_edges_node_replyToBuilder
   String? get body => _$this._body;
   set body(String? body) => _$this._body = body;
 
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder?
+      _author;
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder
+      get author => _$this._author ??=
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder();
+  set author(
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder?
+              author) =>
+      _$this._author = author;
+
   GChatRoomDetailData_chatRoom_messages_edges_node_replyToBuilder() {
     GChatRoomDetailData_chatRoom_messages_edges_node_replyTo._initializeBuilder(
         this);
@@ -5498,6 +8510,8 @@ class GChatRoomDetailData_chatRoom_messages_edges_node_replyToBuilder
       _G__typename = $v.G__typename;
       _id = $v.id;
       _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _author = $v.author.toBuilder();
       _$v = null;
     }
     return this;
@@ -5520,20 +8534,1482 @@ class GChatRoomDetailData_chatRoom_messages_edges_node_replyToBuilder
   GChatRoomDetailData_chatRoom_messages_edges_node_replyTo build() => _build();
 
   _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo _build() {
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo _$result;
+    try {
+      _$result = _$v ??
+          _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+                'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+                'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+                'body'),
+            createdAt: createdAt.build(),
+            author: author.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'author';
+        author.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author
+    extends GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag?
+      homeTag;
+
+  factory _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author(
+          [void Function(
+                  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder)?
+              updates]) =>
+      (GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author rebuild(
+          void Function(
+                  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder
+      toBuilder() =>
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder()
+            ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other
+            is GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder
+    implements
+        Builder<GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author,
+            GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder> {
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder?
+      _homeTag;
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder
+      get homeTag => _$this._homeTag ??=
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder();
+  set homeTag(
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder?
+              homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder() {
+    GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author
+        ._initializeBuilder(this);
+  }
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder
+      get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(
+      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author other) {
+    _$v = other
+        as _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author;
+  }
+
+  @override
+  void update(
+      void Function(
+              GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_authorBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author build() =>
+      _build();
+
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author _build() {
+    _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author _$result;
+    try {
+      _$result = _$v ??
+          _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author',
+                'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author',
+                'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(
+                displayName,
+                r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author',
+                'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+    extends GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag(
+          [void Function(
+                  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder)?
+              updates]) =>
+      (GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag rebuild(
+          void Function(
+                  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder
+      toBuilder() =>
+          GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder()
+            ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other
+            is GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder
+    implements
+        Builder<
+            GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag,
+            GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder> {
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag?
+      _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder() {
+    GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+        ._initializeBuilder(this);
+  }
+
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder
+      get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(
+      GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+          other) {
+    _$v = other
+        as _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(
+              GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+      build() => _build();
+
+  _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+      _build() {
     final _$result = _$v ??
-        _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo._(
+        _$GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag
+            ._(
           G__typename: BuiltValueNullFieldError.checkNotNull(
               G__typename,
-              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag',
+              'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug,
+              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag',
+              'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(
+              path,
+              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo_author_homeTag',
+              'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData extends GMyChatRoomsData {
+  @override
+  final String G__typename;
+  @override
+  final GMyChatRoomsData_myChatRooms myChatRooms;
+
+  factory _$GMyChatRoomsData(
+          [void Function(GMyChatRoomsDataBuilder)? updates]) =>
+      (GMyChatRoomsDataBuilder()..update(updates))._build();
+
+  _$GMyChatRoomsData._({required this.G__typename, required this.myChatRooms})
+      : super._();
+  @override
+  GMyChatRoomsData rebuild(void Function(GMyChatRoomsDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsDataBuilder toBuilder() =>
+      GMyChatRoomsDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData &&
+        G__typename == other.G__typename &&
+        myChatRooms == other.myChatRooms;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, myChatRooms.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GMyChatRoomsData')
+          ..add('G__typename', G__typename)
+          ..add('myChatRooms', myChatRooms))
+        .toString();
+  }
+}
+
+class GMyChatRoomsDataBuilder
+    implements Builder<GMyChatRoomsData, GMyChatRoomsDataBuilder> {
+  _$GMyChatRoomsData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GMyChatRoomsData_myChatRoomsBuilder? _myChatRooms;
+  GMyChatRoomsData_myChatRoomsBuilder get myChatRooms =>
+      _$this._myChatRooms ??= GMyChatRoomsData_myChatRoomsBuilder();
+  set myChatRooms(GMyChatRoomsData_myChatRoomsBuilder? myChatRooms) =>
+      _$this._myChatRooms = myChatRooms;
+
+  GMyChatRoomsDataBuilder() {
+    GMyChatRoomsData._initializeBuilder(this);
+  }
+
+  GMyChatRoomsDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _myChatRooms = $v.myChatRooms.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData other) {
+    _$v = other as _$GMyChatRoomsData;
+  }
+
+  @override
+  void update(void Function(GMyChatRoomsDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData build() => _build();
+
+  _$GMyChatRoomsData _build() {
+    _$GMyChatRoomsData _$result;
+    try {
+      _$result = _$v ??
+          _$GMyChatRoomsData._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GMyChatRoomsData', 'G__typename'),
+            myChatRooms: myChatRooms.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'myChatRooms';
+        myChatRooms.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMyChatRoomsData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms extends GMyChatRoomsData_myChatRooms {
+  @override
+  final String G__typename;
+  @override
+  final BuiltList<GMyChatRoomsData_myChatRooms_edges> edges;
+  @override
+  final GMyChatRoomsData_myChatRooms_pageInfo pageInfo;
+
+  factory _$GMyChatRoomsData_myChatRooms(
+          [void Function(GMyChatRoomsData_myChatRoomsBuilder)? updates]) =>
+      (GMyChatRoomsData_myChatRoomsBuilder()..update(updates))._build();
+
+  _$GMyChatRoomsData_myChatRooms._(
+      {required this.G__typename, required this.edges, required this.pageInfo})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms rebuild(
+          void Function(GMyChatRoomsData_myChatRoomsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRoomsBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRoomsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms &&
+        G__typename == other.G__typename &&
+        edges == other.edges &&
+        pageInfo == other.pageInfo;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, edges.hashCode);
+    _$hash = $jc(_$hash, pageInfo.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GMyChatRoomsData_myChatRooms')
+          ..add('G__typename', G__typename)
+          ..add('edges', edges)
+          ..add('pageInfo', pageInfo))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRoomsBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms,
+            GMyChatRoomsData_myChatRoomsBuilder> {
+  _$GMyChatRoomsData_myChatRooms? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges>? _edges;
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges> get edges =>
+      _$this._edges ??= ListBuilder<GMyChatRoomsData_myChatRooms_edges>();
+  set edges(ListBuilder<GMyChatRoomsData_myChatRooms_edges>? edges) =>
+      _$this._edges = edges;
+
+  GMyChatRoomsData_myChatRooms_pageInfoBuilder? _pageInfo;
+  GMyChatRoomsData_myChatRooms_pageInfoBuilder get pageInfo =>
+      _$this._pageInfo ??= GMyChatRoomsData_myChatRooms_pageInfoBuilder();
+  set pageInfo(GMyChatRoomsData_myChatRooms_pageInfoBuilder? pageInfo) =>
+      _$this._pageInfo = pageInfo;
+
+  GMyChatRoomsData_myChatRoomsBuilder() {
+    GMyChatRoomsData_myChatRooms._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRoomsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _edges = $v.edges.toBuilder();
+      _pageInfo = $v.pageInfo.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms;
+  }
+
+  @override
+  void update(void Function(GMyChatRoomsData_myChatRoomsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms _build() {
+    _$GMyChatRoomsData_myChatRooms _$result;
+    try {
+      _$result = _$v ??
+          _$GMyChatRoomsData_myChatRooms._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GMyChatRoomsData_myChatRooms', 'G__typename'),
+            edges: edges.build(),
+            pageInfo: pageInfo.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'edges';
+        edges.build();
+        _$failedField = 'pageInfo';
+        pageInfo.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMyChatRoomsData_myChatRooms', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges
+    extends GMyChatRoomsData_myChatRooms_edges {
+  @override
+  final String G__typename;
+  @override
+  final String cursor;
+  @override
+  final GMyChatRoomsData_myChatRooms_edges_node node;
+
+  factory _$GMyChatRoomsData_myChatRooms_edges(
+          [void Function(GMyChatRoomsData_myChatRooms_edgesBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_edgesBuilder()..update(updates))._build();
+
+  _$GMyChatRoomsData_myChatRooms_edges._(
+      {required this.G__typename, required this.cursor, required this.node})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_edges rebuild(
+          void Function(GMyChatRoomsData_myChatRooms_edgesBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_edgesBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRooms_edgesBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms_edges &&
+        G__typename == other.G__typename &&
+        cursor == other.cursor &&
+        node == other.node;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, cursor.hashCode);
+    _$hash = $jc(_$hash, node.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GMyChatRoomsData_myChatRooms_edges')
+          ..add('G__typename', G__typename)
+          ..add('cursor', cursor)
+          ..add('node', node))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_edgesBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_edges,
+            GMyChatRoomsData_myChatRooms_edgesBuilder> {
+  _$GMyChatRoomsData_myChatRooms_edges? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _cursor;
+  String? get cursor => _$this._cursor;
+  set cursor(String? cursor) => _$this._cursor = cursor;
+
+  GMyChatRoomsData_myChatRooms_edges_nodeBuilder? _node;
+  GMyChatRoomsData_myChatRooms_edges_nodeBuilder get node =>
+      _$this._node ??= GMyChatRoomsData_myChatRooms_edges_nodeBuilder();
+  set node(GMyChatRoomsData_myChatRooms_edges_nodeBuilder? node) =>
+      _$this._node = node;
+
+  GMyChatRoomsData_myChatRooms_edgesBuilder() {
+    GMyChatRoomsData_myChatRooms_edges._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRooms_edgesBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _cursor = $v.cursor;
+      _node = $v.node.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms_edges other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms_edges;
+  }
+
+  @override
+  void update(
+      void Function(GMyChatRoomsData_myChatRooms_edgesBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms_edges _build() {
+    _$GMyChatRoomsData_myChatRooms_edges _$result;
+    try {
+      _$result = _$v ??
+          _$GMyChatRoomsData_myChatRooms_edges._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GMyChatRoomsData_myChatRooms_edges', 'G__typename'),
+            cursor: BuiltValueNullFieldError.checkNotNull(
+                cursor, r'GMyChatRoomsData_myChatRooms_edges', 'cursor'),
+            node: node.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'node';
+        node.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMyChatRoomsData_myChatRooms_edges', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node
+    extends GMyChatRoomsData_myChatRooms_edges_node {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final bool isDM;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final _i2.GTime? archivedAt;
+  @override
+  final _i2.GTime lastMessageAt;
+  @override
+  final BuiltList<GMyChatRoomsData_myChatRooms_edges_node_tags> tags;
+  @override
+  final BuiltList<GMyChatRoomsData_myChatRooms_edges_node_participants>
+      participants;
+
+  factory _$GMyChatRoomsData_myChatRooms_edges_node(
+          [void Function(GMyChatRoomsData_myChatRooms_edges_nodeBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_edges_nodeBuilder()..update(updates))
+          ._build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node._(
+      {required this.G__typename,
+      required this.id,
+      required this.isDM,
+      required this.createdAt,
+      this.archivedAt,
+      required this.lastMessageAt,
+      required this.tags,
+      required this.participants})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node rebuild(
+          void Function(GMyChatRoomsData_myChatRooms_edges_nodeBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_nodeBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRooms_edges_nodeBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms_edges_node &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        isDM == other.isDM &&
+        createdAt == other.createdAt &&
+        archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
+        tags == other.tags &&
+        participants == other.participants;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, isDM.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
+    _$hash = $jc(_$hash, tags.hashCode);
+    _$hash = $jc(_$hash, participants.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMyChatRoomsData_myChatRooms_edges_node')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('isDM', isDM)
+          ..add('createdAt', createdAt)
+          ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
+          ..add('tags', tags)
+          ..add('participants', participants))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_edges_nodeBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_edges_node,
+            GMyChatRoomsData_myChatRooms_edges_nodeBuilder> {
+  _$GMyChatRoomsData_myChatRooms_edges_node? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  bool? _isDM;
+  bool? get isDM => _$this._isDM;
+  set isDM(bool? isDM) => _$this._isDM = isDM;
+
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  _i2.GTimeBuilder? _archivedAt;
+  _i2.GTimeBuilder get archivedAt => _$this._archivedAt ??= _i2.GTimeBuilder();
+  set archivedAt(_i2.GTimeBuilder? archivedAt) =>
+      _$this._archivedAt = archivedAt;
+
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_tags>? _tags;
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_tags> get tags =>
+      _$this._tags ??=
+          ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_tags>();
+  set tags(ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_tags>? tags) =>
+      _$this._tags = tags;
+
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_participants>?
+      _participants;
+  ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_participants>
+      get participants => _$this._participants ??=
+          ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_participants>();
+  set participants(
+          ListBuilder<GMyChatRoomsData_myChatRooms_edges_node_participants>?
+              participants) =>
+      _$this._participants = participants;
+
+  GMyChatRoomsData_myChatRooms_edges_nodeBuilder() {
+    GMyChatRoomsData_myChatRooms_edges_node._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRooms_edges_nodeBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _isDM = $v.isDM;
+      _createdAt = $v.createdAt.toBuilder();
+      _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
+      _tags = $v.tags.toBuilder();
+      _participants = $v.participants.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms_edges_node other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms_edges_node;
+  }
+
+  @override
+  void update(
+      void Function(GMyChatRoomsData_myChatRooms_edges_nodeBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node _build() {
+    _$GMyChatRoomsData_myChatRooms_edges_node _$result;
+    try {
+      _$result = _$v ??
+          _$GMyChatRoomsData_myChatRooms_edges_node._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GMyChatRoomsData_myChatRooms_edges_node', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GMyChatRoomsData_myChatRooms_edges_node', 'id'),
+            isDM: BuiltValueNullFieldError.checkNotNull(
+                isDM, r'GMyChatRoomsData_myChatRooms_edges_node', 'isDM'),
+            createdAt: createdAt.build(),
+            archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
+            tags: tags.build(),
+            participants: participants.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'archivedAt';
+        _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
+        _$failedField = 'tags';
+        tags.build();
+        _$failedField = 'participants';
+        participants.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMyChatRoomsData_myChatRooms_edges_node',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_tags
+    extends GMyChatRoomsData_myChatRooms_edges_node_tags {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String slug;
+  @override
+  final String displayName;
+
+  factory _$GMyChatRoomsData_myChatRooms_edges_node_tags(
+          [void Function(GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder()..update(updates))
+          ._build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_tags._(
+      {required this.G__typename,
+      required this.id,
+      required this.slug,
+      required this.displayName})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_tags rebuild(
+          void Function(GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms_edges_node_tags &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        slug == other.slug &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMyChatRoomsData_myChatRooms_edges_node_tags')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('slug', slug)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_edges_node_tags,
+            GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder> {
+  _$GMyChatRoomsData_myChatRooms_edges_node_tags? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder() {
+    GMyChatRoomsData_myChatRooms_edges_node_tags._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _slug = $v.slug;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms_edges_node_tags other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms_edges_node_tags;
+  }
+
+  @override
+  void update(
+      void Function(GMyChatRoomsData_myChatRooms_edges_node_tagsBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_tags build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_tags _build() {
+    final _$result = _$v ??
+        _$GMyChatRoomsData_myChatRooms_edges_node_tags._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GMyChatRoomsData_myChatRooms_edges_node_tags', 'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GMyChatRoomsData_myChatRooms_edges_node_tags', 'id'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GMyChatRoomsData_myChatRooms_edges_node_tags', 'slug'),
+          displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+              r'GMyChatRoomsData_myChatRooms_edges_node_tags', 'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_participants
+    extends GMyChatRoomsData_myChatRooms_edges_node_participants {
+  @override
+  final String G__typename;
+  @override
+  final GMyChatRoomsData_myChatRooms_edges_node_participants_principal
+      principal;
+
+  factory _$GMyChatRoomsData_myChatRooms_edges_node_participants(
+          [void Function(
+                  GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants._(
+      {required this.G__typename, required this.principal})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants rebuild(
+          void Function(
+                  GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms_edges_node_participants &&
+        G__typename == other.G__typename &&
+        principal == other.principal;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, principal.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMyChatRoomsData_myChatRooms_edges_node_participants')
+          ..add('G__typename', G__typename)
+          ..add('principal', principal))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_edges_node_participants,
+            GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder> {
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder?
+      _principal;
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder
+      get principal => _$this._principal ??=
+          GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder();
+  set principal(
+          GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder?
+              principal) =>
+      _$this._principal = principal;
+
+  GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder() {
+    GMyChatRoomsData_myChatRooms_edges_node_participants._initializeBuilder(
+        this);
+  }
+
+  GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _principal = $v.principal.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms_edges_node_participants other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms_edges_node_participants;
+  }
+
+  @override
+  void update(
+      void Function(
+              GMyChatRoomsData_myChatRooms_edges_node_participantsBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants _build() {
+    _$GMyChatRoomsData_myChatRooms_edges_node_participants _$result;
+    try {
+      _$result = _$v ??
+          _$GMyChatRoomsData_myChatRooms_edges_node_participants._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GMyChatRoomsData_myChatRooms_edges_node_participants',
+                'G__typename'),
+            principal: principal.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'principal';
+        principal.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMyChatRoomsData_myChatRooms_edges_node_participants',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal
+    extends GMyChatRoomsData_myChatRooms_edges_node_participants_principal {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+
+  factory _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal(
+          [void Function(
+                  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal._(
+      {required this.G__typename, required this.id, required this.displayName})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principal rebuild(
+          void Function(
+                  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder
+      toBuilder() =>
+          GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder()
+            ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other
+            is GMyChatRoomsData_myChatRooms_edges_node_participants_principal &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMyChatRoomsData_myChatRooms_edges_node_participants_principal')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_edges_node_participants_principal,
+            GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder> {
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder() {
+    GMyChatRoomsData_myChatRooms_edges_node_participants_principal
+        ._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder
+      get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(
+      GMyChatRoomsData_myChatRooms_edges_node_participants_principal other) {
+    _$v = other
+        as _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal;
+  }
+
+  @override
+  void update(
+      void Function(
+              GMyChatRoomsData_myChatRooms_edges_node_participants_principalBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_edges_node_participants_principal build() =>
+      _build();
+
+  _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal _build() {
+    final _$result = _$v ??
+        _$GMyChatRoomsData_myChatRooms_edges_node_participants_principal._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename,
+              r'GMyChatRoomsData_myChatRooms_edges_node_participants_principal',
               'G__typename'),
           id: BuiltValueNullFieldError.checkNotNull(
               id,
-              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
+              r'GMyChatRoomsData_myChatRooms_edges_node_participants_principal',
               'id'),
-          body: BuiltValueNullFieldError.checkNotNull(
-              body,
-              r'GChatRoomDetailData_chatRoom_messages_edges_node_replyTo',
-              'body'),
+          displayName: BuiltValueNullFieldError.checkNotNull(
+              displayName,
+              r'GMyChatRoomsData_myChatRooms_edges_node_participants_principal',
+              'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMyChatRoomsData_myChatRooms_pageInfo
+    extends GMyChatRoomsData_myChatRooms_pageInfo {
+  @override
+  final String G__typename;
+  @override
+  final String? endCursor;
+  @override
+  final bool hasNextPage;
+
+  factory _$GMyChatRoomsData_myChatRooms_pageInfo(
+          [void Function(GMyChatRoomsData_myChatRooms_pageInfoBuilder)?
+              updates]) =>
+      (GMyChatRoomsData_myChatRooms_pageInfoBuilder()..update(updates))
+          ._build();
+
+  _$GMyChatRoomsData_myChatRooms_pageInfo._(
+      {required this.G__typename, this.endCursor, required this.hasNextPage})
+      : super._();
+  @override
+  GMyChatRoomsData_myChatRooms_pageInfo rebuild(
+          void Function(GMyChatRoomsData_myChatRooms_pageInfoBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMyChatRoomsData_myChatRooms_pageInfoBuilder toBuilder() =>
+      GMyChatRoomsData_myChatRooms_pageInfoBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMyChatRoomsData_myChatRooms_pageInfo &&
+        G__typename == other.G__typename &&
+        endCursor == other.endCursor &&
+        hasNextPage == other.hasNextPage;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, endCursor.hashCode);
+    _$hash = $jc(_$hash, hasNextPage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMyChatRoomsData_myChatRooms_pageInfo')
+          ..add('G__typename', G__typename)
+          ..add('endCursor', endCursor)
+          ..add('hasNextPage', hasNextPage))
+        .toString();
+  }
+}
+
+class GMyChatRoomsData_myChatRooms_pageInfoBuilder
+    implements
+        Builder<GMyChatRoomsData_myChatRooms_pageInfo,
+            GMyChatRoomsData_myChatRooms_pageInfoBuilder> {
+  _$GMyChatRoomsData_myChatRooms_pageInfo? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _endCursor;
+  String? get endCursor => _$this._endCursor;
+  set endCursor(String? endCursor) => _$this._endCursor = endCursor;
+
+  bool? _hasNextPage;
+  bool? get hasNextPage => _$this._hasNextPage;
+  set hasNextPage(bool? hasNextPage) => _$this._hasNextPage = hasNextPage;
+
+  GMyChatRoomsData_myChatRooms_pageInfoBuilder() {
+    GMyChatRoomsData_myChatRooms_pageInfo._initializeBuilder(this);
+  }
+
+  GMyChatRoomsData_myChatRooms_pageInfoBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _endCursor = $v.endCursor;
+      _hasNextPage = $v.hasNextPage;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMyChatRoomsData_myChatRooms_pageInfo other) {
+    _$v = other as _$GMyChatRoomsData_myChatRooms_pageInfo;
+  }
+
+  @override
+  void update(
+      void Function(GMyChatRoomsData_myChatRooms_pageInfoBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMyChatRoomsData_myChatRooms_pageInfo build() => _build();
+
+  _$GMyChatRoomsData_myChatRooms_pageInfo _build() {
+    final _$result = _$v ??
+        _$GMyChatRoomsData_myChatRooms_pageInfo._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GMyChatRoomsData_myChatRooms_pageInfo', 'G__typename'),
+          endCursor: endCursor,
+          hasNextPage: BuiltValueNullFieldError.checkNotNull(hasNextPage,
+              r'GMyChatRoomsData_myChatRooms_pageInfo', 'hasNextPage'),
         );
     replace(_$result);
     return _$result;
@@ -5664,6 +10140,8 @@ class _$GSendMessageData_sendMessage extends GSendMessageData_sendMessage {
   @override
   final _i2.GTime? editedAt;
   @override
+  final _i2.GTime? deletedAt;
+  @override
   final GSendMessageData_sendMessage_author author;
   @override
   final BuiltList<GSendMessageData_sendMessage_mentions> mentions;
@@ -5682,6 +10160,7 @@ class _$GSendMessageData_sendMessage extends GSendMessageData_sendMessage {
       required this.body,
       required this.createdAt,
       this.editedAt,
+      this.deletedAt,
       required this.author,
       required this.mentions,
       required this.referencedTags,
@@ -5705,6 +10184,7 @@ class _$GSendMessageData_sendMessage extends GSendMessageData_sendMessage {
         body == other.body &&
         createdAt == other.createdAt &&
         editedAt == other.editedAt &&
+        deletedAt == other.deletedAt &&
         author == other.author &&
         mentions == other.mentions &&
         referencedTags == other.referencedTags &&
@@ -5719,6 +10199,7 @@ class _$GSendMessageData_sendMessage extends GSendMessageData_sendMessage {
     _$hash = $jc(_$hash, body.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, editedAt.hashCode);
+    _$hash = $jc(_$hash, deletedAt.hashCode);
     _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jc(_$hash, mentions.hashCode);
     _$hash = $jc(_$hash, referencedTags.hashCode);
@@ -5735,6 +10216,7 @@ class _$GSendMessageData_sendMessage extends GSendMessageData_sendMessage {
           ..add('body', body)
           ..add('createdAt', createdAt)
           ..add('editedAt', editedAt)
+          ..add('deletedAt', deletedAt)
           ..add('author', author)
           ..add('mentions', mentions)
           ..add('referencedTags', referencedTags)
@@ -5768,6 +10250,10 @@ class GSendMessageData_sendMessageBuilder
   _i2.GTimeBuilder? _editedAt;
   _i2.GTimeBuilder get editedAt => _$this._editedAt ??= _i2.GTimeBuilder();
   set editedAt(_i2.GTimeBuilder? editedAt) => _$this._editedAt = editedAt;
+
+  _i2.GTimeBuilder? _deletedAt;
+  _i2.GTimeBuilder get deletedAt => _$this._deletedAt ??= _i2.GTimeBuilder();
+  set deletedAt(_i2.GTimeBuilder? deletedAt) => _$this._deletedAt = deletedAt;
 
   GSendMessageData_sendMessage_authorBuilder? _author;
   GSendMessageData_sendMessage_authorBuilder get author =>
@@ -5808,6 +10294,7 @@ class GSendMessageData_sendMessageBuilder
       _body = $v.body;
       _createdAt = $v.createdAt.toBuilder();
       _editedAt = $v.editedAt?.toBuilder();
+      _deletedAt = $v.deletedAt?.toBuilder();
       _author = $v.author.toBuilder();
       _mentions = $v.mentions.toBuilder();
       _referencedTags = $v.referencedTags.toBuilder();
@@ -5843,6 +10330,7 @@ class GSendMessageData_sendMessageBuilder
                 body, r'GSendMessageData_sendMessage', 'body'),
             createdAt: createdAt.build(),
             editedAt: _editedAt?.build(),
+            deletedAt: _deletedAt?.build(),
             author: author.build(),
             mentions: mentions.build(),
             referencedTags: referencedTags.build(),
@@ -5855,6 +10343,8 @@ class GSendMessageData_sendMessageBuilder
         createdAt.build();
         _$failedField = 'editedAt';
         _editedAt?.build();
+        _$failedField = 'deletedAt';
+        _deletedAt?.build();
         _$failedField = 'author';
         author.build();
         _$failedField = 'mentions';
@@ -6571,6 +11061,10 @@ class _$GSendMessageData_sendMessage_replyTo
   final String id;
   @override
   final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final GSendMessageData_sendMessage_replyTo_author author;
 
   factory _$GSendMessageData_sendMessage_replyTo(
           [void Function(GSendMessageData_sendMessage_replyToBuilder)?
@@ -6578,7 +11072,11 @@ class _$GSendMessageData_sendMessage_replyTo
       (GSendMessageData_sendMessage_replyToBuilder()..update(updates))._build();
 
   _$GSendMessageData_sendMessage_replyTo._(
-      {required this.G__typename, required this.id, required this.body})
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      required this.author})
       : super._();
   @override
   GSendMessageData_sendMessage_replyTo rebuild(
@@ -6595,7 +11093,9 @@ class _$GSendMessageData_sendMessage_replyTo
     return other is GSendMessageData_sendMessage_replyTo &&
         G__typename == other.G__typename &&
         id == other.id &&
-        body == other.body;
+        body == other.body &&
+        createdAt == other.createdAt &&
+        author == other.author;
   }
 
   @override
@@ -6604,6 +11104,8 @@ class _$GSendMessageData_sendMessage_replyTo
     _$hash = $jc(_$hash, G__typename.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -6613,7 +11115,9 @@ class _$GSendMessageData_sendMessage_replyTo
     return (newBuiltValueToStringHelper(r'GSendMessageData_sendMessage_replyTo')
           ..add('G__typename', G__typename)
           ..add('id', id)
-          ..add('body', body))
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('author', author))
         .toString();
   }
 }
@@ -6636,6 +11140,16 @@ class GSendMessageData_sendMessage_replyToBuilder
   String? get body => _$this._body;
   set body(String? body) => _$this._body = body;
 
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  GSendMessageData_sendMessage_replyTo_authorBuilder? _author;
+  GSendMessageData_sendMessage_replyTo_authorBuilder get author =>
+      _$this._author ??= GSendMessageData_sendMessage_replyTo_authorBuilder();
+  set author(GSendMessageData_sendMessage_replyTo_authorBuilder? author) =>
+      _$this._author = author;
+
   GSendMessageData_sendMessage_replyToBuilder() {
     GSendMessageData_sendMessage_replyTo._initializeBuilder(this);
   }
@@ -6646,6 +11160,8 @@ class GSendMessageData_sendMessage_replyToBuilder
       _G__typename = $v.G__typename;
       _id = $v.id;
       _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _author = $v.author.toBuilder();
       _$v = null;
     }
     return this;
@@ -6666,14 +11182,316 @@ class GSendMessageData_sendMessage_replyToBuilder
   GSendMessageData_sendMessage_replyTo build() => _build();
 
   _$GSendMessageData_sendMessage_replyTo _build() {
+    _$GSendMessageData_sendMessage_replyTo _$result;
+    try {
+      _$result = _$v ??
+          _$GSendMessageData_sendMessage_replyTo._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GSendMessageData_sendMessage_replyTo', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GSendMessageData_sendMessage_replyTo', 'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body, r'GSendMessageData_sendMessage_replyTo', 'body'),
+            createdAt: createdAt.build(),
+            author: author.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'author';
+        author.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GSendMessageData_sendMessage_replyTo',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GSendMessageData_sendMessage_replyTo_author
+    extends GSendMessageData_sendMessage_replyTo_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GSendMessageData_sendMessage_replyTo_author_homeTag? homeTag;
+
+  factory _$GSendMessageData_sendMessage_replyTo_author(
+          [void Function(GSendMessageData_sendMessage_replyTo_authorBuilder)?
+              updates]) =>
+      (GSendMessageData_sendMessage_replyTo_authorBuilder()..update(updates))
+          ._build();
+
+  _$GSendMessageData_sendMessage_replyTo_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GSendMessageData_sendMessage_replyTo_author rebuild(
+          void Function(GSendMessageData_sendMessage_replyTo_authorBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GSendMessageData_sendMessage_replyTo_authorBuilder toBuilder() =>
+      GSendMessageData_sendMessage_replyTo_authorBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GSendMessageData_sendMessage_replyTo_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GSendMessageData_sendMessage_replyTo_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GSendMessageData_sendMessage_replyTo_authorBuilder
+    implements
+        Builder<GSendMessageData_sendMessage_replyTo_author,
+            GSendMessageData_sendMessage_replyTo_authorBuilder> {
+  _$GSendMessageData_sendMessage_replyTo_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder? _homeTag;
+  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder get homeTag =>
+      _$this._homeTag ??=
+          GSendMessageData_sendMessage_replyTo_author_homeTagBuilder();
+  set homeTag(
+          GSendMessageData_sendMessage_replyTo_author_homeTagBuilder?
+              homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GSendMessageData_sendMessage_replyTo_authorBuilder() {
+    GSendMessageData_sendMessage_replyTo_author._initializeBuilder(this);
+  }
+
+  GSendMessageData_sendMessage_replyTo_authorBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GSendMessageData_sendMessage_replyTo_author other) {
+    _$v = other as _$GSendMessageData_sendMessage_replyTo_author;
+  }
+
+  @override
+  void update(
+      void Function(GSendMessageData_sendMessage_replyTo_authorBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GSendMessageData_sendMessage_replyTo_author build() => _build();
+
+  _$GSendMessageData_sendMessage_replyTo_author _build() {
+    _$GSendMessageData_sendMessage_replyTo_author _$result;
+    try {
+      _$result = _$v ??
+          _$GSendMessageData_sendMessage_replyTo_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GSendMessageData_sendMessage_replyTo_author', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GSendMessageData_sendMessage_replyTo_author', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+                r'GSendMessageData_sendMessage_replyTo_author', 'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GSendMessageData_sendMessage_replyTo_author',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GSendMessageData_sendMessage_replyTo_author_homeTag
+    extends GSendMessageData_sendMessage_replyTo_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GSendMessageData_sendMessage_replyTo_author_homeTag(
+          [void Function(
+                  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder)?
+              updates]) =>
+      (GSendMessageData_sendMessage_replyTo_author_homeTagBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GSendMessageData_sendMessage_replyTo_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GSendMessageData_sendMessage_replyTo_author_homeTag rebuild(
+          void Function(
+                  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder toBuilder() =>
+      GSendMessageData_sendMessage_replyTo_author_homeTagBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GSendMessageData_sendMessage_replyTo_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GSendMessageData_sendMessage_replyTo_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GSendMessageData_sendMessage_replyTo_author_homeTagBuilder
+    implements
+        Builder<GSendMessageData_sendMessage_replyTo_author_homeTag,
+            GSendMessageData_sendMessage_replyTo_author_homeTagBuilder> {
+  _$GSendMessageData_sendMessage_replyTo_author_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder() {
+    GSendMessageData_sendMessage_replyTo_author_homeTag._initializeBuilder(
+        this);
+  }
+
+  GSendMessageData_sendMessage_replyTo_author_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GSendMessageData_sendMessage_replyTo_author_homeTag other) {
+    _$v = other as _$GSendMessageData_sendMessage_replyTo_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(GSendMessageData_sendMessage_replyTo_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GSendMessageData_sendMessage_replyTo_author_homeTag build() => _build();
+
+  _$GSendMessageData_sendMessage_replyTo_author_homeTag _build() {
     final _$result = _$v ??
-        _$GSendMessageData_sendMessage_replyTo._(
-          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
-              r'GSendMessageData_sendMessage_replyTo', 'G__typename'),
-          id: BuiltValueNullFieldError.checkNotNull(
-              id, r'GSendMessageData_sendMessage_replyTo', 'id'),
-          body: BuiltValueNullFieldError.checkNotNull(
-              body, r'GSendMessageData_sendMessage_replyTo', 'body'),
+        _$GSendMessageData_sendMessage_replyTo_author_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename,
+              r'GSendMessageData_sendMessage_replyTo_author_homeTag',
+              'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(slug,
+              r'GSendMessageData_sendMessage_replyTo_author_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(path,
+              r'GSendMessageData_sendMessage_replyTo_author_homeTag', 'path'),
         );
     replace(_$result);
     return _$result;
@@ -6808,6 +11626,8 @@ class _$GCreateChatRoomData_createChatRoom
   @override
   final _i2.GTime? archivedAt;
   @override
+  final _i2.GTime lastMessageAt;
+  @override
   final BuiltList<GCreateChatRoomData_createChatRoom_tags> tags;
   @override
   final BuiltList<GCreateChatRoomData_createChatRoom_participants> participants;
@@ -6823,6 +11643,7 @@ class _$GCreateChatRoomData_createChatRoom
       required this.isDM,
       required this.createdAt,
       this.archivedAt,
+      required this.lastMessageAt,
       required this.tags,
       required this.participants})
       : super._();
@@ -6844,6 +11665,7 @@ class _$GCreateChatRoomData_createChatRoom
         isDM == other.isDM &&
         createdAt == other.createdAt &&
         archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
         tags == other.tags &&
         participants == other.participants;
   }
@@ -6856,6 +11678,7 @@ class _$GCreateChatRoomData_createChatRoom
     _$hash = $jc(_$hash, isDM.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
     _$hash = $jc(_$hash, participants.hashCode);
     _$hash = $jf(_$hash);
@@ -6870,6 +11693,7 @@ class _$GCreateChatRoomData_createChatRoom
           ..add('isDM', isDM)
           ..add('createdAt', createdAt)
           ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
           ..add('tags', tags)
           ..add('participants', participants))
         .toString();
@@ -6903,6 +11727,12 @@ class GCreateChatRoomData_createChatRoomBuilder
   set archivedAt(_i2.GTimeBuilder? archivedAt) =>
       _$this._archivedAt = archivedAt;
 
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
   ListBuilder<GCreateChatRoomData_createChatRoom_tags>? _tags;
   ListBuilder<GCreateChatRoomData_createChatRoom_tags> get tags =>
       _$this._tags ??= ListBuilder<GCreateChatRoomData_createChatRoom_tags>();
@@ -6930,6 +11760,7 @@ class GCreateChatRoomData_createChatRoomBuilder
       _isDM = $v.isDM;
       _createdAt = $v.createdAt.toBuilder();
       _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
       _tags = $v.tags.toBuilder();
       _participants = $v.participants.toBuilder();
       _$v = null;
@@ -6964,6 +11795,7 @@ class GCreateChatRoomData_createChatRoomBuilder
                 isDM, r'GCreateChatRoomData_createChatRoom', 'isDM'),
             createdAt: createdAt.build(),
             archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
             tags: tags.build(),
             participants: participants.build(),
           );
@@ -6974,6 +11806,8 @@ class GCreateChatRoomData_createChatRoomBuilder
         createdAt.build();
         _$failedField = 'archivedAt';
         _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
         _$failedField = 'tags';
         tags.build();
         _$failedField = 'participants';
@@ -7391,6 +12225,2494 @@ class GCreateChatRoomData_createChatRoom_participants_principalBuilder
   }
 }
 
+class _$GCreateDMData extends GCreateDMData {
+  @override
+  final String G__typename;
+  @override
+  final GCreateDMData_createDM createDM;
+
+  factory _$GCreateDMData([void Function(GCreateDMDataBuilder)? updates]) =>
+      (GCreateDMDataBuilder()..update(updates))._build();
+
+  _$GCreateDMData._({required this.G__typename, required this.createDM})
+      : super._();
+  @override
+  GCreateDMData rebuild(void Function(GCreateDMDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMDataBuilder toBuilder() => GCreateDMDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMData &&
+        G__typename == other.G__typename &&
+        createDM == other.createDM;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, createDM.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateDMData')
+          ..add('G__typename', G__typename)
+          ..add('createDM', createDM))
+        .toString();
+  }
+}
+
+class GCreateDMDataBuilder
+    implements Builder<GCreateDMData, GCreateDMDataBuilder> {
+  _$GCreateDMData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GCreateDMData_createDMBuilder? _createDM;
+  GCreateDMData_createDMBuilder get createDM =>
+      _$this._createDM ??= GCreateDMData_createDMBuilder();
+  set createDM(GCreateDMData_createDMBuilder? createDM) =>
+      _$this._createDM = createDM;
+
+  GCreateDMDataBuilder() {
+    GCreateDMData._initializeBuilder(this);
+  }
+
+  GCreateDMDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _createDM = $v.createDM.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMData other) {
+    _$v = other as _$GCreateDMData;
+  }
+
+  @override
+  void update(void Function(GCreateDMDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMData build() => _build();
+
+  _$GCreateDMData _build() {
+    _$GCreateDMData _$result;
+    try {
+      _$result = _$v ??
+          _$GCreateDMData._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GCreateDMData', 'G__typename'),
+            createDM: createDM.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createDM';
+        createDM.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GCreateDMData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateDMData_createDM extends GCreateDMData_createDM {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final bool isDM;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final _i2.GTime? archivedAt;
+  @override
+  final _i2.GTime lastMessageAt;
+  @override
+  final BuiltList<GCreateDMData_createDM_tags> tags;
+  @override
+  final BuiltList<GCreateDMData_createDM_participants> participants;
+
+  factory _$GCreateDMData_createDM(
+          [void Function(GCreateDMData_createDMBuilder)? updates]) =>
+      (GCreateDMData_createDMBuilder()..update(updates))._build();
+
+  _$GCreateDMData_createDM._(
+      {required this.G__typename,
+      required this.id,
+      required this.isDM,
+      required this.createdAt,
+      this.archivedAt,
+      required this.lastMessageAt,
+      required this.tags,
+      required this.participants})
+      : super._();
+  @override
+  GCreateDMData_createDM rebuild(
+          void Function(GCreateDMData_createDMBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMData_createDMBuilder toBuilder() =>
+      GCreateDMData_createDMBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMData_createDM &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        isDM == other.isDM &&
+        createdAt == other.createdAt &&
+        archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
+        tags == other.tags &&
+        participants == other.participants;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, isDM.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
+    _$hash = $jc(_$hash, tags.hashCode);
+    _$hash = $jc(_$hash, participants.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateDMData_createDM')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('isDM', isDM)
+          ..add('createdAt', createdAt)
+          ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
+          ..add('tags', tags)
+          ..add('participants', participants))
+        .toString();
+  }
+}
+
+class GCreateDMData_createDMBuilder
+    implements Builder<GCreateDMData_createDM, GCreateDMData_createDMBuilder> {
+  _$GCreateDMData_createDM? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  bool? _isDM;
+  bool? get isDM => _$this._isDM;
+  set isDM(bool? isDM) => _$this._isDM = isDM;
+
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  _i2.GTimeBuilder? _archivedAt;
+  _i2.GTimeBuilder get archivedAt => _$this._archivedAt ??= _i2.GTimeBuilder();
+  set archivedAt(_i2.GTimeBuilder? archivedAt) =>
+      _$this._archivedAt = archivedAt;
+
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
+  ListBuilder<GCreateDMData_createDM_tags>? _tags;
+  ListBuilder<GCreateDMData_createDM_tags> get tags =>
+      _$this._tags ??= ListBuilder<GCreateDMData_createDM_tags>();
+  set tags(ListBuilder<GCreateDMData_createDM_tags>? tags) =>
+      _$this._tags = tags;
+
+  ListBuilder<GCreateDMData_createDM_participants>? _participants;
+  ListBuilder<GCreateDMData_createDM_participants> get participants =>
+      _$this._participants ??=
+          ListBuilder<GCreateDMData_createDM_participants>();
+  set participants(
+          ListBuilder<GCreateDMData_createDM_participants>? participants) =>
+      _$this._participants = participants;
+
+  GCreateDMData_createDMBuilder() {
+    GCreateDMData_createDM._initializeBuilder(this);
+  }
+
+  GCreateDMData_createDMBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _isDM = $v.isDM;
+      _createdAt = $v.createdAt.toBuilder();
+      _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
+      _tags = $v.tags.toBuilder();
+      _participants = $v.participants.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMData_createDM other) {
+    _$v = other as _$GCreateDMData_createDM;
+  }
+
+  @override
+  void update(void Function(GCreateDMData_createDMBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMData_createDM build() => _build();
+
+  _$GCreateDMData_createDM _build() {
+    _$GCreateDMData_createDM _$result;
+    try {
+      _$result = _$v ??
+          _$GCreateDMData_createDM._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GCreateDMData_createDM', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GCreateDMData_createDM', 'id'),
+            isDM: BuiltValueNullFieldError.checkNotNull(
+                isDM, r'GCreateDMData_createDM', 'isDM'),
+            createdAt: createdAt.build(),
+            archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
+            tags: tags.build(),
+            participants: participants.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'archivedAt';
+        _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
+        _$failedField = 'tags';
+        tags.build();
+        _$failedField = 'participants';
+        participants.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GCreateDMData_createDM', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateDMData_createDM_tags extends GCreateDMData_createDM_tags {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String slug;
+  @override
+  final String displayName;
+
+  factory _$GCreateDMData_createDM_tags(
+          [void Function(GCreateDMData_createDM_tagsBuilder)? updates]) =>
+      (GCreateDMData_createDM_tagsBuilder()..update(updates))._build();
+
+  _$GCreateDMData_createDM_tags._(
+      {required this.G__typename,
+      required this.id,
+      required this.slug,
+      required this.displayName})
+      : super._();
+  @override
+  GCreateDMData_createDM_tags rebuild(
+          void Function(GCreateDMData_createDM_tagsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMData_createDM_tagsBuilder toBuilder() =>
+      GCreateDMData_createDM_tagsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMData_createDM_tags &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        slug == other.slug &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateDMData_createDM_tags')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('slug', slug)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GCreateDMData_createDM_tagsBuilder
+    implements
+        Builder<GCreateDMData_createDM_tags,
+            GCreateDMData_createDM_tagsBuilder> {
+  _$GCreateDMData_createDM_tags? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GCreateDMData_createDM_tagsBuilder() {
+    GCreateDMData_createDM_tags._initializeBuilder(this);
+  }
+
+  GCreateDMData_createDM_tagsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _slug = $v.slug;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMData_createDM_tags other) {
+    _$v = other as _$GCreateDMData_createDM_tags;
+  }
+
+  @override
+  void update(void Function(GCreateDMData_createDM_tagsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMData_createDM_tags build() => _build();
+
+  _$GCreateDMData_createDM_tags _build() {
+    final _$result = _$v ??
+        _$GCreateDMData_createDM_tags._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename, r'GCreateDMData_createDM_tags', 'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GCreateDMData_createDM_tags', 'id'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GCreateDMData_createDM_tags', 'slug'),
+          displayName: BuiltValueNullFieldError.checkNotNull(
+              displayName, r'GCreateDMData_createDM_tags', 'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateDMData_createDM_participants
+    extends GCreateDMData_createDM_participants {
+  @override
+  final String G__typename;
+  @override
+  final GCreateDMData_createDM_participants_principal principal;
+
+  factory _$GCreateDMData_createDM_participants(
+          [void Function(GCreateDMData_createDM_participantsBuilder)?
+              updates]) =>
+      (GCreateDMData_createDM_participantsBuilder()..update(updates))._build();
+
+  _$GCreateDMData_createDM_participants._(
+      {required this.G__typename, required this.principal})
+      : super._();
+  @override
+  GCreateDMData_createDM_participants rebuild(
+          void Function(GCreateDMData_createDM_participantsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMData_createDM_participantsBuilder toBuilder() =>
+      GCreateDMData_createDM_participantsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMData_createDM_participants &&
+        G__typename == other.G__typename &&
+        principal == other.principal;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, principal.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateDMData_createDM_participants')
+          ..add('G__typename', G__typename)
+          ..add('principal', principal))
+        .toString();
+  }
+}
+
+class GCreateDMData_createDM_participantsBuilder
+    implements
+        Builder<GCreateDMData_createDM_participants,
+            GCreateDMData_createDM_participantsBuilder> {
+  _$GCreateDMData_createDM_participants? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GCreateDMData_createDM_participants_principalBuilder? _principal;
+  GCreateDMData_createDM_participants_principalBuilder get principal =>
+      _$this._principal ??=
+          GCreateDMData_createDM_participants_principalBuilder();
+  set principal(
+          GCreateDMData_createDM_participants_principalBuilder? principal) =>
+      _$this._principal = principal;
+
+  GCreateDMData_createDM_participantsBuilder() {
+    GCreateDMData_createDM_participants._initializeBuilder(this);
+  }
+
+  GCreateDMData_createDM_participantsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _principal = $v.principal.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMData_createDM_participants other) {
+    _$v = other as _$GCreateDMData_createDM_participants;
+  }
+
+  @override
+  void update(
+      void Function(GCreateDMData_createDM_participantsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMData_createDM_participants build() => _build();
+
+  _$GCreateDMData_createDM_participants _build() {
+    _$GCreateDMData_createDM_participants _$result;
+    try {
+      _$result = _$v ??
+          _$GCreateDMData_createDM_participants._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GCreateDMData_createDM_participants', 'G__typename'),
+            principal: principal.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'principal';
+        principal.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'GCreateDMData_createDM_participants',
+            _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateDMData_createDM_participants_principal
+    extends GCreateDMData_createDM_participants_principal {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+
+  factory _$GCreateDMData_createDM_participants_principal(
+          [void Function(GCreateDMData_createDM_participants_principalBuilder)?
+              updates]) =>
+      (GCreateDMData_createDM_participants_principalBuilder()..update(updates))
+          ._build();
+
+  _$GCreateDMData_createDM_participants_principal._(
+      {required this.G__typename, required this.id, required this.displayName})
+      : super._();
+  @override
+  GCreateDMData_createDM_participants_principal rebuild(
+          void Function(GCreateDMData_createDM_participants_principalBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMData_createDM_participants_principalBuilder toBuilder() =>
+      GCreateDMData_createDM_participants_principalBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMData_createDM_participants_principal &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GCreateDMData_createDM_participants_principal')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GCreateDMData_createDM_participants_principalBuilder
+    implements
+        Builder<GCreateDMData_createDM_participants_principal,
+            GCreateDMData_createDM_participants_principalBuilder> {
+  _$GCreateDMData_createDM_participants_principal? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GCreateDMData_createDM_participants_principalBuilder() {
+    GCreateDMData_createDM_participants_principal._initializeBuilder(this);
+  }
+
+  GCreateDMData_createDM_participants_principalBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMData_createDM_participants_principal other) {
+    _$v = other as _$GCreateDMData_createDM_participants_principal;
+  }
+
+  @override
+  void update(
+      void Function(GCreateDMData_createDM_participants_principalBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMData_createDM_participants_principal build() => _build();
+
+  _$GCreateDMData_createDM_participants_principal _build() {
+    final _$result = _$v ??
+        _$GCreateDMData_createDM_participants_principal._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GCreateDMData_createDM_participants_principal', 'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GCreateDMData_createDM_participants_principal', 'id'),
+          displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+              r'GCreateDMData_createDM_participants_principal', 'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData extends GEditMessageData {
+  @override
+  final String G__typename;
+  @override
+  final GEditMessageData_editMessage editMessage;
+
+  factory _$GEditMessageData(
+          [void Function(GEditMessageDataBuilder)? updates]) =>
+      (GEditMessageDataBuilder()..update(updates))._build();
+
+  _$GEditMessageData._({required this.G__typename, required this.editMessage})
+      : super._();
+  @override
+  GEditMessageData rebuild(void Function(GEditMessageDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageDataBuilder toBuilder() =>
+      GEditMessageDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData &&
+        G__typename == other.G__typename &&
+        editMessage == other.editMessage;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, editMessage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GEditMessageData')
+          ..add('G__typename', G__typename)
+          ..add('editMessage', editMessage))
+        .toString();
+  }
+}
+
+class GEditMessageDataBuilder
+    implements Builder<GEditMessageData, GEditMessageDataBuilder> {
+  _$GEditMessageData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GEditMessageData_editMessageBuilder? _editMessage;
+  GEditMessageData_editMessageBuilder get editMessage =>
+      _$this._editMessage ??= GEditMessageData_editMessageBuilder();
+  set editMessage(GEditMessageData_editMessageBuilder? editMessage) =>
+      _$this._editMessage = editMessage;
+
+  GEditMessageDataBuilder() {
+    GEditMessageData._initializeBuilder(this);
+  }
+
+  GEditMessageDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _editMessage = $v.editMessage.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData other) {
+    _$v = other as _$GEditMessageData;
+  }
+
+  @override
+  void update(void Function(GEditMessageDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData build() => _build();
+
+  _$GEditMessageData _build() {
+    _$GEditMessageData _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GEditMessageData', 'G__typename'),
+            editMessage: editMessage.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'editMessage';
+        editMessage.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GEditMessageData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage extends GEditMessageData_editMessage {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final _i2.GTime? editedAt;
+  @override
+  final _i2.GTime? deletedAt;
+  @override
+  final GEditMessageData_editMessage_author author;
+  @override
+  final BuiltList<GEditMessageData_editMessage_mentions> mentions;
+  @override
+  final BuiltList<GEditMessageData_editMessage_referencedTags> referencedTags;
+  @override
+  final GEditMessageData_editMessage_replyTo? replyTo;
+
+  factory _$GEditMessageData_editMessage(
+          [void Function(GEditMessageData_editMessageBuilder)? updates]) =>
+      (GEditMessageData_editMessageBuilder()..update(updates))._build();
+
+  _$GEditMessageData_editMessage._(
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      this.editedAt,
+      this.deletedAt,
+      required this.author,
+      required this.mentions,
+      required this.referencedTags,
+      this.replyTo})
+      : super._();
+  @override
+  GEditMessageData_editMessage rebuild(
+          void Function(GEditMessageData_editMessageBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessageBuilder toBuilder() =>
+      GEditMessageData_editMessageBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        body == other.body &&
+        createdAt == other.createdAt &&
+        editedAt == other.editedAt &&
+        deletedAt == other.deletedAt &&
+        author == other.author &&
+        mentions == other.mentions &&
+        referencedTags == other.referencedTags &&
+        replyTo == other.replyTo;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, editedAt.hashCode);
+    _$hash = $jc(_$hash, deletedAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
+    _$hash = $jc(_$hash, mentions.hashCode);
+    _$hash = $jc(_$hash, referencedTags.hashCode);
+    _$hash = $jc(_$hash, replyTo.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GEditMessageData_editMessage')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('editedAt', editedAt)
+          ..add('deletedAt', deletedAt)
+          ..add('author', author)
+          ..add('mentions', mentions)
+          ..add('referencedTags', referencedTags)
+          ..add('replyTo', replyTo))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessageBuilder
+    implements
+        Builder<GEditMessageData_editMessage,
+            GEditMessageData_editMessageBuilder> {
+  _$GEditMessageData_editMessage? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _body;
+  String? get body => _$this._body;
+  set body(String? body) => _$this._body = body;
+
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  _i2.GTimeBuilder? _editedAt;
+  _i2.GTimeBuilder get editedAt => _$this._editedAt ??= _i2.GTimeBuilder();
+  set editedAt(_i2.GTimeBuilder? editedAt) => _$this._editedAt = editedAt;
+
+  _i2.GTimeBuilder? _deletedAt;
+  _i2.GTimeBuilder get deletedAt => _$this._deletedAt ??= _i2.GTimeBuilder();
+  set deletedAt(_i2.GTimeBuilder? deletedAt) => _$this._deletedAt = deletedAt;
+
+  GEditMessageData_editMessage_authorBuilder? _author;
+  GEditMessageData_editMessage_authorBuilder get author =>
+      _$this._author ??= GEditMessageData_editMessage_authorBuilder();
+  set author(GEditMessageData_editMessage_authorBuilder? author) =>
+      _$this._author = author;
+
+  ListBuilder<GEditMessageData_editMessage_mentions>? _mentions;
+  ListBuilder<GEditMessageData_editMessage_mentions> get mentions =>
+      _$this._mentions ??= ListBuilder<GEditMessageData_editMessage_mentions>();
+  set mentions(ListBuilder<GEditMessageData_editMessage_mentions>? mentions) =>
+      _$this._mentions = mentions;
+
+  ListBuilder<GEditMessageData_editMessage_referencedTags>? _referencedTags;
+  ListBuilder<GEditMessageData_editMessage_referencedTags> get referencedTags =>
+      _$this._referencedTags ??=
+          ListBuilder<GEditMessageData_editMessage_referencedTags>();
+  set referencedTags(
+          ListBuilder<GEditMessageData_editMessage_referencedTags>?
+              referencedTags) =>
+      _$this._referencedTags = referencedTags;
+
+  GEditMessageData_editMessage_replyToBuilder? _replyTo;
+  GEditMessageData_editMessage_replyToBuilder get replyTo =>
+      _$this._replyTo ??= GEditMessageData_editMessage_replyToBuilder();
+  set replyTo(GEditMessageData_editMessage_replyToBuilder? replyTo) =>
+      _$this._replyTo = replyTo;
+
+  GEditMessageData_editMessageBuilder() {
+    GEditMessageData_editMessage._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessageBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _editedAt = $v.editedAt?.toBuilder();
+      _deletedAt = $v.deletedAt?.toBuilder();
+      _author = $v.author.toBuilder();
+      _mentions = $v.mentions.toBuilder();
+      _referencedTags = $v.referencedTags.toBuilder();
+      _replyTo = $v.replyTo?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage other) {
+    _$v = other as _$GEditMessageData_editMessage;
+  }
+
+  @override
+  void update(void Function(GEditMessageData_editMessageBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage build() => _build();
+
+  _$GEditMessageData_editMessage _build() {
+    _$GEditMessageData_editMessage _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData_editMessage._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GEditMessageData_editMessage', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GEditMessageData_editMessage', 'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body, r'GEditMessageData_editMessage', 'body'),
+            createdAt: createdAt.build(),
+            editedAt: _editedAt?.build(),
+            deletedAt: _deletedAt?.build(),
+            author: author.build(),
+            mentions: mentions.build(),
+            referencedTags: referencedTags.build(),
+            replyTo: _replyTo?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'editedAt';
+        _editedAt?.build();
+        _$failedField = 'deletedAt';
+        _deletedAt?.build();
+        _$failedField = 'author';
+        author.build();
+        _$failedField = 'mentions';
+        mentions.build();
+        _$failedField = 'referencedTags';
+        referencedTags.build();
+        _$failedField = 'replyTo';
+        _replyTo?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GEditMessageData_editMessage', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_author
+    extends GEditMessageData_editMessage_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GEditMessageData_editMessage_author_homeTag? homeTag;
+
+  factory _$GEditMessageData_editMessage_author(
+          [void Function(GEditMessageData_editMessage_authorBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_authorBuilder()..update(updates))._build();
+
+  _$GEditMessageData_editMessage_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GEditMessageData_editMessage_author rebuild(
+          void Function(GEditMessageData_editMessage_authorBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_authorBuilder toBuilder() =>
+      GEditMessageData_editMessage_authorBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GEditMessageData_editMessage_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_authorBuilder
+    implements
+        Builder<GEditMessageData_editMessage_author,
+            GEditMessageData_editMessage_authorBuilder> {
+  _$GEditMessageData_editMessage_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GEditMessageData_editMessage_author_homeTagBuilder? _homeTag;
+  GEditMessageData_editMessage_author_homeTagBuilder get homeTag =>
+      _$this._homeTag ??= GEditMessageData_editMessage_author_homeTagBuilder();
+  set homeTag(GEditMessageData_editMessage_author_homeTagBuilder? homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GEditMessageData_editMessage_authorBuilder() {
+    GEditMessageData_editMessage_author._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_authorBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_author other) {
+    _$v = other as _$GEditMessageData_editMessage_author;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_authorBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_author build() => _build();
+
+  _$GEditMessageData_editMessage_author _build() {
+    _$GEditMessageData_editMessage_author _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData_editMessage_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GEditMessageData_editMessage_author', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GEditMessageData_editMessage_author', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+                r'GEditMessageData_editMessage_author', 'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'GEditMessageData_editMessage_author',
+            _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_author_homeTag
+    extends GEditMessageData_editMessage_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GEditMessageData_editMessage_author_homeTag(
+          [void Function(GEditMessageData_editMessage_author_homeTagBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_author_homeTagBuilder()..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GEditMessageData_editMessage_author_homeTag rebuild(
+          void Function(GEditMessageData_editMessage_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_author_homeTagBuilder toBuilder() =>
+      GEditMessageData_editMessage_author_homeTagBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_author_homeTagBuilder
+    implements
+        Builder<GEditMessageData_editMessage_author_homeTag,
+            GEditMessageData_editMessage_author_homeTagBuilder> {
+  _$GEditMessageData_editMessage_author_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GEditMessageData_editMessage_author_homeTagBuilder() {
+    GEditMessageData_editMessage_author_homeTag._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_author_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_author_homeTag other) {
+    _$v = other as _$GEditMessageData_editMessage_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_author_homeTag build() => _build();
+
+  _$GEditMessageData_editMessage_author_homeTag _build() {
+    final _$result = _$v ??
+        _$GEditMessageData_editMessage_author_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GEditMessageData_editMessage_author_homeTag', 'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GEditMessageData_editMessage_author_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(
+              path, r'GEditMessageData_editMessage_author_homeTag', 'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_mentions
+    extends GEditMessageData_editMessage_mentions {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GEditMessageData_editMessage_mentions_homeTag? homeTag;
+
+  factory _$GEditMessageData_editMessage_mentions(
+          [void Function(GEditMessageData_editMessage_mentionsBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_mentionsBuilder()..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_mentions._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GEditMessageData_editMessage_mentions rebuild(
+          void Function(GEditMessageData_editMessage_mentionsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_mentionsBuilder toBuilder() =>
+      GEditMessageData_editMessage_mentionsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_mentions &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_mentions')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_mentionsBuilder
+    implements
+        Builder<GEditMessageData_editMessage_mentions,
+            GEditMessageData_editMessage_mentionsBuilder> {
+  _$GEditMessageData_editMessage_mentions? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GEditMessageData_editMessage_mentions_homeTagBuilder? _homeTag;
+  GEditMessageData_editMessage_mentions_homeTagBuilder get homeTag =>
+      _$this._homeTag ??=
+          GEditMessageData_editMessage_mentions_homeTagBuilder();
+  set homeTag(GEditMessageData_editMessage_mentions_homeTagBuilder? homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GEditMessageData_editMessage_mentionsBuilder() {
+    GEditMessageData_editMessage_mentions._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_mentionsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_mentions other) {
+    _$v = other as _$GEditMessageData_editMessage_mentions;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_mentionsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_mentions build() => _build();
+
+  _$GEditMessageData_editMessage_mentions _build() {
+    _$GEditMessageData_editMessage_mentions _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData_editMessage_mentions._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GEditMessageData_editMessage_mentions', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GEditMessageData_editMessage_mentions', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+                r'GEditMessageData_editMessage_mentions', 'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GEditMessageData_editMessage_mentions',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_mentions_homeTag
+    extends GEditMessageData_editMessage_mentions_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GEditMessageData_editMessage_mentions_homeTag(
+          [void Function(GEditMessageData_editMessage_mentions_homeTagBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_mentions_homeTagBuilder()..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_mentions_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GEditMessageData_editMessage_mentions_homeTag rebuild(
+          void Function(GEditMessageData_editMessage_mentions_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_mentions_homeTagBuilder toBuilder() =>
+      GEditMessageData_editMessage_mentions_homeTagBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_mentions_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_mentions_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_mentions_homeTagBuilder
+    implements
+        Builder<GEditMessageData_editMessage_mentions_homeTag,
+            GEditMessageData_editMessage_mentions_homeTagBuilder> {
+  _$GEditMessageData_editMessage_mentions_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GEditMessageData_editMessage_mentions_homeTagBuilder() {
+    GEditMessageData_editMessage_mentions_homeTag._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_mentions_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_mentions_homeTag other) {
+    _$v = other as _$GEditMessageData_editMessage_mentions_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_mentions_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_mentions_homeTag build() => _build();
+
+  _$GEditMessageData_editMessage_mentions_homeTag _build() {
+    final _$result = _$v ??
+        _$GEditMessageData_editMessage_mentions_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GEditMessageData_editMessage_mentions_homeTag', 'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GEditMessageData_editMessage_mentions_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(
+              path, r'GEditMessageData_editMessage_mentions_homeTag', 'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_referencedTags
+    extends GEditMessageData_editMessage_referencedTags {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String slug;
+  @override
+  final String displayName;
+  @override
+  final String path;
+
+  factory _$GEditMessageData_editMessage_referencedTags(
+          [void Function(GEditMessageData_editMessage_referencedTagsBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_referencedTagsBuilder()..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_referencedTags._(
+      {required this.G__typename,
+      required this.id,
+      required this.slug,
+      required this.displayName,
+      required this.path})
+      : super._();
+  @override
+  GEditMessageData_editMessage_referencedTags rebuild(
+          void Function(GEditMessageData_editMessage_referencedTagsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_referencedTagsBuilder toBuilder() =>
+      GEditMessageData_editMessage_referencedTagsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_referencedTags &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        slug == other.slug &&
+        displayName == other.displayName &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_referencedTags')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('slug', slug)
+          ..add('displayName', displayName)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_referencedTagsBuilder
+    implements
+        Builder<GEditMessageData_editMessage_referencedTags,
+            GEditMessageData_editMessage_referencedTagsBuilder> {
+  _$GEditMessageData_editMessage_referencedTags? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GEditMessageData_editMessage_referencedTagsBuilder() {
+    GEditMessageData_editMessage_referencedTags._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_referencedTagsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _slug = $v.slug;
+      _displayName = $v.displayName;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_referencedTags other) {
+    _$v = other as _$GEditMessageData_editMessage_referencedTags;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_referencedTagsBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_referencedTags build() => _build();
+
+  _$GEditMessageData_editMessage_referencedTags _build() {
+    final _$result = _$v ??
+        _$GEditMessageData_editMessage_referencedTags._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GEditMessageData_editMessage_referencedTags', 'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GEditMessageData_editMessage_referencedTags', 'id'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GEditMessageData_editMessage_referencedTags', 'slug'),
+          displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+              r'GEditMessageData_editMessage_referencedTags', 'displayName'),
+          path: BuiltValueNullFieldError.checkNotNull(
+              path, r'GEditMessageData_editMessage_referencedTags', 'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_replyTo
+    extends GEditMessageData_editMessage_replyTo {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final GEditMessageData_editMessage_replyTo_author author;
+
+  factory _$GEditMessageData_editMessage_replyTo(
+          [void Function(GEditMessageData_editMessage_replyToBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_replyToBuilder()..update(updates))._build();
+
+  _$GEditMessageData_editMessage_replyTo._(
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      required this.author})
+      : super._();
+  @override
+  GEditMessageData_editMessage_replyTo rebuild(
+          void Function(GEditMessageData_editMessage_replyToBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_replyToBuilder toBuilder() =>
+      GEditMessageData_editMessage_replyToBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_replyTo &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        body == other.body &&
+        createdAt == other.createdAt &&
+        author == other.author;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GEditMessageData_editMessage_replyTo')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('author', author))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_replyToBuilder
+    implements
+        Builder<GEditMessageData_editMessage_replyTo,
+            GEditMessageData_editMessage_replyToBuilder> {
+  _$GEditMessageData_editMessage_replyTo? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _body;
+  String? get body => _$this._body;
+  set body(String? body) => _$this._body = body;
+
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  GEditMessageData_editMessage_replyTo_authorBuilder? _author;
+  GEditMessageData_editMessage_replyTo_authorBuilder get author =>
+      _$this._author ??= GEditMessageData_editMessage_replyTo_authorBuilder();
+  set author(GEditMessageData_editMessage_replyTo_authorBuilder? author) =>
+      _$this._author = author;
+
+  GEditMessageData_editMessage_replyToBuilder() {
+    GEditMessageData_editMessage_replyTo._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_replyToBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _author = $v.author.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_replyTo other) {
+    _$v = other as _$GEditMessageData_editMessage_replyTo;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_replyToBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo build() => _build();
+
+  _$GEditMessageData_editMessage_replyTo _build() {
+    _$GEditMessageData_editMessage_replyTo _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData_editMessage_replyTo._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GEditMessageData_editMessage_replyTo', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GEditMessageData_editMessage_replyTo', 'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body, r'GEditMessageData_editMessage_replyTo', 'body'),
+            createdAt: createdAt.build(),
+            author: author.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'author';
+        author.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GEditMessageData_editMessage_replyTo',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_replyTo_author
+    extends GEditMessageData_editMessage_replyTo_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GEditMessageData_editMessage_replyTo_author_homeTag? homeTag;
+
+  factory _$GEditMessageData_editMessage_replyTo_author(
+          [void Function(GEditMessageData_editMessage_replyTo_authorBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_replyTo_authorBuilder()..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_replyTo_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GEditMessageData_editMessage_replyTo_author rebuild(
+          void Function(GEditMessageData_editMessage_replyTo_authorBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_replyTo_authorBuilder toBuilder() =>
+      GEditMessageData_editMessage_replyTo_authorBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_replyTo_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_replyTo_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_replyTo_authorBuilder
+    implements
+        Builder<GEditMessageData_editMessage_replyTo_author,
+            GEditMessageData_editMessage_replyTo_authorBuilder> {
+  _$GEditMessageData_editMessage_replyTo_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GEditMessageData_editMessage_replyTo_author_homeTagBuilder? _homeTag;
+  GEditMessageData_editMessage_replyTo_author_homeTagBuilder get homeTag =>
+      _$this._homeTag ??=
+          GEditMessageData_editMessage_replyTo_author_homeTagBuilder();
+  set homeTag(
+          GEditMessageData_editMessage_replyTo_author_homeTagBuilder?
+              homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GEditMessageData_editMessage_replyTo_authorBuilder() {
+    GEditMessageData_editMessage_replyTo_author._initializeBuilder(this);
+  }
+
+  GEditMessageData_editMessage_replyTo_authorBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_replyTo_author other) {
+    _$v = other as _$GEditMessageData_editMessage_replyTo_author;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_replyTo_authorBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo_author build() => _build();
+
+  _$GEditMessageData_editMessage_replyTo_author _build() {
+    _$GEditMessageData_editMessage_replyTo_author _$result;
+    try {
+      _$result = _$v ??
+          _$GEditMessageData_editMessage_replyTo_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GEditMessageData_editMessage_replyTo_author', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GEditMessageData_editMessage_replyTo_author', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+                r'GEditMessageData_editMessage_replyTo_author', 'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GEditMessageData_editMessage_replyTo_author',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GEditMessageData_editMessage_replyTo_author_homeTag
+    extends GEditMessageData_editMessage_replyTo_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GEditMessageData_editMessage_replyTo_author_homeTag(
+          [void Function(
+                  GEditMessageData_editMessage_replyTo_author_homeTagBuilder)?
+              updates]) =>
+      (GEditMessageData_editMessage_replyTo_author_homeTagBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GEditMessageData_editMessage_replyTo_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GEditMessageData_editMessage_replyTo_author_homeTag rebuild(
+          void Function(
+                  GEditMessageData_editMessage_replyTo_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GEditMessageData_editMessage_replyTo_author_homeTagBuilder toBuilder() =>
+      GEditMessageData_editMessage_replyTo_author_homeTagBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GEditMessageData_editMessage_replyTo_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GEditMessageData_editMessage_replyTo_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GEditMessageData_editMessage_replyTo_author_homeTagBuilder
+    implements
+        Builder<GEditMessageData_editMessage_replyTo_author_homeTag,
+            GEditMessageData_editMessage_replyTo_author_homeTagBuilder> {
+  _$GEditMessageData_editMessage_replyTo_author_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GEditMessageData_editMessage_replyTo_author_homeTagBuilder() {
+    GEditMessageData_editMessage_replyTo_author_homeTag._initializeBuilder(
+        this);
+  }
+
+  GEditMessageData_editMessage_replyTo_author_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GEditMessageData_editMessage_replyTo_author_homeTag other) {
+    _$v = other as _$GEditMessageData_editMessage_replyTo_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(GEditMessageData_editMessage_replyTo_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GEditMessageData_editMessage_replyTo_author_homeTag build() => _build();
+
+  _$GEditMessageData_editMessage_replyTo_author_homeTag _build() {
+    final _$result = _$v ??
+        _$GEditMessageData_editMessage_replyTo_author_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename,
+              r'GEditMessageData_editMessage_replyTo_author_homeTag',
+              'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(slug,
+              r'GEditMessageData_editMessage_replyTo_author_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(path,
+              r'GEditMessageData_editMessage_replyTo_author_homeTag', 'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GDeleteMessageData extends GDeleteMessageData {
+  @override
+  final String G__typename;
+  @override
+  final bool deleteMessage;
+
+  factory _$GDeleteMessageData(
+          [void Function(GDeleteMessageDataBuilder)? updates]) =>
+      (GDeleteMessageDataBuilder()..update(updates))._build();
+
+  _$GDeleteMessageData._(
+      {required this.G__typename, required this.deleteMessage})
+      : super._();
+  @override
+  GDeleteMessageData rebuild(
+          void Function(GDeleteMessageDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GDeleteMessageDataBuilder toBuilder() =>
+      GDeleteMessageDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GDeleteMessageData &&
+        G__typename == other.G__typename &&
+        deleteMessage == other.deleteMessage;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, deleteMessage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GDeleteMessageData')
+          ..add('G__typename', G__typename)
+          ..add('deleteMessage', deleteMessage))
+        .toString();
+  }
+}
+
+class GDeleteMessageDataBuilder
+    implements Builder<GDeleteMessageData, GDeleteMessageDataBuilder> {
+  _$GDeleteMessageData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  bool? _deleteMessage;
+  bool? get deleteMessage => _$this._deleteMessage;
+  set deleteMessage(bool? deleteMessage) =>
+      _$this._deleteMessage = deleteMessage;
+
+  GDeleteMessageDataBuilder() {
+    GDeleteMessageData._initializeBuilder(this);
+  }
+
+  GDeleteMessageDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _deleteMessage = $v.deleteMessage;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GDeleteMessageData other) {
+    _$v = other as _$GDeleteMessageData;
+  }
+
+  @override
+  void update(void Function(GDeleteMessageDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GDeleteMessageData build() => _build();
+
+  _$GDeleteMessageData _build() {
+    final _$result = _$v ??
+        _$GDeleteMessageData._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename, r'GDeleteMessageData', 'G__typename'),
+          deleteMessage: BuiltValueNullFieldError.checkNotNull(
+              deleteMessage, r'GDeleteMessageData', 'deleteMessage'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GPromoteMessageData extends GPromoteMessageData {
+  @override
+  final String G__typename;
+  @override
+  final GPromoteMessageData_promoteMessage promoteMessage;
+
+  factory _$GPromoteMessageData(
+          [void Function(GPromoteMessageDataBuilder)? updates]) =>
+      (GPromoteMessageDataBuilder()..update(updates))._build();
+
+  _$GPromoteMessageData._(
+      {required this.G__typename, required this.promoteMessage})
+      : super._();
+  @override
+  GPromoteMessageData rebuild(
+          void Function(GPromoteMessageDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GPromoteMessageDataBuilder toBuilder() =>
+      GPromoteMessageDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GPromoteMessageData &&
+        G__typename == other.G__typename &&
+        promoteMessage == other.promoteMessage;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, promoteMessage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GPromoteMessageData')
+          ..add('G__typename', G__typename)
+          ..add('promoteMessage', promoteMessage))
+        .toString();
+  }
+}
+
+class GPromoteMessageDataBuilder
+    implements Builder<GPromoteMessageData, GPromoteMessageDataBuilder> {
+  _$GPromoteMessageData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GPromoteMessageData_promoteMessageBuilder? _promoteMessage;
+  GPromoteMessageData_promoteMessageBuilder get promoteMessage =>
+      _$this._promoteMessage ??= GPromoteMessageData_promoteMessageBuilder();
+  set promoteMessage(
+          GPromoteMessageData_promoteMessageBuilder? promoteMessage) =>
+      _$this._promoteMessage = promoteMessage;
+
+  GPromoteMessageDataBuilder() {
+    GPromoteMessageData._initializeBuilder(this);
+  }
+
+  GPromoteMessageDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _promoteMessage = $v.promoteMessage.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GPromoteMessageData other) {
+    _$v = other as _$GPromoteMessageData;
+  }
+
+  @override
+  void update(void Function(GPromoteMessageDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GPromoteMessageData build() => _build();
+
+  _$GPromoteMessageData _build() {
+    _$GPromoteMessageData _$result;
+    try {
+      _$result = _$v ??
+          _$GPromoteMessageData._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GPromoteMessageData', 'G__typename'),
+            promoteMessage: promoteMessage.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'promoteMessage';
+        promoteMessage.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GPromoteMessageData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GPromoteMessageData_promoteMessage
+    extends GPromoteMessageData_promoteMessage {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+
+  factory _$GPromoteMessageData_promoteMessage(
+          [void Function(GPromoteMessageData_promoteMessageBuilder)?
+              updates]) =>
+      (GPromoteMessageData_promoteMessageBuilder()..update(updates))._build();
+
+  _$GPromoteMessageData_promoteMessage._(
+      {required this.G__typename, required this.id})
+      : super._();
+  @override
+  GPromoteMessageData_promoteMessage rebuild(
+          void Function(GPromoteMessageData_promoteMessageBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GPromoteMessageData_promoteMessageBuilder toBuilder() =>
+      GPromoteMessageData_promoteMessageBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GPromoteMessageData_promoteMessage &&
+        G__typename == other.G__typename &&
+        id == other.id;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GPromoteMessageData_promoteMessage')
+          ..add('G__typename', G__typename)
+          ..add('id', id))
+        .toString();
+  }
+}
+
+class GPromoteMessageData_promoteMessageBuilder
+    implements
+        Builder<GPromoteMessageData_promoteMessage,
+            GPromoteMessageData_promoteMessageBuilder> {
+  _$GPromoteMessageData_promoteMessage? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  GPromoteMessageData_promoteMessageBuilder() {
+    GPromoteMessageData_promoteMessage._initializeBuilder(this);
+  }
+
+  GPromoteMessageData_promoteMessageBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GPromoteMessageData_promoteMessage other) {
+    _$v = other as _$GPromoteMessageData_promoteMessage;
+  }
+
+  @override
+  void update(
+      void Function(GPromoteMessageData_promoteMessageBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GPromoteMessageData_promoteMessage build() => _build();
+
+  _$GPromoteMessageData_promoteMessage _build() {
+    final _$result = _$v ??
+        _$GPromoteMessageData_promoteMessage._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GPromoteMessageData_promoteMessage', 'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id, r'GPromoteMessageData_promoteMessage', 'id'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
 class _$GMessageAddedData extends GMessageAddedData {
   @override
   final String G__typename;
@@ -7515,6 +14837,8 @@ class _$GMessageAddedData_messageAdded extends GMessageAddedData_messageAdded {
   @override
   final _i2.GTime? editedAt;
   @override
+  final _i2.GTime? deletedAt;
+  @override
   final GMessageAddedData_messageAdded_author author;
   @override
   final BuiltList<GMessageAddedData_messageAdded_mentions> mentions;
@@ -7533,6 +14857,7 @@ class _$GMessageAddedData_messageAdded extends GMessageAddedData_messageAdded {
       required this.body,
       required this.createdAt,
       this.editedAt,
+      this.deletedAt,
       required this.author,
       required this.mentions,
       required this.referencedTags,
@@ -7556,6 +14881,7 @@ class _$GMessageAddedData_messageAdded extends GMessageAddedData_messageAdded {
         body == other.body &&
         createdAt == other.createdAt &&
         editedAt == other.editedAt &&
+        deletedAt == other.deletedAt &&
         author == other.author &&
         mentions == other.mentions &&
         referencedTags == other.referencedTags &&
@@ -7570,6 +14896,7 @@ class _$GMessageAddedData_messageAdded extends GMessageAddedData_messageAdded {
     _$hash = $jc(_$hash, body.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, editedAt.hashCode);
+    _$hash = $jc(_$hash, deletedAt.hashCode);
     _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jc(_$hash, mentions.hashCode);
     _$hash = $jc(_$hash, referencedTags.hashCode);
@@ -7586,6 +14913,7 @@ class _$GMessageAddedData_messageAdded extends GMessageAddedData_messageAdded {
           ..add('body', body)
           ..add('createdAt', createdAt)
           ..add('editedAt', editedAt)
+          ..add('deletedAt', deletedAt)
           ..add('author', author)
           ..add('mentions', mentions)
           ..add('referencedTags', referencedTags)
@@ -7619,6 +14947,10 @@ class GMessageAddedData_messageAddedBuilder
   _i2.GTimeBuilder? _editedAt;
   _i2.GTimeBuilder get editedAt => _$this._editedAt ??= _i2.GTimeBuilder();
   set editedAt(_i2.GTimeBuilder? editedAt) => _$this._editedAt = editedAt;
+
+  _i2.GTimeBuilder? _deletedAt;
+  _i2.GTimeBuilder get deletedAt => _$this._deletedAt ??= _i2.GTimeBuilder();
+  set deletedAt(_i2.GTimeBuilder? deletedAt) => _$this._deletedAt = deletedAt;
 
   GMessageAddedData_messageAdded_authorBuilder? _author;
   GMessageAddedData_messageAdded_authorBuilder get author =>
@@ -7661,6 +14993,7 @@ class GMessageAddedData_messageAddedBuilder
       _body = $v.body;
       _createdAt = $v.createdAt.toBuilder();
       _editedAt = $v.editedAt?.toBuilder();
+      _deletedAt = $v.deletedAt?.toBuilder();
       _author = $v.author.toBuilder();
       _mentions = $v.mentions.toBuilder();
       _referencedTags = $v.referencedTags.toBuilder();
@@ -7696,6 +15029,7 @@ class GMessageAddedData_messageAddedBuilder
                 body, r'GMessageAddedData_messageAdded', 'body'),
             createdAt: createdAt.build(),
             editedAt: _editedAt?.build(),
+            deletedAt: _deletedAt?.build(),
             author: author.build(),
             mentions: mentions.build(),
             referencedTags: referencedTags.build(),
@@ -7708,6 +15042,8 @@ class GMessageAddedData_messageAddedBuilder
         createdAt.build();
         _$failedField = 'editedAt';
         _editedAt?.build();
+        _$failedField = 'deletedAt';
+        _deletedAt?.build();
         _$failedField = 'author';
         author.build();
         _$failedField = 'mentions';
@@ -8435,6 +15771,10 @@ class _$GMessageAddedData_messageAdded_replyTo
   final String id;
   @override
   final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final GMessageAddedData_messageAdded_replyTo_author author;
 
   factory _$GMessageAddedData_messageAdded_replyTo(
           [void Function(GMessageAddedData_messageAdded_replyToBuilder)?
@@ -8443,7 +15783,11 @@ class _$GMessageAddedData_messageAdded_replyTo
           ._build();
 
   _$GMessageAddedData_messageAdded_replyTo._(
-      {required this.G__typename, required this.id, required this.body})
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      required this.author})
       : super._();
   @override
   GMessageAddedData_messageAdded_replyTo rebuild(
@@ -8461,7 +15805,9 @@ class _$GMessageAddedData_messageAdded_replyTo
     return other is GMessageAddedData_messageAdded_replyTo &&
         G__typename == other.G__typename &&
         id == other.id &&
-        body == other.body;
+        body == other.body &&
+        createdAt == other.createdAt &&
+        author == other.author;
   }
 
   @override
@@ -8470,6 +15816,8 @@ class _$GMessageAddedData_messageAdded_replyTo
     _$hash = $jc(_$hash, G__typename.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -8480,7 +15828,9 @@ class _$GMessageAddedData_messageAdded_replyTo
             r'GMessageAddedData_messageAdded_replyTo')
           ..add('G__typename', G__typename)
           ..add('id', id)
-          ..add('body', body))
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('author', author))
         .toString();
   }
 }
@@ -8503,6 +15853,16 @@ class GMessageAddedData_messageAdded_replyToBuilder
   String? get body => _$this._body;
   set body(String? body) => _$this._body = body;
 
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  GMessageAddedData_messageAdded_replyTo_authorBuilder? _author;
+  GMessageAddedData_messageAdded_replyTo_authorBuilder get author =>
+      _$this._author ??= GMessageAddedData_messageAdded_replyTo_authorBuilder();
+  set author(GMessageAddedData_messageAdded_replyTo_authorBuilder? author) =>
+      _$this._author = author;
+
   GMessageAddedData_messageAdded_replyToBuilder() {
     GMessageAddedData_messageAdded_replyTo._initializeBuilder(this);
   }
@@ -8513,6 +15873,8 @@ class GMessageAddedData_messageAdded_replyToBuilder
       _G__typename = $v.G__typename;
       _id = $v.id;
       _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _author = $v.author.toBuilder();
       _$v = null;
     }
     return this;
@@ -8533,14 +15895,1186 @@ class GMessageAddedData_messageAdded_replyToBuilder
   GMessageAddedData_messageAdded_replyTo build() => _build();
 
   _$GMessageAddedData_messageAdded_replyTo _build() {
+    _$GMessageAddedData_messageAdded_replyTo _$result;
+    try {
+      _$result = _$v ??
+          _$GMessageAddedData_messageAdded_replyTo._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GMessageAddedData_messageAdded_replyTo', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GMessageAddedData_messageAdded_replyTo', 'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body, r'GMessageAddedData_messageAdded_replyTo', 'body'),
+            createdAt: createdAt.build(),
+            author: author.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'author';
+        author.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMessageAddedData_messageAdded_replyTo',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMessageAddedData_messageAdded_replyTo_author
+    extends GMessageAddedData_messageAdded_replyTo_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GMessageAddedData_messageAdded_replyTo_author_homeTag? homeTag;
+
+  factory _$GMessageAddedData_messageAdded_replyTo_author(
+          [void Function(GMessageAddedData_messageAdded_replyTo_authorBuilder)?
+              updates]) =>
+      (GMessageAddedData_messageAdded_replyTo_authorBuilder()..update(updates))
+          ._build();
+
+  _$GMessageAddedData_messageAdded_replyTo_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GMessageAddedData_messageAdded_replyTo_author rebuild(
+          void Function(GMessageAddedData_messageAdded_replyTo_authorBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_authorBuilder toBuilder() =>
+      GMessageAddedData_messageAdded_replyTo_authorBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMessageAddedData_messageAdded_replyTo_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMessageAddedData_messageAdded_replyTo_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GMessageAddedData_messageAdded_replyTo_authorBuilder
+    implements
+        Builder<GMessageAddedData_messageAdded_replyTo_author,
+            GMessageAddedData_messageAdded_replyTo_authorBuilder> {
+  _$GMessageAddedData_messageAdded_replyTo_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder? _homeTag;
+  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder get homeTag =>
+      _$this._homeTag ??=
+          GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder();
+  set homeTag(
+          GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder?
+              homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GMessageAddedData_messageAdded_replyTo_authorBuilder() {
+    GMessageAddedData_messageAdded_replyTo_author._initializeBuilder(this);
+  }
+
+  GMessageAddedData_messageAdded_replyTo_authorBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMessageAddedData_messageAdded_replyTo_author other) {
+    _$v = other as _$GMessageAddedData_messageAdded_replyTo_author;
+  }
+
+  @override
+  void update(
+      void Function(GMessageAddedData_messageAdded_replyTo_authorBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_author build() => _build();
+
+  _$GMessageAddedData_messageAdded_replyTo_author _build() {
+    _$GMessageAddedData_messageAdded_replyTo_author _$result;
+    try {
+      _$result = _$v ??
+          _$GMessageAddedData_messageAdded_replyTo_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GMessageAddedData_messageAdded_replyTo_author',
+                'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GMessageAddedData_messageAdded_replyTo_author', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(
+                displayName,
+                r'GMessageAddedData_messageAdded_replyTo_author',
+                'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMessageAddedData_messageAdded_replyTo_author',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMessageAddedData_messageAdded_replyTo_author_homeTag
+    extends GMessageAddedData_messageAdded_replyTo_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GMessageAddedData_messageAdded_replyTo_author_homeTag(
+          [void Function(
+                  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder)?
+              updates]) =>
+      (GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GMessageAddedData_messageAdded_replyTo_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GMessageAddedData_messageAdded_replyTo_author_homeTag rebuild(
+          void Function(
+                  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder toBuilder() =>
+      GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMessageAddedData_messageAdded_replyTo_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMessageAddedData_messageAdded_replyTo_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder
+    implements
+        Builder<GMessageAddedData_messageAdded_replyTo_author_homeTag,
+            GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder> {
+  _$GMessageAddedData_messageAdded_replyTo_author_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder() {
+    GMessageAddedData_messageAdded_replyTo_author_homeTag._initializeBuilder(
+        this);
+  }
+
+  GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMessageAddedData_messageAdded_replyTo_author_homeTag other) {
+    _$v = other as _$GMessageAddedData_messageAdded_replyTo_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(
+              GMessageAddedData_messageAdded_replyTo_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMessageAddedData_messageAdded_replyTo_author_homeTag build() => _build();
+
+  _$GMessageAddedData_messageAdded_replyTo_author_homeTag _build() {
     final _$result = _$v ??
-        _$GMessageAddedData_messageAdded_replyTo._(
+        _$GMessageAddedData_messageAdded_replyTo_author_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename,
+              r'GMessageAddedData_messageAdded_replyTo_author_homeTag',
+              'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(slug,
+              r'GMessageAddedData_messageAdded_replyTo_author_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(path,
+              r'GMessageAddedData_messageAdded_replyTo_author_homeTag', 'path'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData extends GRoomChangedData {
+  @override
+  final String G__typename;
+  @override
+  final GRoomChangedData_roomChanged roomChanged;
+
+  factory _$GRoomChangedData(
+          [void Function(GRoomChangedDataBuilder)? updates]) =>
+      (GRoomChangedDataBuilder()..update(updates))._build();
+
+  _$GRoomChangedData._({required this.G__typename, required this.roomChanged})
+      : super._();
+  @override
+  GRoomChangedData rebuild(void Function(GRoomChangedDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedDataBuilder toBuilder() =>
+      GRoomChangedDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData &&
+        G__typename == other.G__typename &&
+        roomChanged == other.roomChanged;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, roomChanged.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GRoomChangedData')
+          ..add('G__typename', G__typename)
+          ..add('roomChanged', roomChanged))
+        .toString();
+  }
+}
+
+class GRoomChangedDataBuilder
+    implements Builder<GRoomChangedData, GRoomChangedDataBuilder> {
+  _$GRoomChangedData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GRoomChangedData_roomChangedBuilder? _roomChanged;
+  GRoomChangedData_roomChangedBuilder get roomChanged =>
+      _$this._roomChanged ??= GRoomChangedData_roomChangedBuilder();
+  set roomChanged(GRoomChangedData_roomChangedBuilder? roomChanged) =>
+      _$this._roomChanged = roomChanged;
+
+  GRoomChangedDataBuilder() {
+    GRoomChangedData._initializeBuilder(this);
+  }
+
+  GRoomChangedDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _roomChanged = $v.roomChanged.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData other) {
+    _$v = other as _$GRoomChangedData;
+  }
+
+  @override
+  void update(void Function(GRoomChangedDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData build() => _build();
+
+  _$GRoomChangedData _build() {
+    _$GRoomChangedData _$result;
+    try {
+      _$result = _$v ??
+          _$GRoomChangedData._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GRoomChangedData', 'G__typename'),
+            roomChanged: roomChanged.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'roomChanged';
+        roomChanged.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GRoomChangedData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData_roomChanged extends GRoomChangedData_roomChanged {
+  @override
+  final String G__typename;
+  @override
+  final _i2.GChatRoomChangeKind kind;
+  @override
+  final _i2.GTime? lastMessageAt;
+  @override
+  final GRoomChangedData_roomChanged_room room;
+
+  factory _$GRoomChangedData_roomChanged(
+          [void Function(GRoomChangedData_roomChangedBuilder)? updates]) =>
+      (GRoomChangedData_roomChangedBuilder()..update(updates))._build();
+
+  _$GRoomChangedData_roomChanged._(
+      {required this.G__typename,
+      required this.kind,
+      this.lastMessageAt,
+      required this.room})
+      : super._();
+  @override
+  GRoomChangedData_roomChanged rebuild(
+          void Function(GRoomChangedData_roomChangedBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedData_roomChangedBuilder toBuilder() =>
+      GRoomChangedData_roomChangedBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData_roomChanged &&
+        G__typename == other.G__typename &&
+        kind == other.kind &&
+        lastMessageAt == other.lastMessageAt &&
+        room == other.room;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, kind.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
+    _$hash = $jc(_$hash, room.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GRoomChangedData_roomChanged')
+          ..add('G__typename', G__typename)
+          ..add('kind', kind)
+          ..add('lastMessageAt', lastMessageAt)
+          ..add('room', room))
+        .toString();
+  }
+}
+
+class GRoomChangedData_roomChangedBuilder
+    implements
+        Builder<GRoomChangedData_roomChanged,
+            GRoomChangedData_roomChangedBuilder> {
+  _$GRoomChangedData_roomChanged? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  _i2.GChatRoomChangeKind? _kind;
+  _i2.GChatRoomChangeKind? get kind => _$this._kind;
+  set kind(_i2.GChatRoomChangeKind? kind) => _$this._kind = kind;
+
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
+  GRoomChangedData_roomChanged_roomBuilder? _room;
+  GRoomChangedData_roomChanged_roomBuilder get room =>
+      _$this._room ??= GRoomChangedData_roomChanged_roomBuilder();
+  set room(GRoomChangedData_roomChanged_roomBuilder? room) =>
+      _$this._room = room;
+
+  GRoomChangedData_roomChangedBuilder() {
+    GRoomChangedData_roomChanged._initializeBuilder(this);
+  }
+
+  GRoomChangedData_roomChangedBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _kind = $v.kind;
+      _lastMessageAt = $v.lastMessageAt?.toBuilder();
+      _room = $v.room.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData_roomChanged other) {
+    _$v = other as _$GRoomChangedData_roomChanged;
+  }
+
+  @override
+  void update(void Function(GRoomChangedData_roomChangedBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData_roomChanged build() => _build();
+
+  _$GRoomChangedData_roomChanged _build() {
+    _$GRoomChangedData_roomChanged _$result;
+    try {
+      _$result = _$v ??
+          _$GRoomChangedData_roomChanged._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GRoomChangedData_roomChanged', 'G__typename'),
+            kind: BuiltValueNullFieldError.checkNotNull(
+                kind, r'GRoomChangedData_roomChanged', 'kind'),
+            lastMessageAt: _lastMessageAt?.build(),
+            room: room.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'lastMessageAt';
+        _lastMessageAt?.build();
+        _$failedField = 'room';
+        room.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GRoomChangedData_roomChanged', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room
+    extends GRoomChangedData_roomChanged_room {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final bool isDM;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final _i2.GTime? archivedAt;
+  @override
+  final _i2.GTime lastMessageAt;
+  @override
+  final BuiltList<GRoomChangedData_roomChanged_room_tags> tags;
+  @override
+  final BuiltList<GRoomChangedData_roomChanged_room_participants> participants;
+
+  factory _$GRoomChangedData_roomChanged_room(
+          [void Function(GRoomChangedData_roomChanged_roomBuilder)? updates]) =>
+      (GRoomChangedData_roomChanged_roomBuilder()..update(updates))._build();
+
+  _$GRoomChangedData_roomChanged_room._(
+      {required this.G__typename,
+      required this.id,
+      required this.isDM,
+      required this.createdAt,
+      this.archivedAt,
+      required this.lastMessageAt,
+      required this.tags,
+      required this.participants})
+      : super._();
+  @override
+  GRoomChangedData_roomChanged_room rebuild(
+          void Function(GRoomChangedData_roomChanged_roomBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedData_roomChanged_roomBuilder toBuilder() =>
+      GRoomChangedData_roomChanged_roomBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData_roomChanged_room &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        isDM == other.isDM &&
+        createdAt == other.createdAt &&
+        archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
+        tags == other.tags &&
+        participants == other.participants;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, isDM.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
+    _$hash = $jc(_$hash, tags.hashCode);
+    _$hash = $jc(_$hash, participants.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GRoomChangedData_roomChanged_room')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('isDM', isDM)
+          ..add('createdAt', createdAt)
+          ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
+          ..add('tags', tags)
+          ..add('participants', participants))
+        .toString();
+  }
+}
+
+class GRoomChangedData_roomChanged_roomBuilder
+    implements
+        Builder<GRoomChangedData_roomChanged_room,
+            GRoomChangedData_roomChanged_roomBuilder> {
+  _$GRoomChangedData_roomChanged_room? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  bool? _isDM;
+  bool? get isDM => _$this._isDM;
+  set isDM(bool? isDM) => _$this._isDM = isDM;
+
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  _i2.GTimeBuilder? _archivedAt;
+  _i2.GTimeBuilder get archivedAt => _$this._archivedAt ??= _i2.GTimeBuilder();
+  set archivedAt(_i2.GTimeBuilder? archivedAt) =>
+      _$this._archivedAt = archivedAt;
+
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
+  ListBuilder<GRoomChangedData_roomChanged_room_tags>? _tags;
+  ListBuilder<GRoomChangedData_roomChanged_room_tags> get tags =>
+      _$this._tags ??= ListBuilder<GRoomChangedData_roomChanged_room_tags>();
+  set tags(ListBuilder<GRoomChangedData_roomChanged_room_tags>? tags) =>
+      _$this._tags = tags;
+
+  ListBuilder<GRoomChangedData_roomChanged_room_participants>? _participants;
+  ListBuilder<GRoomChangedData_roomChanged_room_participants>
+      get participants => _$this._participants ??=
+          ListBuilder<GRoomChangedData_roomChanged_room_participants>();
+  set participants(
+          ListBuilder<GRoomChangedData_roomChanged_room_participants>?
+              participants) =>
+      _$this._participants = participants;
+
+  GRoomChangedData_roomChanged_roomBuilder() {
+    GRoomChangedData_roomChanged_room._initializeBuilder(this);
+  }
+
+  GRoomChangedData_roomChanged_roomBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _isDM = $v.isDM;
+      _createdAt = $v.createdAt.toBuilder();
+      _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
+      _tags = $v.tags.toBuilder();
+      _participants = $v.participants.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData_roomChanged_room other) {
+    _$v = other as _$GRoomChangedData_roomChanged_room;
+  }
+
+  @override
+  void update(
+      void Function(GRoomChangedData_roomChanged_roomBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room build() => _build();
+
+  _$GRoomChangedData_roomChanged_room _build() {
+    _$GRoomChangedData_roomChanged_room _$result;
+    try {
+      _$result = _$v ??
+          _$GRoomChangedData_roomChanged_room._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GRoomChangedData_roomChanged_room', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GRoomChangedData_roomChanged_room', 'id'),
+            isDM: BuiltValueNullFieldError.checkNotNull(
+                isDM, r'GRoomChangedData_roomChanged_room', 'isDM'),
+            createdAt: createdAt.build(),
+            archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
+            tags: tags.build(),
+            participants: participants.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'archivedAt';
+        _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
+        _$failedField = 'tags';
+        tags.build();
+        _$failedField = 'participants';
+        participants.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GRoomChangedData_roomChanged_room', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_tags
+    extends GRoomChangedData_roomChanged_room_tags {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String slug;
+  @override
+  final String displayName;
+
+  factory _$GRoomChangedData_roomChanged_room_tags(
+          [void Function(GRoomChangedData_roomChanged_room_tagsBuilder)?
+              updates]) =>
+      (GRoomChangedData_roomChanged_room_tagsBuilder()..update(updates))
+          ._build();
+
+  _$GRoomChangedData_roomChanged_room_tags._(
+      {required this.G__typename,
+      required this.id,
+      required this.slug,
+      required this.displayName})
+      : super._();
+  @override
+  GRoomChangedData_roomChanged_room_tags rebuild(
+          void Function(GRoomChangedData_roomChanged_room_tagsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedData_roomChanged_room_tagsBuilder toBuilder() =>
+      GRoomChangedData_roomChanged_room_tagsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData_roomChanged_room_tags &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        slug == other.slug &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GRoomChangedData_roomChanged_room_tags')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('slug', slug)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GRoomChangedData_roomChanged_room_tagsBuilder
+    implements
+        Builder<GRoomChangedData_roomChanged_room_tags,
+            GRoomChangedData_roomChanged_room_tagsBuilder> {
+  _$GRoomChangedData_roomChanged_room_tags? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GRoomChangedData_roomChanged_room_tagsBuilder() {
+    GRoomChangedData_roomChanged_room_tags._initializeBuilder(this);
+  }
+
+  GRoomChangedData_roomChanged_room_tagsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _slug = $v.slug;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData_roomChanged_room_tags other) {
+    _$v = other as _$GRoomChangedData_roomChanged_room_tags;
+  }
+
+  @override
+  void update(
+      void Function(GRoomChangedData_roomChanged_room_tagsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_tags build() => _build();
+
+  _$GRoomChangedData_roomChanged_room_tags _build() {
+    final _$result = _$v ??
+        _$GRoomChangedData_roomChanged_room_tags._(
           G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
-              r'GMessageAddedData_messageAdded_replyTo', 'G__typename'),
+              r'GRoomChangedData_roomChanged_room_tags', 'G__typename'),
           id: BuiltValueNullFieldError.checkNotNull(
-              id, r'GMessageAddedData_messageAdded_replyTo', 'id'),
-          body: BuiltValueNullFieldError.checkNotNull(
-              body, r'GMessageAddedData_messageAdded_replyTo', 'body'),
+              id, r'GRoomChangedData_roomChanged_room_tags', 'id'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GRoomChangedData_roomChanged_room_tags', 'slug'),
+          displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+              r'GRoomChangedData_roomChanged_room_tags', 'displayName'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_participants
+    extends GRoomChangedData_roomChanged_room_participants {
+  @override
+  final String G__typename;
+  @override
+  final GRoomChangedData_roomChanged_room_participants_principal principal;
+
+  factory _$GRoomChangedData_roomChanged_room_participants(
+          [void Function(GRoomChangedData_roomChanged_room_participantsBuilder)?
+              updates]) =>
+      (GRoomChangedData_roomChanged_room_participantsBuilder()..update(updates))
+          ._build();
+
+  _$GRoomChangedData_roomChanged_room_participants._(
+      {required this.G__typename, required this.principal})
+      : super._();
+  @override
+  GRoomChangedData_roomChanged_room_participants rebuild(
+          void Function(GRoomChangedData_roomChanged_room_participantsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedData_roomChanged_room_participantsBuilder toBuilder() =>
+      GRoomChangedData_roomChanged_room_participantsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData_roomChanged_room_participants &&
+        G__typename == other.G__typename &&
+        principal == other.principal;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, principal.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GRoomChangedData_roomChanged_room_participants')
+          ..add('G__typename', G__typename)
+          ..add('principal', principal))
+        .toString();
+  }
+}
+
+class GRoomChangedData_roomChanged_room_participantsBuilder
+    implements
+        Builder<GRoomChangedData_roomChanged_room_participants,
+            GRoomChangedData_roomChanged_room_participantsBuilder> {
+  _$GRoomChangedData_roomChanged_room_participants? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GRoomChangedData_roomChanged_room_participants_principalBuilder? _principal;
+  GRoomChangedData_roomChanged_room_participants_principalBuilder
+      get principal => _$this._principal ??=
+          GRoomChangedData_roomChanged_room_participants_principalBuilder();
+  set principal(
+          GRoomChangedData_roomChanged_room_participants_principalBuilder?
+              principal) =>
+      _$this._principal = principal;
+
+  GRoomChangedData_roomChanged_room_participantsBuilder() {
+    GRoomChangedData_roomChanged_room_participants._initializeBuilder(this);
+  }
+
+  GRoomChangedData_roomChanged_room_participantsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _principal = $v.principal.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData_roomChanged_room_participants other) {
+    _$v = other as _$GRoomChangedData_roomChanged_room_participants;
+  }
+
+  @override
+  void update(
+      void Function(GRoomChangedData_roomChanged_room_participantsBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_participants build() => _build();
+
+  _$GRoomChangedData_roomChanged_room_participants _build() {
+    _$GRoomChangedData_roomChanged_room_participants _$result;
+    try {
+      _$result = _$v ??
+          _$GRoomChangedData_roomChanged_room_participants._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GRoomChangedData_roomChanged_room_participants',
+                'G__typename'),
+            principal: principal.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'principal';
+        principal.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GRoomChangedData_roomChanged_room_participants',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GRoomChangedData_roomChanged_room_participants_principal
+    extends GRoomChangedData_roomChanged_room_participants_principal {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+
+  factory _$GRoomChangedData_roomChanged_room_participants_principal(
+          [void Function(
+                  GRoomChangedData_roomChanged_room_participants_principalBuilder)?
+              updates]) =>
+      (GRoomChangedData_roomChanged_room_participants_principalBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GRoomChangedData_roomChanged_room_participants_principal._(
+      {required this.G__typename, required this.id, required this.displayName})
+      : super._();
+  @override
+  GRoomChangedData_roomChanged_room_participants_principal rebuild(
+          void Function(
+                  GRoomChangedData_roomChanged_room_participants_principalBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRoomChangedData_roomChanged_room_participants_principalBuilder toBuilder() =>
+      GRoomChangedData_roomChanged_room_participants_principalBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRoomChangedData_roomChanged_room_participants_principal &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GRoomChangedData_roomChanged_room_participants_principal')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName))
+        .toString();
+  }
+}
+
+class GRoomChangedData_roomChanged_room_participants_principalBuilder
+    implements
+        Builder<GRoomChangedData_roomChanged_room_participants_principal,
+            GRoomChangedData_roomChanged_room_participants_principalBuilder> {
+  _$GRoomChangedData_roomChanged_room_participants_principal? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GRoomChangedData_roomChanged_room_participants_principalBuilder() {
+    GRoomChangedData_roomChanged_room_participants_principal._initializeBuilder(
+        this);
+  }
+
+  GRoomChangedData_roomChanged_room_participants_principalBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRoomChangedData_roomChanged_room_participants_principal other) {
+    _$v = other as _$GRoomChangedData_roomChanged_room_participants_principal;
+  }
+
+  @override
+  void update(
+      void Function(
+              GRoomChangedData_roomChanged_room_participants_principalBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRoomChangedData_roomChanged_room_participants_principal build() => _build();
+
+  _$GRoomChangedData_roomChanged_room_participants_principal _build() {
+    final _$result = _$v ??
+        _$GRoomChangedData_roomChanged_room_participants_principal._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(
+              G__typename,
+              r'GRoomChangedData_roomChanged_room_participants_principal',
+              'G__typename'),
+          id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'GRoomChangedData_roomChanged_room_participants_principal',
+              'id'),
+          displayName: BuiltValueNullFieldError.checkNotNull(
+              displayName,
+              r'GRoomChangedData_roomChanged_room_participants_principal',
+              'displayName'),
         );
     replace(_$result);
     return _$result;
@@ -8558,6 +17092,8 @@ class _$GMessageSummaryData extends GMessageSummaryData {
   final _i2.GTime createdAt;
   @override
   final _i2.GTime? editedAt;
+  @override
+  final _i2.GTime? deletedAt;
   @override
   final GMessageSummaryData_author author;
   @override
@@ -8577,6 +17113,7 @@ class _$GMessageSummaryData extends GMessageSummaryData {
       required this.body,
       required this.createdAt,
       this.editedAt,
+      this.deletedAt,
       required this.author,
       required this.mentions,
       required this.referencedTags,
@@ -8600,6 +17137,7 @@ class _$GMessageSummaryData extends GMessageSummaryData {
         body == other.body &&
         createdAt == other.createdAt &&
         editedAt == other.editedAt &&
+        deletedAt == other.deletedAt &&
         author == other.author &&
         mentions == other.mentions &&
         referencedTags == other.referencedTags &&
@@ -8614,6 +17152,7 @@ class _$GMessageSummaryData extends GMessageSummaryData {
     _$hash = $jc(_$hash, body.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, editedAt.hashCode);
+    _$hash = $jc(_$hash, deletedAt.hashCode);
     _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jc(_$hash, mentions.hashCode);
     _$hash = $jc(_$hash, referencedTags.hashCode);
@@ -8630,6 +17169,7 @@ class _$GMessageSummaryData extends GMessageSummaryData {
           ..add('body', body)
           ..add('createdAt', createdAt)
           ..add('editedAt', editedAt)
+          ..add('deletedAt', deletedAt)
           ..add('author', author)
           ..add('mentions', mentions)
           ..add('referencedTags', referencedTags)
@@ -8661,6 +17201,10 @@ class GMessageSummaryDataBuilder
   _i2.GTimeBuilder? _editedAt;
   _i2.GTimeBuilder get editedAt => _$this._editedAt ??= _i2.GTimeBuilder();
   set editedAt(_i2.GTimeBuilder? editedAt) => _$this._editedAt = editedAt;
+
+  _i2.GTimeBuilder? _deletedAt;
+  _i2.GTimeBuilder get deletedAt => _$this._deletedAt ??= _i2.GTimeBuilder();
+  set deletedAt(_i2.GTimeBuilder? deletedAt) => _$this._deletedAt = deletedAt;
 
   GMessageSummaryData_authorBuilder? _author;
   GMessageSummaryData_authorBuilder get author =>
@@ -8700,6 +17244,7 @@ class GMessageSummaryDataBuilder
       _body = $v.body;
       _createdAt = $v.createdAt.toBuilder();
       _editedAt = $v.editedAt?.toBuilder();
+      _deletedAt = $v.deletedAt?.toBuilder();
       _author = $v.author.toBuilder();
       _mentions = $v.mentions.toBuilder();
       _referencedTags = $v.referencedTags.toBuilder();
@@ -8735,6 +17280,7 @@ class GMessageSummaryDataBuilder
                 body, r'GMessageSummaryData', 'body'),
             createdAt: createdAt.build(),
             editedAt: _editedAt?.build(),
+            deletedAt: _deletedAt?.build(),
             author: author.build(),
             mentions: mentions.build(),
             referencedTags: referencedTags.build(),
@@ -8747,6 +17293,8 @@ class GMessageSummaryDataBuilder
         createdAt.build();
         _$failedField = 'editedAt';
         _editedAt?.build();
+        _$failedField = 'deletedAt';
+        _deletedAt?.build();
         _$failedField = 'author';
         author.build();
         _$failedField = 'mentions';
@@ -9437,13 +17985,21 @@ class _$GMessageSummaryData_replyTo extends GMessageSummaryData_replyTo {
   final String id;
   @override
   final String body;
+  @override
+  final _i2.GTime createdAt;
+  @override
+  final GMessageSummaryData_replyTo_author author;
 
   factory _$GMessageSummaryData_replyTo(
           [void Function(GMessageSummaryData_replyToBuilder)? updates]) =>
       (GMessageSummaryData_replyToBuilder()..update(updates))._build();
 
   _$GMessageSummaryData_replyTo._(
-      {required this.G__typename, required this.id, required this.body})
+      {required this.G__typename,
+      required this.id,
+      required this.body,
+      required this.createdAt,
+      required this.author})
       : super._();
   @override
   GMessageSummaryData_replyTo rebuild(
@@ -9460,7 +18016,9 @@ class _$GMessageSummaryData_replyTo extends GMessageSummaryData_replyTo {
     return other is GMessageSummaryData_replyTo &&
         G__typename == other.G__typename &&
         id == other.id &&
-        body == other.body;
+        body == other.body &&
+        createdAt == other.createdAt &&
+        author == other.author;
   }
 
   @override
@@ -9469,6 +18027,8 @@ class _$GMessageSummaryData_replyTo extends GMessageSummaryData_replyTo {
     _$hash = $jc(_$hash, G__typename.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, body.hashCode);
+    _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, author.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -9478,7 +18038,9 @@ class _$GMessageSummaryData_replyTo extends GMessageSummaryData_replyTo {
     return (newBuiltValueToStringHelper(r'GMessageSummaryData_replyTo')
           ..add('G__typename', G__typename)
           ..add('id', id)
-          ..add('body', body))
+          ..add('body', body)
+          ..add('createdAt', createdAt)
+          ..add('author', author))
         .toString();
   }
 }
@@ -9501,6 +18063,16 @@ class GMessageSummaryData_replyToBuilder
   String? get body => _$this._body;
   set body(String? body) => _$this._body = body;
 
+  _i2.GTimeBuilder? _createdAt;
+  _i2.GTimeBuilder get createdAt => _$this._createdAt ??= _i2.GTimeBuilder();
+  set createdAt(_i2.GTimeBuilder? createdAt) => _$this._createdAt = createdAt;
+
+  GMessageSummaryData_replyTo_authorBuilder? _author;
+  GMessageSummaryData_replyTo_authorBuilder get author =>
+      _$this._author ??= GMessageSummaryData_replyTo_authorBuilder();
+  set author(GMessageSummaryData_replyTo_authorBuilder? author) =>
+      _$this._author = author;
+
   GMessageSummaryData_replyToBuilder() {
     GMessageSummaryData_replyTo._initializeBuilder(this);
   }
@@ -9511,6 +18083,8 @@ class GMessageSummaryData_replyToBuilder
       _G__typename = $v.G__typename;
       _id = $v.id;
       _body = $v.body;
+      _createdAt = $v.createdAt.toBuilder();
+      _author = $v.author.toBuilder();
       _$v = null;
     }
     return this;
@@ -9530,14 +18104,298 @@ class GMessageSummaryData_replyToBuilder
   GMessageSummaryData_replyTo build() => _build();
 
   _$GMessageSummaryData_replyTo _build() {
+    _$GMessageSummaryData_replyTo _$result;
+    try {
+      _$result = _$v ??
+          _$GMessageSummaryData_replyTo._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GMessageSummaryData_replyTo', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GMessageSummaryData_replyTo', 'id'),
+            body: BuiltValueNullFieldError.checkNotNull(
+                body, r'GMessageSummaryData_replyTo', 'body'),
+            createdAt: createdAt.build(),
+            author: author.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'createdAt';
+        createdAt.build();
+        _$failedField = 'author';
+        author.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMessageSummaryData_replyTo', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMessageSummaryData_replyTo_author
+    extends GMessageSummaryData_replyTo_author {
+  @override
+  final String G__typename;
+  @override
+  final String id;
+  @override
+  final String displayName;
+  @override
+  final GMessageSummaryData_replyTo_author_homeTag? homeTag;
+
+  factory _$GMessageSummaryData_replyTo_author(
+          [void Function(GMessageSummaryData_replyTo_authorBuilder)?
+              updates]) =>
+      (GMessageSummaryData_replyTo_authorBuilder()..update(updates))._build();
+
+  _$GMessageSummaryData_replyTo_author._(
+      {required this.G__typename,
+      required this.id,
+      required this.displayName,
+      this.homeTag})
+      : super._();
+  @override
+  GMessageSummaryData_replyTo_author rebuild(
+          void Function(GMessageSummaryData_replyTo_authorBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMessageSummaryData_replyTo_authorBuilder toBuilder() =>
+      GMessageSummaryData_replyTo_authorBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMessageSummaryData_replyTo_author &&
+        G__typename == other.G__typename &&
+        id == other.id &&
+        displayName == other.displayName &&
+        homeTag == other.homeTag;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, displayName.hashCode);
+    _$hash = $jc(_$hash, homeTag.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GMessageSummaryData_replyTo_author')
+          ..add('G__typename', G__typename)
+          ..add('id', id)
+          ..add('displayName', displayName)
+          ..add('homeTag', homeTag))
+        .toString();
+  }
+}
+
+class GMessageSummaryData_replyTo_authorBuilder
+    implements
+        Builder<GMessageSummaryData_replyTo_author,
+            GMessageSummaryData_replyTo_authorBuilder> {
+  _$GMessageSummaryData_replyTo_author? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _id;
+  String? get id => _$this._id;
+  set id(String? id) => _$this._id = id;
+
+  String? _displayName;
+  String? get displayName => _$this._displayName;
+  set displayName(String? displayName) => _$this._displayName = displayName;
+
+  GMessageSummaryData_replyTo_author_homeTagBuilder? _homeTag;
+  GMessageSummaryData_replyTo_author_homeTagBuilder get homeTag =>
+      _$this._homeTag ??= GMessageSummaryData_replyTo_author_homeTagBuilder();
+  set homeTag(GMessageSummaryData_replyTo_author_homeTagBuilder? homeTag) =>
+      _$this._homeTag = homeTag;
+
+  GMessageSummaryData_replyTo_authorBuilder() {
+    GMessageSummaryData_replyTo_author._initializeBuilder(this);
+  }
+
+  GMessageSummaryData_replyTo_authorBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _id = $v.id;
+      _displayName = $v.displayName;
+      _homeTag = $v.homeTag?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMessageSummaryData_replyTo_author other) {
+    _$v = other as _$GMessageSummaryData_replyTo_author;
+  }
+
+  @override
+  void update(
+      void Function(GMessageSummaryData_replyTo_authorBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMessageSummaryData_replyTo_author build() => _build();
+
+  _$GMessageSummaryData_replyTo_author _build() {
+    _$GMessageSummaryData_replyTo_author _$result;
+    try {
+      _$result = _$v ??
+          _$GMessageSummaryData_replyTo_author._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GMessageSummaryData_replyTo_author', 'G__typename'),
+            id: BuiltValueNullFieldError.checkNotNull(
+                id, r'GMessageSummaryData_replyTo_author', 'id'),
+            displayName: BuiltValueNullFieldError.checkNotNull(displayName,
+                r'GMessageSummaryData_replyTo_author', 'displayName'),
+            homeTag: _homeTag?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'homeTag';
+        _homeTag?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GMessageSummaryData_replyTo_author', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GMessageSummaryData_replyTo_author_homeTag
+    extends GMessageSummaryData_replyTo_author_homeTag {
+  @override
+  final String G__typename;
+  @override
+  final String slug;
+  @override
+  final String path;
+
+  factory _$GMessageSummaryData_replyTo_author_homeTag(
+          [void Function(GMessageSummaryData_replyTo_author_homeTagBuilder)?
+              updates]) =>
+      (GMessageSummaryData_replyTo_author_homeTagBuilder()..update(updates))
+          ._build();
+
+  _$GMessageSummaryData_replyTo_author_homeTag._(
+      {required this.G__typename, required this.slug, required this.path})
+      : super._();
+  @override
+  GMessageSummaryData_replyTo_author_homeTag rebuild(
+          void Function(GMessageSummaryData_replyTo_author_homeTagBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GMessageSummaryData_replyTo_author_homeTagBuilder toBuilder() =>
+      GMessageSummaryData_replyTo_author_homeTagBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GMessageSummaryData_replyTo_author_homeTag &&
+        G__typename == other.G__typename &&
+        slug == other.slug &&
+        path == other.path;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, path.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GMessageSummaryData_replyTo_author_homeTag')
+          ..add('G__typename', G__typename)
+          ..add('slug', slug)
+          ..add('path', path))
+        .toString();
+  }
+}
+
+class GMessageSummaryData_replyTo_author_homeTagBuilder
+    implements
+        Builder<GMessageSummaryData_replyTo_author_homeTag,
+            GMessageSummaryData_replyTo_author_homeTagBuilder> {
+  _$GMessageSummaryData_replyTo_author_homeTag? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _path;
+  String? get path => _$this._path;
+  set path(String? path) => _$this._path = path;
+
+  GMessageSummaryData_replyTo_author_homeTagBuilder() {
+    GMessageSummaryData_replyTo_author_homeTag._initializeBuilder(this);
+  }
+
+  GMessageSummaryData_replyTo_author_homeTagBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _slug = $v.slug;
+      _path = $v.path;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GMessageSummaryData_replyTo_author_homeTag other) {
+    _$v = other as _$GMessageSummaryData_replyTo_author_homeTag;
+  }
+
+  @override
+  void update(
+      void Function(GMessageSummaryData_replyTo_author_homeTagBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GMessageSummaryData_replyTo_author_homeTag build() => _build();
+
+  _$GMessageSummaryData_replyTo_author_homeTag _build() {
     final _$result = _$v ??
-        _$GMessageSummaryData_replyTo._(
-          G__typename: BuiltValueNullFieldError.checkNotNull(
-              G__typename, r'GMessageSummaryData_replyTo', 'G__typename'),
-          id: BuiltValueNullFieldError.checkNotNull(
-              id, r'GMessageSummaryData_replyTo', 'id'),
-          body: BuiltValueNullFieldError.checkNotNull(
-              body, r'GMessageSummaryData_replyTo', 'body'),
+        _$GMessageSummaryData_replyTo_author_homeTag._(
+          G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+              r'GMessageSummaryData_replyTo_author_homeTag', 'G__typename'),
+          slug: BuiltValueNullFieldError.checkNotNull(
+              slug, r'GMessageSummaryData_replyTo_author_homeTag', 'slug'),
+          path: BuiltValueNullFieldError.checkNotNull(
+              path, r'GMessageSummaryData_replyTo_author_homeTag', 'path'),
         );
     replace(_$result);
     return _$result;
@@ -9556,6 +18414,8 @@ class _$GChatRoomSummaryData extends GChatRoomSummaryData {
   @override
   final _i2.GTime? archivedAt;
   @override
+  final _i2.GTime lastMessageAt;
+  @override
   final BuiltList<GChatRoomSummaryData_tags> tags;
   @override
   final BuiltList<GChatRoomSummaryData_participants> participants;
@@ -9570,6 +18430,7 @@ class _$GChatRoomSummaryData extends GChatRoomSummaryData {
       required this.isDM,
       required this.createdAt,
       this.archivedAt,
+      required this.lastMessageAt,
       required this.tags,
       required this.participants})
       : super._();
@@ -9591,6 +18452,7 @@ class _$GChatRoomSummaryData extends GChatRoomSummaryData {
         isDM == other.isDM &&
         createdAt == other.createdAt &&
         archivedAt == other.archivedAt &&
+        lastMessageAt == other.lastMessageAt &&
         tags == other.tags &&
         participants == other.participants;
   }
@@ -9603,6 +18465,7 @@ class _$GChatRoomSummaryData extends GChatRoomSummaryData {
     _$hash = $jc(_$hash, isDM.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, archivedAt.hashCode);
+    _$hash = $jc(_$hash, lastMessageAt.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
     _$hash = $jc(_$hash, participants.hashCode);
     _$hash = $jf(_$hash);
@@ -9617,6 +18480,7 @@ class _$GChatRoomSummaryData extends GChatRoomSummaryData {
           ..add('isDM', isDM)
           ..add('createdAt', createdAt)
           ..add('archivedAt', archivedAt)
+          ..add('lastMessageAt', lastMessageAt)
           ..add('tags', tags)
           ..add('participants', participants))
         .toString();
@@ -9648,6 +18512,12 @@ class GChatRoomSummaryDataBuilder
   set archivedAt(_i2.GTimeBuilder? archivedAt) =>
       _$this._archivedAt = archivedAt;
 
+  _i2.GTimeBuilder? _lastMessageAt;
+  _i2.GTimeBuilder get lastMessageAt =>
+      _$this._lastMessageAt ??= _i2.GTimeBuilder();
+  set lastMessageAt(_i2.GTimeBuilder? lastMessageAt) =>
+      _$this._lastMessageAt = lastMessageAt;
+
   ListBuilder<GChatRoomSummaryData_tags>? _tags;
   ListBuilder<GChatRoomSummaryData_tags> get tags =>
       _$this._tags ??= ListBuilder<GChatRoomSummaryData_tags>();
@@ -9672,6 +18542,7 @@ class GChatRoomSummaryDataBuilder
       _isDM = $v.isDM;
       _createdAt = $v.createdAt.toBuilder();
       _archivedAt = $v.archivedAt?.toBuilder();
+      _lastMessageAt = $v.lastMessageAt.toBuilder();
       _tags = $v.tags.toBuilder();
       _participants = $v.participants.toBuilder();
       _$v = null;
@@ -9705,6 +18576,7 @@ class GChatRoomSummaryDataBuilder
                 isDM, r'GChatRoomSummaryData', 'isDM'),
             createdAt: createdAt.build(),
             archivedAt: _archivedAt?.build(),
+            lastMessageAt: lastMessageAt.build(),
             tags: tags.build(),
             participants: participants.build(),
           );
@@ -9715,6 +18587,8 @@ class GChatRoomSummaryDataBuilder
         createdAt.build();
         _$failedField = 'archivedAt';
         _archivedAt?.build();
+        _$failedField = 'lastMessageAt';
+        lastMessageAt.build();
         _$failedField = 'tags';
         tags.build();
         _$failedField = 'participants';

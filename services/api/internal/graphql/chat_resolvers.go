@@ -74,13 +74,14 @@ func (r *Resolver) loadChatRoom(ctx context.Context, id int64) (*model.ChatRoom,
 		participants = append(participants, mp)
 	}
 	return &model.ChatRoom{
-		ID:           ids.FormatID(room.ID),
-		GlobalURI:    ids.URI(ids.KindRoom, room.ID),
-		IsDm:         room.IsDM,
-		Tags:         tags,
-		Participants: participants,
-		CreatedAt:    room.CreatedAt,
-		ArchivedAt:   room.ArchivedAt,
+		ID:            ids.FormatID(room.ID),
+		GlobalURI:     ids.URI(ids.KindRoom, room.ID),
+		IsDm:          room.IsDM,
+		Tags:          tags,
+		Participants:  participants,
+		CreatedAt:     room.CreatedAt,
+		ArchivedAt:    room.ArchivedAt,
+		LastMessageAt: room.LastMessageAt,
 	}, nil
 }
 

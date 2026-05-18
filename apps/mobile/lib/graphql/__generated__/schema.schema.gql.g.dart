@@ -350,6 +350,38 @@ final BuiltSet<GPostSort> _$gPostSortValues =
   _$gPostSortACTIVE,
 ]);
 
+const GChatRoomChangeKind _$gChatRoomChangeKindROOM_CREATED =
+    const GChatRoomChangeKind._('ROOM_CREATED');
+const GChatRoomChangeKind _$gChatRoomChangeKindMESSAGE_ADDED =
+    const GChatRoomChangeKind._('MESSAGE_ADDED');
+const GChatRoomChangeKind _$gChatRoomChangeKindPARTICIPANT_CHANGED =
+    const GChatRoomChangeKind._('PARTICIPANT_CHANGED');
+const GChatRoomChangeKind _$gChatRoomChangeKindARCHIVED =
+    const GChatRoomChangeKind._('ARCHIVED');
+
+GChatRoomChangeKind _$gChatRoomChangeKindValueOf(String name) {
+  switch (name) {
+    case 'ROOM_CREATED':
+      return _$gChatRoomChangeKindROOM_CREATED;
+    case 'MESSAGE_ADDED':
+      return _$gChatRoomChangeKindMESSAGE_ADDED;
+    case 'PARTICIPANT_CHANGED':
+      return _$gChatRoomChangeKindPARTICIPANT_CHANGED;
+    case 'ARCHIVED':
+      return _$gChatRoomChangeKindARCHIVED;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<GChatRoomChangeKind> _$gChatRoomChangeKindValues =
+    BuiltSet<GChatRoomChangeKind>(const <GChatRoomChangeKind>[
+  _$gChatRoomChangeKindROOM_CREATED,
+  _$gChatRoomChangeKindMESSAGE_ADDED,
+  _$gChatRoomChangeKindPARTICIPANT_CHANGED,
+  _$gChatRoomChangeKindARCHIVED,
+]);
+
 Serializer<GTagRootKind> _$gTagRootKindSerializer = _$GTagRootKindSerializer();
 Serializer<GPermissionBundle> _$gPermissionBundleSerializer =
     _$GPermissionBundleSerializer();
@@ -399,8 +431,12 @@ Serializer<GEditPostInput> _$gEditPostInputSerializer =
     _$GEditPostInputSerializer();
 Serializer<GCreateCommentInput> _$gCreateCommentInputSerializer =
     _$GCreateCommentInputSerializer();
+Serializer<GChatRoomChangeKind> _$gChatRoomChangeKindSerializer =
+    _$GChatRoomChangeKindSerializer();
 Serializer<GCreateChatRoomInput> _$gCreateChatRoomInputSerializer =
     _$GCreateChatRoomInputSerializer();
+Serializer<GCreateDMInput> _$gCreateDMInputSerializer =
+    _$GCreateDMInputSerializer();
 Serializer<GSendMessageInput> _$gSendMessageInputSerializer =
     _$GSendMessageInputSerializer();
 Serializer<GTaskTagInput> _$gTaskTagInputSerializer =
@@ -1474,6 +1510,24 @@ class _$GCreateCommentInputSerializer
   }
 }
 
+class _$GChatRoomChangeKindSerializer
+    implements PrimitiveSerializer<GChatRoomChangeKind> {
+  @override
+  final Iterable<Type> types = const <Type>[GChatRoomChangeKind];
+  @override
+  final String wireName = 'GChatRoomChangeKind';
+
+  @override
+  Object serialize(Serializers serializers, GChatRoomChangeKind object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.name;
+
+  @override
+  GChatRoomChangeKind deserialize(Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      GChatRoomChangeKind.valueOf(serialized as String);
+}
+
 class _$GCreateChatRoomInputSerializer
     implements StructuredSerializer<GCreateChatRoomInput> {
   @override
@@ -1527,6 +1581,51 @@ class _$GCreateChatRoomInputSerializer
                       BuiltList, const [const FullType(String)]))!
               as BuiltList<Object?>);
           break;
+        case 'participantIds':
+          result.participantIds.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      BuiltList, const [const FullType(String)]))!
+              as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GCreateDMInputSerializer
+    implements StructuredSerializer<GCreateDMInput> {
+  @override
+  final Iterable<Type> types = const [GCreateDMInput, _$GCreateDMInput];
+  @override
+  final String wireName = 'GCreateDMInput';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GCreateDMInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'participantIds',
+      serializers.serialize(object.participantIds,
+          specifiedType:
+              const FullType(BuiltList, const [const FullType(String)])),
+    ];
+
+    return result;
+  }
+
+  @override
+  GCreateDMInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GCreateDMInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
         case 'participantIds':
           result.participantIds.replace(serializers.deserialize(value,
                   specifiedType: const FullType(
@@ -3624,6 +3723,100 @@ class GCreateChatRoomInputBuilder
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'GCreateChatRoomInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GCreateDMInput extends GCreateDMInput {
+  @override
+  final BuiltList<String> participantIds;
+
+  factory _$GCreateDMInput([void Function(GCreateDMInputBuilder)? updates]) =>
+      (GCreateDMInputBuilder()..update(updates))._build();
+
+  _$GCreateDMInput._({required this.participantIds}) : super._();
+  @override
+  GCreateDMInput rebuild(void Function(GCreateDMInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GCreateDMInputBuilder toBuilder() => GCreateDMInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GCreateDMInput && participantIds == other.participantIds;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, participantIds.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GCreateDMInput')
+          ..add('participantIds', participantIds))
+        .toString();
+  }
+}
+
+class GCreateDMInputBuilder
+    implements Builder<GCreateDMInput, GCreateDMInputBuilder> {
+  _$GCreateDMInput? _$v;
+
+  ListBuilder<String>? _participantIds;
+  ListBuilder<String> get participantIds =>
+      _$this._participantIds ??= ListBuilder<String>();
+  set participantIds(ListBuilder<String>? participantIds) =>
+      _$this._participantIds = participantIds;
+
+  GCreateDMInputBuilder();
+
+  GCreateDMInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _participantIds = $v.participantIds.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GCreateDMInput other) {
+    _$v = other as _$GCreateDMInput;
+  }
+
+  @override
+  void update(void Function(GCreateDMInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GCreateDMInput build() => _build();
+
+  _$GCreateDMInput _build() {
+    _$GCreateDMInput _$result;
+    try {
+      _$result = _$v ??
+          _$GCreateDMInput._(
+            participantIds: participantIds.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'participantIds';
+        participantIds.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GCreateDMInput', _$failedField, e.toString());
       }
       rethrow;
     }
