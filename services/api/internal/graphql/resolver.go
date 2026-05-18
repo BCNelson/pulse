@@ -10,6 +10,7 @@ import (
 	"github.com/bcnelson/pulse/services/api/internal/comment"
 	"github.com/bcnelson/pulse/services/api/internal/impersonation"
 	"github.com/bcnelson/pulse/services/api/internal/notification"
+	"github.com/bcnelson/pulse/services/api/internal/notifprefs"
 	"github.com/bcnelson/pulse/services/api/internal/perm"
 	"github.com/bcnelson/pulse/services/api/internal/post"
 	"github.com/bcnelson/pulse/services/api/internal/push"
@@ -36,6 +37,7 @@ type Resolver struct {
 	Chat          *chat.Service
 	Tasks         *task.Service
 	Notifications *notification.Service
+	NotifPrefs    *notifprefs.Service
 	Impersonation *impersonation.Service
 	Push          *push.Service
 	Attachments   *attachment.Service

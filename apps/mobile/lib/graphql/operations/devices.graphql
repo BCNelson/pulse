@@ -1,0 +1,42 @@
+fragment ReasonPushFilterFields on ReasonPushFilter {
+  assignment
+  mention
+  watcher
+  tagSubscription
+  dm
+}
+
+fragment DeviceFields on Device {
+  id
+  displayName
+  platform
+  registeredAt
+  lastSeenAt
+  pushEnabled
+  pushFilter {
+    ...ReasonPushFilterFields
+  }
+  isCurrentDevice
+}
+
+query MyDevices {
+  myDevices {
+    ...DeviceFields
+  }
+}
+
+mutation RenameDevice($deviceId: ID!, $displayName: String!) {
+  renameDevice(deviceId: $deviceId, displayName: $displayName) {
+    ...DeviceFields
+  }
+}
+
+mutation SetDevicePushPrefs($input: SetDevicePushPrefsInput!) {
+  setDevicePushPrefs(input: $input) {
+    ...DeviceFields
+  }
+}
+
+mutation UnregisterDevice($deviceId: ID!) {
+  unregisterDevice(deviceId: $deviceId)
+}

@@ -37,6 +37,7 @@ import (
 	pulseloaders "github.com/bcnelson/pulse/services/api/internal/graphql/loaders"
 	pulseimpersonation "github.com/bcnelson/pulse/services/api/internal/impersonation"
 	pulsenotification "github.com/bcnelson/pulse/services/api/internal/notification"
+	pulsenotifprefs "github.com/bcnelson/pulse/services/api/internal/notifprefs"
 	pulseobs "github.com/bcnelson/pulse/services/api/internal/observability"
 	pulseoutbox "github.com/bcnelson/pulse/services/api/internal/outbox"
 	pulseperm "github.com/bcnelson/pulse/services/api/internal/perm"
@@ -99,12 +100,13 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 		Provider: buildPushProvider(ctx, logger.With("component", "push")),
 		Logger:   logger.With("component", "push"),
 	}
-	notifSvc := &pulsenotification.Service{DB: pool, Push: pushSvc}
+	notifPrefsSvc := &pulsenotifprefs.Service{DB: pool}
+	notifSvc := &pulsenotification.Service{DB: pool, Push: pushSvc, Prefs: notifPrefsSvc}
 	retentionSvc := &pulseretention.Service{DB: pool, Logger: logger.With("component", "retention")}
 
 	if runAPI {
 		go func() {
-			errs <- runAPIServer(ctx, cfg, logger.With("component", "api"), pool, notifSvc, pushSvc)
+			errs <- runAPIServer(ctx, cfg, logger.With("component", "api"), pool, notifSvc, notifPrefsSvc, pushSvc)
 		}()
 	}
 	if runWorker {
@@ -159,7 +161,7 @@ func run(ctx context.Context, mode string, cfg appConfig, logger *slog.Logger, p
 	}
 }
 
-func runAPIServer(ctx context.Context, cfg appConfig, logger *slog.Logger, pool *pgxpool.Pool, notifSvc *pulsenotification.Service, pushSvc *pulsepush.Service) error {
+func runAPIServer(ctx context.Context, cfg appConfig, logger *slog.Logger, pool *pgxpool.Pool, notifSvc *pulsenotification.Service, notifPrefsSvc *pulsenotifprefs.Service, pushSvc *pulsepush.Service) error {
 	authSvc := &pulseauth.Service{DB: pool}
 	postSvc := &pulsepost.Service{DB: pool}
 	permSvc := &pulseperm.Service{DB: pool}
@@ -194,6 +196,7 @@ func runAPIServer(ctx context.Context, cfg appConfig, logger *slog.Logger, pool 
 		Chat:          &pulsechat.Service{DB: pool, Posts: postSvc},
 		Tasks:         &pulsetask.Service{DB: pool},
 		Notifications: notifSvc,
+		NotifPrefs:    notifPrefsSvc,
 		Impersonation: &pulseimpersonation.Service{DB: pool, Perm: permSvc, Audit: auditSvc},
 		Push:          pushSvc,
 		Attachments:   attachmentSvc,

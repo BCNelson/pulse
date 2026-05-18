@@ -355,25 +355,20 @@ func (r *Resolver) loadFeedSettings(ctx context.Context, principal, tagID int64)
 func (r *Resolver) loadSubscription(ctx context.Context, principal, tagID int64) (*model.TagSubscription, error) {
 	var cascade bool
 	var urgency string
-	var reasonFilter []string
 	err := r.DB.QueryRow(ctx, `
-        SELECT cascade, urgency, reason_filter
+        SELECT cascade, urgency
         FROM subscriptions
         WHERE principal_id = $1 AND tag_id = $2
-    `, principal, tagID).Scan(&cascade, &urgency, &reasonFilter)
+    `, principal, tagID).Scan(&cascade, &urgency)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, fmt.Errorf("load subscription: %w", err)
 	}
-	if reasonFilter == nil {
-		reasonFilter = []string{}
-	}
 	return &model.TagSubscription{
-		Cascade:      cascade,
-		Urgency:      mapUrgencyDBToGQL(urgency),
-		ReasonFilter: reasonFilter,
+		Cascade: cascade,
+		Urgency: mapUrgencyDBToGQL(urgency),
 	}, nil
 }
 
@@ -484,8 +479,6 @@ func mapUrgencyDBToGQL(u string) model.SubscriptionUrgency {
 		return model.SubscriptionUrgencyHigh
 	case "low":
 		return model.SubscriptionUrgencyLow
-	case "mute":
-		return model.SubscriptionUrgencyMute
 	}
 	return model.SubscriptionUrgencyNormal
 }
@@ -496,8 +489,6 @@ func mapUrgencyGQLToDB(u model.SubscriptionUrgency) string {
 		return "high"
 	case model.SubscriptionUrgencyLow:
 		return "low"
-	case model.SubscriptionUrgencyMute:
-		return "mute"
 	}
 	return "normal"
 }

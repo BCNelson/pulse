@@ -9,6 +9,9 @@ import '../features/feed/feed_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/onboarding/server_url_screen.dart';
 import '../features/settings/cache_settings_screen.dart';
+import '../features/settings/devices_screen.dart';
+import '../features/settings/notification_preferences_screen.dart';
+import '../features/settings/tag_notification_overrides_screen.dart';
 import '../features/settings/theme_picker_screen.dart';
 import '../features/shell/scaffold_with_nav_bar.dart';
 import '../features/shell/three_pane_shell.dart' show ShellTab;
@@ -113,6 +116,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/cache',
         builder: (_, __) => const CacheSettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/notifications',
+        builder: (_, __) => const NotificationPreferencesScreen(),
+      ),
+      GoRoute(
+        path: '/settings/notifications/tags',
+        builder: (_, __) => const TagNotificationOverridesScreen(),
+      ),
+      GoRoute(
+        path: '/settings/notifications/devices',
+        builder: (_, __) => const DevicesScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navShell) =>

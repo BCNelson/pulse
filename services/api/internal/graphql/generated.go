@@ -76,6 +76,13 @@ type ComplexityRoot struct {
 		Status         func(childComplexity int) int
 	}
 
+	ChannelPrefs struct {
+		Email    func(childComplexity int) int
+		Inbox    func(childComplexity int) int
+		Push     func(childComplexity int) int
+		Realtime func(childComplexity int) int
+	}
+
 	ChatRoom struct {
 		ArchivedAt    func(childComplexity int) int
 		CreatedAt     func(childComplexity int) int
@@ -137,6 +144,17 @@ type ComplexityRoot struct {
 		Node   func(childComplexity int) int
 	}
 
+	Device struct {
+		DisplayName     func(childComplexity int) int
+		ID              func(childComplexity int) int
+		IsCurrentDevice func(childComplexity int) int
+		LastSeenAt      func(childComplexity int) int
+		Platform        func(childComplexity int) int
+		PushEnabled     func(childComplexity int) int
+		PushFilter      func(childComplexity int) int
+		RegisteredAt    func(childComplexity int) int
+	}
+
 	ImpersonationState struct {
 		Acting          func(childComplexity int) int
 		Effective       func(childComplexity int) int
@@ -176,62 +194,70 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		AddParticipant           func(childComplexity int, roomID string, principalID string, role *string) int
-		AddRoomTag               func(childComplexity int, roomID string, tagID string) int
-		AddWorkspaceMember       func(childComplexity int, input model.WorkspaceMembershipInput) int
-		ArchiveTag               func(childComplexity int, tagID string) int
-		AssignTask               func(childComplexity int, taskID string, principalID string) int
-		ConfirmAttachmentUpload  func(childComplexity int, attachmentID string, sha256 *string) int
-		CreateChatRoom           func(childComplexity int, input model.CreateChatRoomInput) int
-		CreateComment            func(childComplexity int, input model.CreateCommentInput) int
-		CreateDm                 func(childComplexity int, input model.CreateDMInput) int
-		CreatePost               func(childComplexity int, input model.CreatePostInput) int
-		CreateTag                func(childComplexity int, input model.CreateTagInput) int
-		CreateTask               func(childComplexity int, input model.CreateTaskInput) int
-		CreateWorkspace          func(childComplexity int, input model.CreateWorkspaceInput) int
-		DeleteComment            func(childComplexity int, commentID string) int
-		DeleteMessage            func(childComplexity int, messageID string) int
-		DeletePost               func(childComplexity int, postID string) int
-		DeleteTask               func(childComplexity int, taskID string) int
-		EditComment              func(childComplexity int, commentID string, body string) int
-		EditMessage              func(childComplexity int, messageID string, body string) int
-		EditPost                 func(childComplexity int, input model.EditPostInput) int
-		EditTask                 func(childComplexity int, input model.EditTaskInput) int
-		EndImpersonation         func(childComplexity int) int
-		GrantTag                 func(childComplexity int, input model.GrantTagInput) int
-		Impersonate              func(childComplexity int, principalID string, reason string) int
-		IssueAttachmentUpload    func(childComplexity int, input model.IssueAttachmentUploadInput) int
-		Login                    func(childComplexity int, email string, password string) int
-		Logout                   func(childComplexity int) int
-		MarkAllNotificationsRead func(childComplexity int) int
-		MarkNotificationRead     func(childComplexity int, notificationIds []string) int
-		MarkPostRead             func(childComplexity int, postID string, seenAt *time.Time) int
-		MoveTag                  func(childComplexity int, tagID string, newParentID string, reason *string) int
-		PromoteCommentToTask     func(childComplexity int, commentID string, title string, dueAt *time.Time, assignees []string) int
-		PromoteMessage           func(childComplexity int, messageID string) int
-		PromotePostToTask        func(childComplexity int, postID string, title string, dueAt *time.Time, assignees []string) int
-		ReactToComment           func(childComplexity int, commentID string, emoji string) int
-		ReactToPost              func(childComplexity int, postID string, emoji string) int
-		RegisterDeviceToken      func(childComplexity int, token string, platform model.DevicePlatform) int
-		RemoveAttachment         func(childComplexity int, attachmentID string) int
-		RemoveParticipant        func(childComplexity int, roomID string, principalID string) int
-		RemoveRoomTag            func(childComplexity int, roomID string, tagID string) int
-		RemoveWorkspaceMember    func(childComplexity int, input model.WorkspaceMembershipInput) int
-		RevokeTagGrant           func(childComplexity int, tagID string, principalID string) int
-		SendMessage              func(childComplexity int, input model.SendMessageInput) int
-		SetDecisionStatus        func(childComplexity int, postID string, status *model.DecisionStatus) int
-		SetDenyFlag              func(childComplexity int, postID string, deny bool) int
-		SetTagFeedSettings       func(childComplexity int, input model.SetTagFeedSettingsInput) int
-		SetTaskStatus            func(childComplexity int, taskID string, status model.TaskStatus) int
-		SubscribeTag             func(childComplexity int, input model.SubscribeTagInput) int
-		UnassignTask             func(childComplexity int, taskID string, principalID string) int
-		UnreactToComment         func(childComplexity int, commentID string, emoji string) int
-		UnreactToPost            func(childComplexity int, postID string, emoji string) int
-		UnregisterDeviceToken    func(childComplexity int, token string) int
-		UnsubscribeTag           func(childComplexity int, tagID string) int
-		UnwatchTask              func(childComplexity int, taskID string) int
-		UpdateWorkspace          func(childComplexity int, input model.UpdateWorkspaceInput) int
-		WatchTask                func(childComplexity int, taskID string) int
+		AddParticipant               func(childComplexity int, roomID string, principalID string, role *string) int
+		AddRoomTag                   func(childComplexity int, roomID string, tagID string) int
+		AddWorkspaceMember           func(childComplexity int, input model.WorkspaceMembershipInput) int
+		ArchiveTag                   func(childComplexity int, tagID string) int
+		AssignTask                   func(childComplexity int, taskID string, principalID string) int
+		CancelSnooze                 func(childComplexity int) int
+		ClearTagNotificationOverride func(childComplexity int, tagID string) int
+		ConfirmAttachmentUpload      func(childComplexity int, attachmentID string, sha256 *string) int
+		CreateChatRoom               func(childComplexity int, input model.CreateChatRoomInput) int
+		CreateComment                func(childComplexity int, input model.CreateCommentInput) int
+		CreateDm                     func(childComplexity int, input model.CreateDMInput) int
+		CreatePost                   func(childComplexity int, input model.CreatePostInput) int
+		CreateTag                    func(childComplexity int, input model.CreateTagInput) int
+		CreateTask                   func(childComplexity int, input model.CreateTaskInput) int
+		CreateWorkspace              func(childComplexity int, input model.CreateWorkspaceInput) int
+		DeleteComment                func(childComplexity int, commentID string) int
+		DeleteMessage                func(childComplexity int, messageID string) int
+		DeletePost                   func(childComplexity int, postID string) int
+		DeleteTask                   func(childComplexity int, taskID string) int
+		EditComment                  func(childComplexity int, commentID string, body string) int
+		EditMessage                  func(childComplexity int, messageID string, body string) int
+		EditPost                     func(childComplexity int, input model.EditPostInput) int
+		EditTask                     func(childComplexity int, input model.EditTaskInput) int
+		EndImpersonation             func(childComplexity int) int
+		GrantTag                     func(childComplexity int, input model.GrantTagInput) int
+		Impersonate                  func(childComplexity int, principalID string, reason string) int
+		IssueAttachmentUpload        func(childComplexity int, input model.IssueAttachmentUploadInput) int
+		Login                        func(childComplexity int, email string, password string) int
+		Logout                       func(childComplexity int) int
+		MarkAllNotificationsRead     func(childComplexity int) int
+		MarkNotificationRead         func(childComplexity int, notificationIds []string) int
+		MarkPostRead                 func(childComplexity int, postID string, seenAt *time.Time) int
+		MoveTag                      func(childComplexity int, tagID string, newParentID string, reason *string) int
+		PromoteCommentToTask         func(childComplexity int, commentID string, title string, dueAt *time.Time, assignees []string) int
+		PromoteMessage               func(childComplexity int, messageID string) int
+		PromotePostToTask            func(childComplexity int, postID string, title string, dueAt *time.Time, assignees []string) int
+		ReactToComment               func(childComplexity int, commentID string, emoji string) int
+		ReactToPost                  func(childComplexity int, postID string, emoji string) int
+		RegisterDeviceToken          func(childComplexity int, token string, platform model.DevicePlatform) int
+		RemoveAttachment             func(childComplexity int, attachmentID string) int
+		RemoveParticipant            func(childComplexity int, roomID string, principalID string) int
+		RemoveRoomTag                func(childComplexity int, roomID string, tagID string) int
+		RemoveWorkspaceMember        func(childComplexity int, input model.WorkspaceMembershipInput) int
+		RenameDevice                 func(childComplexity int, deviceID string, displayName string) int
+		RevokeTagGrant               func(childComplexity int, tagID string, principalID string) int
+		SendMessage                  func(childComplexity int, input model.SendMessageInput) int
+		SetDecisionStatus            func(childComplexity int, postID string, status *model.DecisionStatus) int
+		SetDenyFlag                  func(childComplexity int, postID string, deny bool) int
+		SetDevicePushPrefs           func(childComplexity int, input model.SetDevicePushPrefsInput) int
+		SetNotificationPreferences   func(childComplexity int, input model.SetNotificationPreferencesInput) int
+		SetTagFeedSettings           func(childComplexity int, input model.SetTagFeedSettingsInput) int
+		SetTagNotificationOverride   func(childComplexity int, input model.SetTagNotificationOverrideInput) int
+		SetTaskStatus                func(childComplexity int, taskID string, status model.TaskStatus) int
+		SnoozeNotifications          func(childComplexity int, until time.Time) int
+		SubscribeTag                 func(childComplexity int, input model.SubscribeTagInput) int
+		UnassignTask                 func(childComplexity int, taskID string, principalID string) int
+		UnreactToComment             func(childComplexity int, commentID string, emoji string) int
+		UnreactToPost                func(childComplexity int, postID string, emoji string) int
+		UnregisterDevice             func(childComplexity int, deviceID string) int
+		UnregisterDeviceToken        func(childComplexity int, token string) int
+		UnsubscribeTag               func(childComplexity int, tagID string) int
+		UnwatchTask                  func(childComplexity int, taskID string) int
+		UpdateWorkspace              func(childComplexity int, input model.UpdateWorkspaceInput) int
+		WatchTask                    func(childComplexity int, taskID string) int
 	}
 
 	Notification struct {
@@ -256,6 +282,12 @@ type ComplexityRoot struct {
 	NotificationEdge struct {
 		Cursor func(childComplexity int) int
 		Node   func(childComplexity int) int
+	}
+
+	NotificationPreferences struct {
+		QuietHours   func(childComplexity int) int
+		Reasons      func(childComplexity int) int
+		SnoozedUntil func(childComplexity int) int
 	}
 
 	PageInfo struct {
@@ -311,28 +343,55 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
-		ChatRoom                 func(childComplexity int, id string) int
-		Health                   func(childComplexity int) int
-		MyChatRooms              func(childComplexity int, first *int, before *time.Time) int
-		MyTagRoots               func(childComplexity int) int
-		Notifications            func(childComplexity int, first *int, after *string, filter *model.NotificationFilter) int
-		Post                     func(childComplexity int, id string) int
-		Search                   func(childComplexity int, query string, kinds []model.SearchKind, first *int) int
-		SearchTags               func(childComplexity int, query string, first *int) int
-		SearchUsers              func(childComplexity int, query string, first *int) int
-		ServerTime               func(childComplexity int) int
-		Tag                      func(childComplexity int, id string) int
-		TagBySlugPath            func(childComplexity int, path []string) int
-		Task                     func(childComplexity int, id string) int
-		UserByHandle             func(childComplexity int, slug string) int
-		Viewer                   func(childComplexity int) int
-		ViewerImpersonationState func(childComplexity int) int
+		ChatRoom                   func(childComplexity int, id string) int
+		Health                     func(childComplexity int) int
+		MyChatRooms                func(childComplexity int, first *int, before *time.Time) int
+		MyDevices                  func(childComplexity int) int
+		MyNotificationPreferences  func(childComplexity int) int
+		MyTagNotificationOverride  func(childComplexity int, tagID string) int
+		MyTagNotificationOverrides func(childComplexity int) int
+		MyTagRoots                 func(childComplexity int) int
+		Notifications              func(childComplexity int, first *int, after *string, filter *model.NotificationFilter) int
+		Post                       func(childComplexity int, id string) int
+		Search                     func(childComplexity int, query string, kinds []model.SearchKind, first *int) int
+		SearchTags                 func(childComplexity int, query string, first *int) int
+		SearchUsers                func(childComplexity int, query string, first *int) int
+		ServerTime                 func(childComplexity int) int
+		Tag                        func(childComplexity int, id string) int
+		TagBySlugPath              func(childComplexity int, path []string) int
+		Task                       func(childComplexity int, id string) int
+		UserByHandle               func(childComplexity int, slug string) int
+		Viewer                     func(childComplexity int) int
+		ViewerImpersonationState   func(childComplexity int) int
+	}
+
+	QuietHours struct {
+		EndMinuteOfDay   func(childComplexity int) int
+		Mode             func(childComplexity int) int
+		StartMinuteOfDay func(childComplexity int) int
+		Timezone         func(childComplexity int) int
 	}
 
 	ReactionSummary struct {
 		ByViewer func(childComplexity int) int
 		Count    func(childComplexity int) int
 		Emoji    func(childComplexity int) int
+	}
+
+	ReasonChannelMatrix struct {
+		Assignment      func(childComplexity int) int
+		Dm              func(childComplexity int) int
+		Mention         func(childComplexity int) int
+		TagSubscription func(childComplexity int) int
+		Watcher         func(childComplexity int) int
+	}
+
+	ReasonPushFilter struct {
+		Assignment      func(childComplexity int) int
+		Dm              func(childComplexity int) int
+		Mention         func(childComplexity int) int
+		TagSubscription func(childComplexity int) int
+		Watcher         func(childComplexity int) int
 	}
 
 	SearchConnection struct {
@@ -379,6 +438,14 @@ type ComplexityRoot struct {
 		IncludeDescendants func(childComplexity int) int
 	}
 
+	TagNotificationOverride struct {
+		BypassDnd func(childComplexity int) int
+		Cascade   func(childComplexity int) int
+		ForceMute func(childComplexity int) int
+		Reasons   func(childComplexity int) int
+		Tag       func(childComplexity int) int
+	}
+
 	TagPermissions struct {
 		Bundle        func(childComplexity int) int
 		CanContribute func(childComplexity int) int
@@ -399,9 +466,8 @@ type ComplexityRoot struct {
 	}
 
 	TagSubscription struct {
-		Cascade      func(childComplexity int) int
-		ReasonFilter func(childComplexity int) int
-		Urgency      func(childComplexity int) int
+		Cascade func(childComplexity int) int
+		Urgency func(childComplexity int) int
 	}
 
 	Task struct {
@@ -518,6 +584,14 @@ type MutationResolver interface {
 	PromoteCommentToTask(ctx context.Context, commentID string, title string, dueAt *time.Time, assignees []string) (*model.Task, error)
 	MarkNotificationRead(ctx context.Context, notificationIds []string) (int, error)
 	MarkAllNotificationsRead(ctx context.Context) (int, error)
+	SetNotificationPreferences(ctx context.Context, input model.SetNotificationPreferencesInput) (*model.NotificationPreferences, error)
+	SetTagNotificationOverride(ctx context.Context, input model.SetTagNotificationOverrideInput) (*model.TagNotificationOverride, error)
+	ClearTagNotificationOverride(ctx context.Context, tagID string) (bool, error)
+	SnoozeNotifications(ctx context.Context, until time.Time) (*model.NotificationPreferences, error)
+	CancelSnooze(ctx context.Context) (*model.NotificationPreferences, error)
+	RenameDevice(ctx context.Context, deviceID string, displayName string) (*model.Device, error)
+	SetDevicePushPrefs(ctx context.Context, input model.SetDevicePushPrefsInput) (*model.Device, error)
+	UnregisterDevice(ctx context.Context, deviceID string) (bool, error)
 	Impersonate(ctx context.Context, principalID string, reason string) (*model.ImpersonationState, error)
 	EndImpersonation(ctx context.Context) (*model.ImpersonationState, error)
 	CreateWorkspace(ctx context.Context, input model.CreateWorkspaceInput) (*model.Workspace, error)
@@ -558,6 +632,10 @@ type QueryResolver interface {
 	MyTagRoots(ctx context.Context) ([]*model.Tag, error)
 	ViewerImpersonationState(ctx context.Context) (*model.ImpersonationState, error)
 	Notifications(ctx context.Context, first *int, after *string, filter *model.NotificationFilter) (*model.NotificationConnection, error)
+	MyNotificationPreferences(ctx context.Context) (*model.NotificationPreferences, error)
+	MyTagNotificationOverrides(ctx context.Context) ([]*model.TagNotificationOverride, error)
+	MyTagNotificationOverride(ctx context.Context, tagID string) (*model.TagNotificationOverride, error)
+	MyDevices(ctx context.Context) ([]*model.Device, error)
 	Search(ctx context.Context, query string, kinds []model.SearchKind, first *int) (*model.SearchConnection, error)
 	SearchTags(ctx context.Context, query string, first *int) ([]*model.TagSearchHit, error)
 	SearchUsers(ctx context.Context, query string, first *int) ([]*model.User, error)
@@ -731,6 +809,31 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Bot.Status(childComplexity), true
+
+	case "ChannelPrefs.email":
+		if e.ComplexityRoot.ChannelPrefs.Email == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChannelPrefs.Email(childComplexity), true
+	case "ChannelPrefs.inbox":
+		if e.ComplexityRoot.ChannelPrefs.Inbox == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChannelPrefs.Inbox(childComplexity), true
+	case "ChannelPrefs.push":
+		if e.ComplexityRoot.ChannelPrefs.Push == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChannelPrefs.Push(childComplexity), true
+	case "ChannelPrefs.realtime":
+		if e.ComplexityRoot.ChannelPrefs.Realtime == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ChannelPrefs.Realtime(childComplexity), true
 
 	case "ChatRoom.archivedAt":
 		if e.ComplexityRoot.ChatRoom.ArchivedAt == nil {
@@ -967,6 +1070,55 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.CommentEdge.Node(childComplexity), true
 
+	case "Device.displayName":
+		if e.ComplexityRoot.Device.DisplayName == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.DisplayName(childComplexity), true
+	case "Device.id":
+		if e.ComplexityRoot.Device.ID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.ID(childComplexity), true
+	case "Device.isCurrentDevice":
+		if e.ComplexityRoot.Device.IsCurrentDevice == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.IsCurrentDevice(childComplexity), true
+	case "Device.lastSeenAt":
+		if e.ComplexityRoot.Device.LastSeenAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.LastSeenAt(childComplexity), true
+	case "Device.platform":
+		if e.ComplexityRoot.Device.Platform == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.Platform(childComplexity), true
+	case "Device.pushEnabled":
+		if e.ComplexityRoot.Device.PushEnabled == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.PushEnabled(childComplexity), true
+	case "Device.pushFilter":
+		if e.ComplexityRoot.Device.PushFilter == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.PushFilter(childComplexity), true
+	case "Device.registeredAt":
+		if e.ComplexityRoot.Device.RegisteredAt == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Device.RegisteredAt(childComplexity), true
+
 	case "ImpersonationState.acting":
 		if e.ComplexityRoot.ImpersonationState.Acting == nil {
 			break
@@ -1165,6 +1317,23 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.AssignTask(childComplexity, args["taskId"].(string), args["principalId"].(string)), true
+	case "Mutation.cancelSnooze":
+		if e.ComplexityRoot.Mutation.CancelSnooze == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Mutation.CancelSnooze(childComplexity), true
+	case "Mutation.clearTagNotificationOverride":
+		if e.ComplexityRoot.Mutation.ClearTagNotificationOverride == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_clearTagNotificationOverride_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.ClearTagNotificationOverride(childComplexity, args["tagId"].(string)), true
 	case "Mutation.confirmAttachmentUpload":
 		if e.ComplexityRoot.Mutation.ConfirmAttachmentUpload == nil {
 			break
@@ -1546,6 +1715,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.RemoveWorkspaceMember(childComplexity, args["input"].(model.WorkspaceMembershipInput)), true
+	case "Mutation.renameDevice":
+		if e.ComplexityRoot.Mutation.RenameDevice == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_renameDevice_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.RenameDevice(childComplexity, args["deviceId"].(string), args["displayName"].(string)), true
 	case "Mutation.revokeTagGrant":
 		if e.ComplexityRoot.Mutation.RevokeTagGrant == nil {
 			break
@@ -1590,6 +1770,28 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.SetDenyFlag(childComplexity, args["postId"].(string), args["deny"].(bool)), true
+	case "Mutation.setDevicePushPrefs":
+		if e.ComplexityRoot.Mutation.SetDevicePushPrefs == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_setDevicePushPrefs_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SetDevicePushPrefs(childComplexity, args["input"].(model.SetDevicePushPrefsInput)), true
+	case "Mutation.setNotificationPreferences":
+		if e.ComplexityRoot.Mutation.SetNotificationPreferences == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_setNotificationPreferences_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SetNotificationPreferences(childComplexity, args["input"].(model.SetNotificationPreferencesInput)), true
 	case "Mutation.setTagFeedSettings":
 		if e.ComplexityRoot.Mutation.SetTagFeedSettings == nil {
 			break
@@ -1601,6 +1803,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.SetTagFeedSettings(childComplexity, args["input"].(model.SetTagFeedSettingsInput)), true
+	case "Mutation.setTagNotificationOverride":
+		if e.ComplexityRoot.Mutation.SetTagNotificationOverride == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_setTagNotificationOverride_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SetTagNotificationOverride(childComplexity, args["input"].(model.SetTagNotificationOverrideInput)), true
 	case "Mutation.setTaskStatus":
 		if e.ComplexityRoot.Mutation.SetTaskStatus == nil {
 			break
@@ -1612,6 +1825,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.SetTaskStatus(childComplexity, args["taskId"].(string), args["status"].(model.TaskStatus)), true
+	case "Mutation.snoozeNotifications":
+		if e.ComplexityRoot.Mutation.SnoozeNotifications == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_snoozeNotifications_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SnoozeNotifications(childComplexity, args["until"].(time.Time)), true
 	case "Mutation.subscribeTag":
 		if e.ComplexityRoot.Mutation.SubscribeTag == nil {
 			break
@@ -1656,6 +1880,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.UnreactToPost(childComplexity, args["postId"].(string), args["emoji"].(string)), true
+	case "Mutation.unregisterDevice":
+		if e.ComplexityRoot.Mutation.UnregisterDevice == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_unregisterDevice_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.UnregisterDevice(childComplexity, args["deviceId"].(string)), true
 	case "Mutation.unregisterDeviceToken":
 		if e.ComplexityRoot.Mutation.UnregisterDeviceToken == nil {
 			break
@@ -1804,6 +2039,25 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.NotificationEdge.Node(childComplexity), true
+
+	case "NotificationPreferences.quietHours":
+		if e.ComplexityRoot.NotificationPreferences.QuietHours == nil {
+			break
+		}
+
+		return e.ComplexityRoot.NotificationPreferences.QuietHours(childComplexity), true
+	case "NotificationPreferences.reasons":
+		if e.ComplexityRoot.NotificationPreferences.Reasons == nil {
+			break
+		}
+
+		return e.ComplexityRoot.NotificationPreferences.Reasons(childComplexity), true
+	case "NotificationPreferences.snoozedUntil":
+		if e.ComplexityRoot.NotificationPreferences.SnoozedUntil == nil {
+			break
+		}
+
+		return e.ComplexityRoot.NotificationPreferences.SnoozedUntil(childComplexity), true
 
 	case "PageInfo.endCursor":
 		if e.ComplexityRoot.PageInfo.EndCursor == nil {
@@ -2049,6 +2303,35 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.MyChatRooms(childComplexity, args["first"].(*int), args["before"].(*time.Time)), true
+	case "Query.myDevices":
+		if e.ComplexityRoot.Query.MyDevices == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Query.MyDevices(childComplexity), true
+	case "Query.myNotificationPreferences":
+		if e.ComplexityRoot.Query.MyNotificationPreferences == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Query.MyNotificationPreferences(childComplexity), true
+	case "Query.myTagNotificationOverride":
+		if e.ComplexityRoot.Query.MyTagNotificationOverride == nil {
+			break
+		}
+
+		args, err := ec.field_Query_myTagNotificationOverride_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Query.MyTagNotificationOverride(childComplexity, args["tagId"].(string)), true
+	case "Query.myTagNotificationOverrides":
+		if e.ComplexityRoot.Query.MyTagNotificationOverrides == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Query.MyTagNotificationOverrides(childComplexity), true
 	case "Query.myTagRoots":
 		if e.ComplexityRoot.Query.MyTagRoots == nil {
 			break
@@ -2173,6 +2456,31 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Query.ViewerImpersonationState(childComplexity), true
 
+	case "QuietHours.endMinuteOfDay":
+		if e.ComplexityRoot.QuietHours.EndMinuteOfDay == nil {
+			break
+		}
+
+		return e.ComplexityRoot.QuietHours.EndMinuteOfDay(childComplexity), true
+	case "QuietHours.mode":
+		if e.ComplexityRoot.QuietHours.Mode == nil {
+			break
+		}
+
+		return e.ComplexityRoot.QuietHours.Mode(childComplexity), true
+	case "QuietHours.startMinuteOfDay":
+		if e.ComplexityRoot.QuietHours.StartMinuteOfDay == nil {
+			break
+		}
+
+		return e.ComplexityRoot.QuietHours.StartMinuteOfDay(childComplexity), true
+	case "QuietHours.timezone":
+		if e.ComplexityRoot.QuietHours.Timezone == nil {
+			break
+		}
+
+		return e.ComplexityRoot.QuietHours.Timezone(childComplexity), true
+
 	case "ReactionSummary.byViewer":
 		if e.ComplexityRoot.ReactionSummary.ByViewer == nil {
 			break
@@ -2191,6 +2499,68 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ReactionSummary.Emoji(childComplexity), true
+
+	case "ReasonChannelMatrix.assignment":
+		if e.ComplexityRoot.ReasonChannelMatrix.Assignment == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonChannelMatrix.Assignment(childComplexity), true
+	case "ReasonChannelMatrix.dm":
+		if e.ComplexityRoot.ReasonChannelMatrix.Dm == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonChannelMatrix.Dm(childComplexity), true
+	case "ReasonChannelMatrix.mention":
+		if e.ComplexityRoot.ReasonChannelMatrix.Mention == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonChannelMatrix.Mention(childComplexity), true
+	case "ReasonChannelMatrix.tagSubscription":
+		if e.ComplexityRoot.ReasonChannelMatrix.TagSubscription == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonChannelMatrix.TagSubscription(childComplexity), true
+	case "ReasonChannelMatrix.watcher":
+		if e.ComplexityRoot.ReasonChannelMatrix.Watcher == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonChannelMatrix.Watcher(childComplexity), true
+
+	case "ReasonPushFilter.assignment":
+		if e.ComplexityRoot.ReasonPushFilter.Assignment == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonPushFilter.Assignment(childComplexity), true
+	case "ReasonPushFilter.dm":
+		if e.ComplexityRoot.ReasonPushFilter.Dm == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonPushFilter.Dm(childComplexity), true
+	case "ReasonPushFilter.mention":
+		if e.ComplexityRoot.ReasonPushFilter.Mention == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonPushFilter.Mention(childComplexity), true
+	case "ReasonPushFilter.tagSubscription":
+		if e.ComplexityRoot.ReasonPushFilter.TagSubscription == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonPushFilter.TagSubscription(childComplexity), true
+	case "ReasonPushFilter.watcher":
+		if e.ComplexityRoot.ReasonPushFilter.Watcher == nil {
+			break
+		}
+
+		return e.ComplexityRoot.ReasonPushFilter.Watcher(childComplexity), true
 
 	case "SearchConnection.edges":
 		if e.ComplexityRoot.SearchConnection.Edges == nil {
@@ -2396,6 +2766,37 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.TagFeedSettings.IncludeDescendants(childComplexity), true
 
+	case "TagNotificationOverride.bypassDnd":
+		if e.ComplexityRoot.TagNotificationOverride.BypassDnd == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagNotificationOverride.BypassDnd(childComplexity), true
+	case "TagNotificationOverride.cascade":
+		if e.ComplexityRoot.TagNotificationOverride.Cascade == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagNotificationOverride.Cascade(childComplexity), true
+	case "TagNotificationOverride.forceMute":
+		if e.ComplexityRoot.TagNotificationOverride.ForceMute == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagNotificationOverride.ForceMute(childComplexity), true
+	case "TagNotificationOverride.reasons":
+		if e.ComplexityRoot.TagNotificationOverride.Reasons == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagNotificationOverride.Reasons(childComplexity), true
+	case "TagNotificationOverride.tag":
+		if e.ComplexityRoot.TagNotificationOverride.Tag == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TagNotificationOverride.Tag(childComplexity), true
+
 	case "TagPermissions.bundle":
 		if e.ComplexityRoot.TagPermissions.Bundle == nil {
 			break
@@ -2465,12 +2866,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.TagSubscription.Cascade(childComplexity), true
-	case "TagSubscription.reasonFilter":
-		if e.ComplexityRoot.TagSubscription.ReasonFilter == nil {
-			break
-		}
-
-		return e.ComplexityRoot.TagSubscription.ReasonFilter(childComplexity), true
 	case "TagSubscription.urgency":
 		if e.ComplexityRoot.TagSubscription.Urgency == nil {
 			break
@@ -2762,6 +3157,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	opCtx := graphql.GetOperationContext(ctx)
 	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
 	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
+		ec.unmarshalInputChannelPrefsInput,
 		ec.unmarshalInputCreateChatRoomInput,
 		ec.unmarshalInputCreateCommentInput,
 		ec.unmarshalInputCreateDMInput,
@@ -2775,8 +3171,14 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 		ec.unmarshalInputIssueAttachmentUploadInput,
 		ec.unmarshalInputNotificationFilter,
 		ec.unmarshalInputPostTagInput,
+		ec.unmarshalInputQuietHoursInput,
+		ec.unmarshalInputReasonChannelMatrixInput,
+		ec.unmarshalInputReasonPushFilterInput,
 		ec.unmarshalInputSendMessageInput,
+		ec.unmarshalInputSetDevicePushPrefsInput,
+		ec.unmarshalInputSetNotificationPreferencesInput,
 		ec.unmarshalInputSetTagFeedSettingsInput,
+		ec.unmarshalInputSetTagNotificationOverrideInput,
 		ec.unmarshalInputSubscribeTagInput,
 		ec.unmarshalInputTaskTagInput,
 		ec.unmarshalInputUpdateWorkspaceInput,
@@ -2914,7 +3316,6 @@ enum SubscriptionUrgency {
   HIGH
   NORMAL
   LOW
-  MUTE
 }
 
 enum PrincipalKind {
@@ -3044,7 +3445,6 @@ type TagPermissions {
 type TagSubscription {
   cascade: Boolean!
   urgency: SubscriptionUrgency!
-  reasonFilter: [String!]!
 }
 
 # Per-viewer feed view preferences for a tag. Persisted via
@@ -3308,6 +3708,172 @@ input NotificationFilter {
   reasons: [NotificationReason!]
 }
 
+# ----- notification preferences (Phase 1) -----
+
+"""
+Delivery channels gated by the preference matrix. INBOX writes a row to
+the durable notifications log; REALTIME emits a pg_notify-driven in-app
+indicator; PUSH dispatches a mobile push. EMAIL is reserved for a future
+phase — writes to the email field are rejected today.
+Each channel is independent: INBOX off + REALTIME on yields a transient
+in-app toast with no durable record.
+"""
+enum NotificationChannel {
+  INBOX
+  REALTIME
+  PUSH
+  EMAIL
+}
+
+"""
+Behavior during quiet hours when bypass is not set on a source tag.
+SUPPRESS drops the push/realtime silently (Phase 1). DEFER (Phase 1.5)
+will hold the push until the window ends.
+"""
+enum QuietHoursMode {
+  SUPPRESS
+  DEFER
+}
+
+"""
+Per-channel on/off booleans. The resolver defaults every field to true
+when the underlying JSONB key is absent.
+"""
+type ChannelPrefs {
+  inbox: Boolean!
+  realtime: Boolean!
+  push: Boolean!
+  email: Boolean!
+}
+
+"""
+The reason × channel matrix. Each field is a ChannelPrefs for that
+notification reason. Missing JSONB cells resolve to true at decision
+time, so unsaved users see "everything on".
+"""
+type ReasonChannelMatrix {
+  assignment: ChannelPrefs!
+  mention: ChannelPrefs!
+  watcher: ChannelPrefs!
+  tagSubscription: ChannelPrefs!
+  dm: ChannelPrefs!
+}
+
+"""
+Recurring quiet-hours window in the user's IANA timezone. start > end
+wraps around midnight.
+"""
+type QuietHours {
+  startMinuteOfDay: Int!
+  endMinuteOfDay: Int!
+  timezone: String!
+  mode: QuietHoursMode!
+}
+
+"""
+Global per-principal preferences. snoozedUntil is the one-click 'pause
+all interrupts' state; when set in the future, quiet-hours treatment
+applies.
+"""
+type NotificationPreferences {
+  reasons: ReasonChannelMatrix!
+  quietHours: QuietHours
+  snoozedUntil: Time
+}
+
+"""
+Per-tag override row. The matrix is sparse: only fields explicitly set
+diverge from ancestors / global defaults. cascade=true applies the
+override to descendant tags. forceMute hard-suppresses across the
+cross-tag union (even when a sibling tag would have rescued). bypassDnd
+lets push + realtime through during the user's quiet hours / snooze.
+"""
+type TagNotificationOverride {
+  tag: Tag!
+  reasons: ReasonChannelMatrix!
+  cascade: Boolean!
+  forceMute: Boolean!
+  bypassDnd: Boolean!
+}
+
+input ChannelPrefsInput {
+  inbox: Boolean
+  realtime: Boolean
+  push: Boolean
+  email: Boolean
+}
+
+input ReasonChannelMatrixInput {
+  assignment: ChannelPrefsInput
+  mention: ChannelPrefsInput
+  watcher: ChannelPrefsInput
+  tagSubscription: ChannelPrefsInput
+  dm: ChannelPrefsInput
+}
+
+input QuietHoursInput {
+  startMinuteOfDay: Int!
+  endMinuteOfDay: Int!
+  timezone: String!
+  mode: QuietHoursMode
+}
+
+input SetNotificationPreferencesInput {
+  reasons: ReasonChannelMatrixInput
+  quietHours: QuietHoursInput
+  clearQuietHours: Boolean
+}
+
+input SetTagNotificationOverrideInput {
+  tagId: ID!
+  reasons: ReasonChannelMatrixInput
+  cascade: Boolean
+  forceMute: Boolean
+  bypassDnd: Boolean
+}
+
+"""
+Per-reason filter on a specific device. Defaults to true when the
+JSONB key is absent. Cannot re-enable a globally-off push (principal
+decision wins as a gate).
+"""
+type ReasonPushFilter {
+  assignment: Boolean!
+  mention: Boolean!
+  watcher: Boolean!
+  tagSubscription: Boolean!
+  dm: Boolean!
+}
+
+"""
+Registered push target. displayName is null until the user renames the
+device; the UI falls back to a derived label.
+"""
+type Device {
+  id: ID!
+  displayName: String
+  platform: DevicePlatform!
+  registeredAt: Time!
+  lastSeenAt: Time!
+  pushEnabled: Boolean!
+  pushFilter: ReasonPushFilter!
+  isCurrentDevice: Boolean!
+}
+
+input ReasonPushFilterInput {
+  assignment: Boolean
+  mention: Boolean
+  watcher: Boolean
+  tagSubscription: Boolean
+  dm: Boolean
+}
+
+input SetDevicePushPrefsInput {
+  deviceId: ID!
+  pushEnabled: Boolean
+  pushFilter: ReasonPushFilterInput
+}
+
 # ----- queries -----
 
 type Query {
@@ -3349,6 +3915,27 @@ type Query {
   viewerImpersonationState: ImpersonationState!
 
   notifications(first: Int, after: String, filter: NotificationFilter): NotificationConnection!
+
+  """
+  The viewer's global notification preferences. Returns sensible defaults
+  for unsaved users (all channels on, no quiet hours, no snooze).
+  """
+  myNotificationPreferences: NotificationPreferences!
+
+  """
+  Every tag for which the viewer has saved a notification override.
+  Ordered by tag display name.
+  """
+  myTagNotificationOverrides: [TagNotificationOverride!]!
+
+  "Override for one specific tag, or null when none is saved."
+  myTagNotificationOverride(tagId: ID!): TagNotificationOverride
+
+  """
+  The viewer's registered devices (push targets). Ordered by lastSeenAt
+  descending; the current device first when identifiable.
+  """
+  myDevices: [Device!]!
 
   search(query: String!, kinds: [SearchKind!], first: Int): SearchConnection!
   searchTags(query: String!, first: Int): [TagSearchHit!]!
@@ -3449,7 +4036,6 @@ input SubscribeTagInput {
   tagId: ID!
   cascade: Boolean
   urgency: SubscriptionUrgency
-  reasonFilter: [String!]
 }
 
 input PostTagInput {
@@ -3658,6 +4244,52 @@ type Mutation {
   markAllNotificationsRead: Int!
 
   """
+  Update the caller's notification preferences. Only fields present in
+  the input are touched; ChannelPrefsInput inner booleans similarly use
+  sparse-merge semantics. clearQuietHours nulls the window out (since a
+  nil quietHours field would mean "no update").
+  """
+  setNotificationPreferences(input: SetNotificationPreferencesInput!): NotificationPreferences!
+
+  """
+  Set a per-tag override on the caller's subscription. cascade/forceMute/
+  bypassDnd are written when present in the input. Channel cells are
+  sparse-merged so the user can toggle one switch without disturbing
+  the rest.
+  """
+  setTagNotificationOverride(input: SetTagNotificationOverrideInput!): TagNotificationOverride!
+
+  """
+  Delete the caller's notification override on this tag. Falls back to
+  ancestors / global defaults at the next resolve.
+  """
+  clearTagNotificationOverride(tagId: ID!): Boolean!
+
+  """
+  One-click pause: suppress realtime + push until the given timestamp.
+  INBOX still writes during the snooze so the user can review what
+  happened on return.
+  """
+  snoozeNotifications(until: Time!): NotificationPreferences!
+  "Cancel the current snooze immediately."
+  cancelSnooze: NotificationPreferences!
+
+  """
+  Rename a registered device. The new label appears in the Devices UI
+  and (for transparency) in audit logs.
+  """
+  renameDevice(deviceId: ID!, displayName: String!): Device!
+
+  """
+  Update per-device push prefs (master switch + per-reason filter).
+  Sparse merge: only fields present in pushFilter are touched.
+  """
+  setDevicePushPrefs(input: SetDevicePushPrefsInput!): Device!
+
+  "Remove a registered device. Idempotent."
+  unregisterDevice(deviceId: ID!): Boolean!
+
+  """
   Impersonate another principal for the current session. Reason is
   recorded in audit. Only server owners may impersonate. The session
   token does not rotate — the same bearer continues to work, but
@@ -3820,6 +4452,20 @@ func (ec *executionContext) childFields_AttachmentUploadTicket(ctx context.Conte
 	return nil, fmt.Errorf("no field named %q was found under type AttachmentUploadTicket", field.Name)
 }
 
+func (ec *executionContext) childFields_ChannelPrefs(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "inbox":
+		return ec.fieldContext_ChannelPrefs_inbox(ctx, field)
+	case "realtime":
+		return ec.fieldContext_ChannelPrefs_realtime(ctx, field)
+	case "push":
+		return ec.fieldContext_ChannelPrefs_push(ctx, field)
+	case "email":
+		return ec.fieldContext_ChannelPrefs_email(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ChannelPrefs", field.Name)
+}
+
 func (ec *executionContext) childFields_ChatRoom(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "id":
@@ -3940,6 +4586,28 @@ func (ec *executionContext) childFields_CommentEdge(ctx context.Context, field g
 		return ec.fieldContext_CommentEdge_cursor(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type CommentEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_Device(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Device_id(ctx, field)
+	case "displayName":
+		return ec.fieldContext_Device_displayName(ctx, field)
+	case "platform":
+		return ec.fieldContext_Device_platform(ctx, field)
+	case "registeredAt":
+		return ec.fieldContext_Device_registeredAt(ctx, field)
+	case "lastSeenAt":
+		return ec.fieldContext_Device_lastSeenAt(ctx, field)
+	case "pushEnabled":
+		return ec.fieldContext_Device_pushEnabled(ctx, field)
+	case "pushFilter":
+		return ec.fieldContext_Device_pushFilter(ctx, field)
+	case "isCurrentDevice":
+		return ec.fieldContext_Device_isCurrentDevice(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Device", field.Name)
 }
 
 func (ec *executionContext) childFields_ImpersonationState(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -4066,6 +4734,18 @@ func (ec *executionContext) childFields_NotificationEdge(ctx context.Context, fi
 	return nil, fmt.Errorf("no field named %q was found under type NotificationEdge", field.Name)
 }
 
+func (ec *executionContext) childFields_NotificationPreferences(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "reasons":
+		return ec.fieldContext_NotificationPreferences_reasons(ctx, field)
+	case "quietHours":
+		return ec.fieldContext_NotificationPreferences_quietHours(ctx, field)
+	case "snoozedUntil":
+		return ec.fieldContext_NotificationPreferences_snoozedUntil(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type NotificationPreferences", field.Name)
+}
+
 func (ec *executionContext) childFields_PageInfo(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "hasNextPage":
@@ -4170,6 +4850,20 @@ func (ec *executionContext) childFields_PostTag(ctx context.Context, field graph
 	return nil, fmt.Errorf("no field named %q was found under type PostTag", field.Name)
 }
 
+func (ec *executionContext) childFields_QuietHours(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "startMinuteOfDay":
+		return ec.fieldContext_QuietHours_startMinuteOfDay(ctx, field)
+	case "endMinuteOfDay":
+		return ec.fieldContext_QuietHours_endMinuteOfDay(ctx, field)
+	case "timezone":
+		return ec.fieldContext_QuietHours_timezone(ctx, field)
+	case "mode":
+		return ec.fieldContext_QuietHours_mode(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuietHours", field.Name)
+}
+
 func (ec *executionContext) childFields_ReactionSummary(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "emoji":
@@ -4180,6 +4874,38 @@ func (ec *executionContext) childFields_ReactionSummary(ctx context.Context, fie
 		return ec.fieldContext_ReactionSummary_byViewer(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type ReactionSummary", field.Name)
+}
+
+func (ec *executionContext) childFields_ReasonChannelMatrix(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "assignment":
+		return ec.fieldContext_ReasonChannelMatrix_assignment(ctx, field)
+	case "mention":
+		return ec.fieldContext_ReasonChannelMatrix_mention(ctx, field)
+	case "watcher":
+		return ec.fieldContext_ReasonChannelMatrix_watcher(ctx, field)
+	case "tagSubscription":
+		return ec.fieldContext_ReasonChannelMatrix_tagSubscription(ctx, field)
+	case "dm":
+		return ec.fieldContext_ReasonChannelMatrix_dm(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ReasonChannelMatrix", field.Name)
+}
+
+func (ec *executionContext) childFields_ReasonPushFilter(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "assignment":
+		return ec.fieldContext_ReasonPushFilter_assignment(ctx, field)
+	case "mention":
+		return ec.fieldContext_ReasonPushFilter_mention(ctx, field)
+	case "watcher":
+		return ec.fieldContext_ReasonPushFilter_watcher(ctx, field)
+	case "tagSubscription":
+		return ec.fieldContext_ReasonPushFilter_tagSubscription(ctx, field)
+	case "dm":
+		return ec.fieldContext_ReasonPushFilter_dm(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ReasonPushFilter", field.Name)
 }
 
 func (ec *executionContext) childFields_SearchConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -4254,6 +4980,22 @@ func (ec *executionContext) childFields_TagFeedSettings(ctx context.Context, fie
 	return nil, fmt.Errorf("no field named %q was found under type TagFeedSettings", field.Name)
 }
 
+func (ec *executionContext) childFields_TagNotificationOverride(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "tag":
+		return ec.fieldContext_TagNotificationOverride_tag(ctx, field)
+	case "reasons":
+		return ec.fieldContext_TagNotificationOverride_reasons(ctx, field)
+	case "cascade":
+		return ec.fieldContext_TagNotificationOverride_cascade(ctx, field)
+	case "forceMute":
+		return ec.fieldContext_TagNotificationOverride_forceMute(ctx, field)
+	case "bypassDnd":
+		return ec.fieldContext_TagNotificationOverride_bypassDnd(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type TagNotificationOverride", field.Name)
+}
+
 func (ec *executionContext) childFields_TagPermissions(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "bundle":
@@ -4298,8 +5040,6 @@ func (ec *executionContext) childFields_TagSubscription(ctx context.Context, fie
 		return ec.fieldContext_TagSubscription_cascade(ctx, field)
 	case "urgency":
 		return ec.fieldContext_TagSubscription_urgency(ctx, field)
-	case "reasonFilter":
-		return ec.fieldContext_TagSubscription_reasonFilter(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type TagSubscription", field.Name)
 }
@@ -4663,6 +5403,20 @@ func (ec *executionContext) field_Mutation_assignTask_args(ctx context.Context, 
 		return nil, err
 	}
 	args["principalId"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_clearTagNotificationOverride_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "tagId",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNID2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["tagId"] = arg0
 	return args, nil
 }
 
@@ -5280,6 +6034,28 @@ func (ec *executionContext) field_Mutation_removeWorkspaceMember_args(ctx contex
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_renameDevice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "deviceId",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNID2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["deviceId"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "displayName",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["displayName"] = arg1
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_revokeTagGrant_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -5360,12 +6136,54 @@ func (ec *executionContext) field_Mutation_setDenyFlag_args(ctx context.Context,
 	return args, nil
 }
 
+func (ec *executionContext) field_Mutation_setDevicePushPrefs_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.SetDevicePushPrefsInput, error) {
+			return ec.unmarshalNSetDevicePushPrefsInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetDevicePushPrefsInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_setNotificationPreferences_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.SetNotificationPreferencesInput, error) {
+			return ec.unmarshalNSetNotificationPreferencesInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetNotificationPreferencesInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
 func (ec *executionContext) field_Mutation_setTagFeedSettings_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.SetTagFeedSettingsInput, error) {
 			return ec.unmarshalNSetTagFeedSettingsInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetTagFeedSettingsInput(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["input"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_setTagNotificationOverride_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.SetTagNotificationOverrideInput, error) {
+			return ec.unmarshalNSetTagNotificationOverrideInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetTagNotificationOverrideInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5393,6 +6211,20 @@ func (ec *executionContext) field_Mutation_setTaskStatus_args(ctx context.Contex
 		return nil, err
 	}
 	args["status"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_snoozeNotifications_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "until",
+		func(ctx context.Context, v any) (time.Time, error) {
+			return ec.unmarshalNTime2timeᚐTime(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["until"] = arg0
 	return args, nil
 }
 
@@ -5487,6 +6319,20 @@ func (ec *executionContext) field_Mutation_unregisterDeviceToken_args(ctx contex
 		return nil, err
 	}
 	args["token"] = arg0
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_unregisterDevice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "deviceId",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNID2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["deviceId"] = arg0
 	return args, nil
 }
 
@@ -5615,6 +6461,20 @@ func (ec *executionContext) field_Query_myChatRooms_args(ctx context.Context, ra
 		return nil, err
 	}
 	args["before"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Query_myTagNotificationOverride_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "tagId",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNID2string(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["tagId"] = arg0
 	return args, nil
 }
 
@@ -6496,6 +7356,98 @@ func (ec *executionContext) fieldContext_Bot_ownerPrincipal(_ context.Context, f
 		},
 	}
 	return fc, nil
+}
+
+func (ec *executionContext) _ChannelPrefs_inbox(ctx context.Context, field graphql.CollectedField, obj *model.ChannelPrefs) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChannelPrefs_inbox(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Inbox, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChannelPrefs_inbox(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChannelPrefs", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ChannelPrefs_realtime(ctx context.Context, field graphql.CollectedField, obj *model.ChannelPrefs) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChannelPrefs_realtime(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Realtime, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChannelPrefs_realtime(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChannelPrefs", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ChannelPrefs_push(ctx context.Context, field graphql.CollectedField, obj *model.ChannelPrefs) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChannelPrefs_push(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Push, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChannelPrefs_push(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChannelPrefs", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ChannelPrefs_email(ctx context.Context, field graphql.CollectedField, obj *model.ChannelPrefs) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ChannelPrefs_email(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Email, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ChannelPrefs_email(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ChannelPrefs", field, false, false, errors.New("field of type Boolean does not have child fields"))
 }
 
 func (ec *executionContext) _ChatRoom_id(ctx context.Context, field graphql.CollectedField, obj *model.ChatRoom) (ret graphql.Marshaler) {
@@ -7503,6 +8455,199 @@ func (ec *executionContext) _CommentEdge_cursor(ctx context.Context, field graph
 }
 func (ec *executionContext) fieldContext_CommentEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("CommentEdge", field, false, false, errors.New("field of type String does not have child fields"))
+}
+
+func (ec *executionContext) _Device_id(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_id(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNID2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type ID does not have child fields"))
+}
+
+func (ec *executionContext) _Device_displayName(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_displayName(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DisplayName, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Device_displayName(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type String does not have child fields"))
+}
+
+func (ec *executionContext) _Device_platform(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_platform(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Platform, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.DevicePlatform) graphql.Marshaler {
+			return ec.marshalNDevicePlatform2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevicePlatform(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_platform(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type DevicePlatform does not have child fields"))
+}
+
+func (ec *executionContext) _Device_registeredAt(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_registeredAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RegisteredAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_registeredAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type Time does not have child fields"))
+}
+
+func (ec *executionContext) _Device_lastSeenAt(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_lastSeenAt(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.LastSeenAt, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v time.Time) graphql.Marshaler {
+			return ec.marshalNTime2timeᚐTime(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_lastSeenAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type Time does not have child fields"))
+}
+
+func (ec *executionContext) _Device_pushEnabled(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_pushEnabled(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PushEnabled, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_pushEnabled(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _Device_pushFilter(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_pushFilter(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.PushFilter, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ReasonPushFilter) graphql.Marshaler {
+			return ec.marshalNReasonPushFilter2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonPushFilter(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_pushFilter(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Device",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ReasonPushFilter(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Device_isCurrentDevice(ctx context.Context, field graphql.CollectedField, obj *model.Device) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Device_isCurrentDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.IsCurrentDevice, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Device_isCurrentDevice(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Device", field, false, false, errors.New("field of type Boolean does not have child fields"))
 }
 
 func (ec *executionContext) _ImpersonationState_isImpersonating(ctx context.Context, field graphql.CollectedField, obj *model.ImpersonationState) (ret graphql.Marshaler) {
@@ -9649,6 +10794,346 @@ func (ec *executionContext) fieldContext_Mutation_markAllNotificationsRead(_ con
 	return graphql.NewScalarFieldContext("Mutation", field, true, true, errors.New("field of type Int does not have child fields"))
 }
 
+func (ec *executionContext) _Mutation_setNotificationPreferences(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setNotificationPreferences(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetNotificationPreferences(ctx, fc.Args["input"].(model.SetNotificationPreferencesInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.NotificationPreferences) graphql.Marshaler {
+			return ec.marshalNNotificationPreferences2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_setNotificationPreferences(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_NotificationPreferences(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_setNotificationPreferences_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_setTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setTagNotificationOverride(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetTagNotificationOverride(ctx, fc.Args["input"].(model.SetTagNotificationOverrideInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagNotificationOverride) graphql.Marshaler {
+			return ec.marshalNTagNotificationOverride2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_setTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagNotificationOverride(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_setTagNotificationOverride_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_clearTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_clearTagNotificationOverride(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ClearTagNotificationOverride(ctx, fc.Args["tagId"].(string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_clearTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Boolean does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_clearTagNotificationOverride_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_snoozeNotifications(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_snoozeNotifications(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SnoozeNotifications(ctx, fc.Args["until"].(time.Time))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.NotificationPreferences) graphql.Marshaler {
+			return ec.marshalNNotificationPreferences2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_snoozeNotifications(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_NotificationPreferences(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_snoozeNotifications_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_cancelSnooze(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_cancelSnooze(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Mutation().CancelSnooze(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.NotificationPreferences) graphql.Marshaler {
+			return ec.marshalNNotificationPreferences2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_cancelSnooze(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_NotificationPreferences(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_renameDevice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_renameDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RenameDevice(ctx, fc.Args["deviceId"].(string), fc.Args["displayName"].(string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Device) graphql.Marshaler {
+			return ec.marshalNDevice2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevice(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_renameDevice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_Device(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_renameDevice_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_setDevicePushPrefs(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setDevicePushPrefs(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetDevicePushPrefs(ctx, fc.Args["input"].(model.SetDevicePushPrefsInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Device) graphql.Marshaler {
+			return ec.marshalNDevice2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevice(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_setDevicePushPrefs(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_Device(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_setDevicePushPrefs_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_unregisterDevice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_unregisterDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UnregisterDevice(ctx, fc.Args["deviceId"].(string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_unregisterDevice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Boolean does not have child fields")
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_unregisterDevice_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Mutation_impersonate(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -10949,6 +12434,93 @@ func (ec *executionContext) _NotificationEdge_cursor(ctx context.Context, field 
 }
 func (ec *executionContext) fieldContext_NotificationEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("NotificationEdge", field, false, false, errors.New("field of type String does not have child fields"))
+}
+
+func (ec *executionContext) _NotificationPreferences_reasons(ctx context.Context, field graphql.CollectedField, obj *model.NotificationPreferences) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_NotificationPreferences_reasons(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Reasons, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ReasonChannelMatrix) graphql.Marshaler {
+			return ec.marshalNReasonChannelMatrix2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrix(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_NotificationPreferences_reasons(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "NotificationPreferences",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ReasonChannelMatrix(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _NotificationPreferences_quietHours(ctx context.Context, field graphql.CollectedField, obj *model.NotificationPreferences) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_NotificationPreferences_quietHours(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.QuietHours, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.QuietHours) graphql.Marshaler {
+			return ec.marshalOQuietHours2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHours(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_NotificationPreferences_quietHours(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "NotificationPreferences",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_QuietHours(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _NotificationPreferences_snoozedUntil(ctx context.Context, field graphql.CollectedField, obj *model.NotificationPreferences) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_NotificationPreferences_snoozedUntil(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.SnoozedUntil, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *time.Time) graphql.Marshaler {
+			return ec.marshalOTime2ᚖtimeᚐTime(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_NotificationPreferences_snoozedUntil(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("NotificationPreferences", field, false, false, errors.New("field of type Time does not have child fields"))
 }
 
 func (ec *executionContext) _PageInfo_hasNextPage(ctx context.Context, field graphql.CollectedField, obj *model.PageInfo) (ret graphql.Marshaler) {
@@ -12303,6 +13875,146 @@ func (ec *executionContext) fieldContext_Query_notifications(ctx context.Context
 	return fc, nil
 }
 
+func (ec *executionContext) _Query_myNotificationPreferences(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_myNotificationPreferences(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Query().MyNotificationPreferences(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.NotificationPreferences) graphql.Marshaler {
+			return ec.marshalNNotificationPreferences2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_myNotificationPreferences(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_NotificationPreferences(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_myTagNotificationOverrides(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_myTagNotificationOverrides(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Query().MyTagNotificationOverrides(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []*model.TagNotificationOverride) graphql.Marshaler {
+			return ec.marshalNTagNotificationOverride2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverrideᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_myTagNotificationOverrides(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagNotificationOverride(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_myTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_myTagNotificationOverride(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Query().MyTagNotificationOverride(ctx, fc.Args["tagId"].(string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.TagNotificationOverride) graphql.Marshaler {
+			return ec.marshalOTagNotificationOverride2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Query_myTagNotificationOverride(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TagNotificationOverride(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Query_myTagNotificationOverride_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Query_myDevices(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Query_myDevices(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Query().MyDevices(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []*model.Device) graphql.Marshaler {
+			return ec.marshalNDevice2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDeviceᚄ(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Query_myDevices(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Query",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_Device(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
 func (ec *executionContext) _Query_search(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -12555,6 +14267,98 @@ func (ec *executionContext) fieldContext_Query___schema(_ context.Context, field
 	return fc, nil
 }
 
+func (ec *executionContext) _QuietHours_startMinuteOfDay(ctx context.Context, field graphql.CollectedField, obj *model.QuietHours) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_QuietHours_startMinuteOfDay(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.StartMinuteOfDay, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_QuietHours_startMinuteOfDay(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("QuietHours", field, false, false, errors.New("field of type Int does not have child fields"))
+}
+
+func (ec *executionContext) _QuietHours_endMinuteOfDay(ctx context.Context, field graphql.CollectedField, obj *model.QuietHours) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_QuietHours_endMinuteOfDay(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.EndMinuteOfDay, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_QuietHours_endMinuteOfDay(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("QuietHours", field, false, false, errors.New("field of type Int does not have child fields"))
+}
+
+func (ec *executionContext) _QuietHours_timezone(ctx context.Context, field graphql.CollectedField, obj *model.QuietHours) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_QuietHours_timezone(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Timezone, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
+			return ec.marshalNString2string(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_QuietHours_timezone(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("QuietHours", field, false, false, errors.New("field of type String does not have child fields"))
+}
+
+func (ec *executionContext) _QuietHours_mode(ctx context.Context, field graphql.CollectedField, obj *model.QuietHours) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_QuietHours_mode(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Mode, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v model.QuietHoursMode) graphql.Marshaler {
+			return ec.marshalNQuietHoursMode2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_QuietHours_mode(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("QuietHours", field, false, false, errors.New("field of type QuietHoursMode does not have child fields"))
+}
+
 func (ec *executionContext) _ReactionSummary_emoji(ctx context.Context, field graphql.CollectedField, obj *model.ReactionSummary) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -12622,6 +14426,281 @@ func (ec *executionContext) _ReactionSummary_byViewer(ctx context.Context, field
 }
 func (ec *executionContext) fieldContext_ReactionSummary_byViewer(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("ReactionSummary", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ReasonChannelMatrix_assignment(ctx context.Context, field graphql.CollectedField, obj *model.ReasonChannelMatrix) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonChannelMatrix_assignment(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Assignment, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+			return ec.marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonChannelMatrix_assignment(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ReasonChannelMatrix",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChannelPrefs(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ReasonChannelMatrix_mention(ctx context.Context, field graphql.CollectedField, obj *model.ReasonChannelMatrix) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonChannelMatrix_mention(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Mention, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+			return ec.marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonChannelMatrix_mention(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ReasonChannelMatrix",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChannelPrefs(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ReasonChannelMatrix_watcher(ctx context.Context, field graphql.CollectedField, obj *model.ReasonChannelMatrix) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonChannelMatrix_watcher(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Watcher, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+			return ec.marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonChannelMatrix_watcher(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ReasonChannelMatrix",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChannelPrefs(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ReasonChannelMatrix_tagSubscription(ctx context.Context, field graphql.CollectedField, obj *model.ReasonChannelMatrix) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonChannelMatrix_tagSubscription(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TagSubscription, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+			return ec.marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonChannelMatrix_tagSubscription(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ReasonChannelMatrix",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChannelPrefs(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ReasonChannelMatrix_dm(ctx context.Context, field graphql.CollectedField, obj *model.ReasonChannelMatrix) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonChannelMatrix_dm(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Dm, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+			return ec.marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonChannelMatrix_dm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "ReasonChannelMatrix",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ChannelPrefs(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _ReasonPushFilter_assignment(ctx context.Context, field graphql.CollectedField, obj *model.ReasonPushFilter) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonPushFilter_assignment(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Assignment, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonPushFilter_assignment(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ReasonPushFilter", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ReasonPushFilter_mention(ctx context.Context, field graphql.CollectedField, obj *model.ReasonPushFilter) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonPushFilter_mention(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Mention, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonPushFilter_mention(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ReasonPushFilter", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ReasonPushFilter_watcher(ctx context.Context, field graphql.CollectedField, obj *model.ReasonPushFilter) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonPushFilter_watcher(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Watcher, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonPushFilter_watcher(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ReasonPushFilter", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ReasonPushFilter_tagSubscription(ctx context.Context, field graphql.CollectedField, obj *model.ReasonPushFilter) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonPushFilter_tagSubscription(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TagSubscription, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonPushFilter_tagSubscription(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ReasonPushFilter", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _ReasonPushFilter_dm(ctx context.Context, field graphql.CollectedField, obj *model.ReasonPushFilter) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_ReasonPushFilter_dm(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Dm, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_ReasonPushFilter_dm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("ReasonPushFilter", field, false, false, errors.New("field of type Boolean does not have child fields"))
 }
 
 func (ec *executionContext) _SearchConnection_edges(ctx context.Context, field graphql.CollectedField, obj *model.SearchConnection) (ret graphql.Marshaler) {
@@ -13486,6 +15565,139 @@ func (ec *executionContext) fieldContext_TagFeedSettings_includeDescendants(_ co
 	return graphql.NewScalarFieldContext("TagFeedSettings", field, false, false, errors.New("field of type Boolean does not have child fields"))
 }
 
+func (ec *executionContext) _TagNotificationOverride_tag(ctx context.Context, field graphql.CollectedField, obj *model.TagNotificationOverride) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagNotificationOverride_tag(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Tag, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Tag) graphql.Marshaler {
+			return ec.marshalNTag2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTag(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagNotificationOverride_tag(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagNotificationOverride",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_Tag(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagNotificationOverride_reasons(ctx context.Context, field graphql.CollectedField, obj *model.TagNotificationOverride) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagNotificationOverride_reasons(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Reasons, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.ReasonChannelMatrix) graphql.Marshaler {
+			return ec.marshalNReasonChannelMatrix2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrix(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagNotificationOverride_reasons(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "TagNotificationOverride",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ReasonChannelMatrix(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _TagNotificationOverride_cascade(ctx context.Context, field graphql.CollectedField, obj *model.TagNotificationOverride) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagNotificationOverride_cascade(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Cascade, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagNotificationOverride_cascade(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagNotificationOverride", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _TagNotificationOverride_forceMute(ctx context.Context, field graphql.CollectedField, obj *model.TagNotificationOverride) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagNotificationOverride_forceMute(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ForceMute, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagNotificationOverride_forceMute(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagNotificationOverride", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
+func (ec *executionContext) _TagNotificationOverride_bypassDnd(ctx context.Context, field graphql.CollectedField, obj *model.TagNotificationOverride) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TagNotificationOverride_bypassDnd(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.BypassDnd, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TagNotificationOverride_bypassDnd(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TagNotificationOverride", field, false, false, errors.New("field of type Boolean does not have child fields"))
+}
+
 func (ec *executionContext) _TagPermissions_bundle(ctx context.Context, field graphql.CollectedField, obj *model.TagPermissions) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -13769,29 +15981,6 @@ func (ec *executionContext) _TagSubscription_urgency(ctx context.Context, field 
 }
 func (ec *executionContext) fieldContext_TagSubscription_urgency(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("TagSubscription", field, false, false, errors.New("field of type SubscriptionUrgency does not have child fields"))
-}
-
-func (ec *executionContext) _TagSubscription_reasonFilter(ctx context.Context, field graphql.CollectedField, obj *model.TagSubscription) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_TagSubscription_reasonFilter(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.ReasonFilter, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []string) graphql.Marshaler {
-			return ec.marshalNString2ᚕstringᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_TagSubscription_reasonFilter(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("TagSubscription", field, false, false, errors.New("field of type String does not have child fields"))
 }
 
 func (ec *executionContext) _Task_id(ctx context.Context, field graphql.CollectedField, obj *model.Task) (ret graphql.Marshaler) {
@@ -16021,6 +18210,57 @@ func (ec *executionContext) fieldContext___Type_isOneOf(_ context.Context, field
 
 // region    **************************** input.gotpl *****************************
 
+func (ec *executionContext) unmarshalInputChannelPrefsInput(ctx context.Context, obj any) (model.ChannelPrefsInput, error) {
+	var it model.ChannelPrefsInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"inbox", "realtime", "push", "email"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "inbox":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("inbox"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Inbox = data
+		case "realtime":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("realtime"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Realtime = data
+		case "push":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("push"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Push = data
+		case "email":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Email = data
+		}
+	}
+	return it, nil
+}
+
 func (ec *executionContext) unmarshalInputCreateChatRoomInput(ctx context.Context, obj any) (model.CreateChatRoomInput, error) {
 	var it model.CreateChatRoomInput
 	if obj == nil {
@@ -16621,6 +18861,173 @@ func (ec *executionContext) unmarshalInputPostTagInput(ctx context.Context, obj 
 	return it, nil
 }
 
+func (ec *executionContext) unmarshalInputQuietHoursInput(ctx context.Context, obj any) (model.QuietHoursInput, error) {
+	var it model.QuietHoursInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"startMinuteOfDay", "endMinuteOfDay", "timezone", "mode"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "startMinuteOfDay":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("startMinuteOfDay"))
+			data, err := ec.unmarshalNInt2int(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.StartMinuteOfDay = data
+		case "endMinuteOfDay":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("endMinuteOfDay"))
+			data, err := ec.unmarshalNInt2int(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.EndMinuteOfDay = data
+		case "timezone":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("timezone"))
+			data, err := ec.unmarshalNString2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Timezone = data
+		case "mode":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("mode"))
+			data, err := ec.unmarshalOQuietHoursMode2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Mode = data
+		}
+	}
+	return it, nil
+}
+
+func (ec *executionContext) unmarshalInputReasonChannelMatrixInput(ctx context.Context, obj any) (model.ReasonChannelMatrixInput, error) {
+	var it model.ReasonChannelMatrixInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"assignment", "mention", "watcher", "tagSubscription", "dm"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "assignment":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("assignment"))
+			data, err := ec.unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Assignment = data
+		case "mention":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("mention"))
+			data, err := ec.unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Mention = data
+		case "watcher":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("watcher"))
+			data, err := ec.unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Watcher = data
+		case "tagSubscription":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagSubscription"))
+			data, err := ec.unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagSubscription = data
+		case "dm":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("dm"))
+			data, err := ec.unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Dm = data
+		}
+	}
+	return it, nil
+}
+
+func (ec *executionContext) unmarshalInputReasonPushFilterInput(ctx context.Context, obj any) (model.ReasonPushFilterInput, error) {
+	var it model.ReasonPushFilterInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"assignment", "mention", "watcher", "tagSubscription", "dm"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "assignment":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("assignment"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Assignment = data
+		case "mention":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("mention"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Mention = data
+		case "watcher":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("watcher"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Watcher = data
+		case "tagSubscription":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagSubscription"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagSubscription = data
+		case "dm":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("dm"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Dm = data
+		}
+	}
+	return it, nil
+}
+
 func (ec *executionContext) unmarshalInputSendMessageInput(ctx context.Context, obj any) (model.SendMessageInput, error) {
 	var it model.SendMessageInput
 	if obj == nil {
@@ -16665,6 +19072,94 @@ func (ec *executionContext) unmarshalInputSendMessageInput(ctx context.Context, 
 	return it, nil
 }
 
+func (ec *executionContext) unmarshalInputSetDevicePushPrefsInput(ctx context.Context, obj any) (model.SetDevicePushPrefsInput, error) {
+	var it model.SetDevicePushPrefsInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"deviceId", "pushEnabled", "pushFilter"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "deviceId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("deviceId"))
+			data, err := ec.unmarshalNID2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.DeviceID = data
+		case "pushEnabled":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("pushEnabled"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PushEnabled = data
+		case "pushFilter":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("pushFilter"))
+			data, err := ec.unmarshalOReasonPushFilterInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonPushFilterInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.PushFilter = data
+		}
+	}
+	return it, nil
+}
+
+func (ec *executionContext) unmarshalInputSetNotificationPreferencesInput(ctx context.Context, obj any) (model.SetNotificationPreferencesInput, error) {
+	var it model.SetNotificationPreferencesInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"reasons", "quietHours", "clearQuietHours"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "reasons":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("reasons"))
+			data, err := ec.unmarshalOReasonChannelMatrixInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrixInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Reasons = data
+		case "quietHours":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("quietHours"))
+			data, err := ec.unmarshalOQuietHoursInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.QuietHours = data
+		case "clearQuietHours":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("clearQuietHours"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ClearQuietHours = data
+		}
+	}
+	return it, nil
+}
+
 func (ec *executionContext) unmarshalInputSetTagFeedSettingsInput(ctx context.Context, obj any) (model.SetTagFeedSettingsInput, error) {
 	var it model.SetTagFeedSettingsInput
 	if obj == nil {
@@ -16702,6 +19197,64 @@ func (ec *executionContext) unmarshalInputSetTagFeedSettingsInput(ctx context.Co
 	return it, nil
 }
 
+func (ec *executionContext) unmarshalInputSetTagNotificationOverrideInput(ctx context.Context, obj any) (model.SetTagNotificationOverrideInput, error) {
+	var it model.SetTagNotificationOverrideInput
+	if obj == nil {
+		return it, nil
+	}
+
+	asMap := map[string]any{}
+	for k, v := range obj.(map[string]any) {
+		asMap[k] = v
+	}
+
+	fieldsInOrder := [...]string{"tagId", "reasons", "cascade", "forceMute", "bypassDnd"}
+	for _, k := range fieldsInOrder {
+		v, ok := asMap[k]
+		if !ok {
+			continue
+		}
+		switch k {
+		case "tagId":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("tagId"))
+			data, err := ec.unmarshalNID2string(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.TagID = data
+		case "reasons":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("reasons"))
+			data, err := ec.unmarshalOReasonChannelMatrixInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrixInput(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Reasons = data
+		case "cascade":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("cascade"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.Cascade = data
+		case "forceMute":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("forceMute"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.ForceMute = data
+		case "bypassDnd":
+			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("bypassDnd"))
+			data, err := ec.unmarshalOBoolean2ᚖbool(ctx, v)
+			if err != nil {
+				return it, err
+			}
+			it.BypassDnd = data
+		}
+	}
+	return it, nil
+}
+
 func (ec *executionContext) unmarshalInputSubscribeTagInput(ctx context.Context, obj any) (model.SubscribeTagInput, error) {
 	var it model.SubscribeTagInput
 	if obj == nil {
@@ -16713,7 +19266,7 @@ func (ec *executionContext) unmarshalInputSubscribeTagInput(ctx context.Context,
 		asMap[k] = v
 	}
 
-	fieldsInOrder := [...]string{"tagId", "cascade", "urgency", "reasonFilter"}
+	fieldsInOrder := [...]string{"tagId", "cascade", "urgency"}
 	for _, k := range fieldsInOrder {
 		v, ok := asMap[k]
 		if !ok {
@@ -16741,13 +19294,6 @@ func (ec *executionContext) unmarshalInputSubscribeTagInput(ctx context.Context,
 				return it, err
 			}
 			it.Urgency = data
-		case "reasonFilter":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("reasonFilter"))
-			data, err := ec.unmarshalOString2ᚕstringᚄ(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ReasonFilter = data
 		}
 	}
 	return it, nil
@@ -17197,6 +19743,60 @@ func (ec *executionContext) _Bot(ctx context.Context, sel ast.SelectionSet, obj 
 			out.Values[i] = ec._Bot_homeTag(ctx, field, obj)
 		case "ownerPrincipal":
 			out.Values[i] = ec._Bot_ownerPrincipal(ctx, field, obj)
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var channelPrefsImplementors = []string{"ChannelPrefs"}
+
+func (ec *executionContext) _ChannelPrefs(ctx context.Context, sel ast.SelectionSet, obj *model.ChannelPrefs) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, channelPrefsImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ChannelPrefs")
+		case "inbox":
+			out.Values[i] = ec._ChannelPrefs_inbox(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "realtime":
+			out.Values[i] = ec._ChannelPrefs_realtime(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "push":
+			out.Values[i] = ec._ChannelPrefs_push(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "email":
+			out.Values[i] = ec._ChannelPrefs_email(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -17695,6 +20295,77 @@ func (ec *executionContext) _CommentEdge(ctx context.Context, sel ast.SelectionS
 			}
 		case "cursor":
 			out.Values[i] = ec._CommentEdge_cursor(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var deviceImplementors = []string{"Device"}
+
+func (ec *executionContext) _Device(ctx context.Context, sel ast.SelectionSet, obj *model.Device) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, deviceImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("Device")
+		case "id":
+			out.Values[i] = ec._Device_id(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "displayName":
+			out.Values[i] = ec._Device_displayName(ctx, field, obj)
+		case "platform":
+			out.Values[i] = ec._Device_platform(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "registeredAt":
+			out.Values[i] = ec._Device_registeredAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "lastSeenAt":
+			out.Values[i] = ec._Device_lastSeenAt(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "pushEnabled":
+			out.Values[i] = ec._Device_pushEnabled(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "pushFilter":
+			out.Values[i] = ec._Device_pushFilter(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "isCurrentDevice":
+			out.Values[i] = ec._Device_isCurrentDevice(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -18283,6 +20954,62 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "setNotificationPreferences":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_setNotificationPreferences(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "setTagNotificationOverride":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_setTagNotificationOverride(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "clearTagNotificationOverride":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_clearTagNotificationOverride(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "snoozeNotifications":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_snoozeNotifications(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "cancelSnooze":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_cancelSnooze(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "renameDevice":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_renameDevice(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "setDevicePushPrefs":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_setDevicePushPrefs(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "unregisterDevice":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_unregisterDevice(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		case "impersonate":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_impersonate(ctx, field)
@@ -18598,6 +21325,49 @@ func (ec *executionContext) _NotificationEdge(ctx context.Context, sel ast.Selec
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var notificationPreferencesImplementors = []string{"NotificationPreferences"}
+
+func (ec *executionContext) _NotificationPreferences(ctx context.Context, sel ast.SelectionSet, obj *model.NotificationPreferences) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, notificationPreferencesImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("NotificationPreferences")
+		case "reasons":
+			out.Values[i] = ec._NotificationPreferences_reasons(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "quietHours":
+			out.Values[i] = ec._NotificationPreferences_quietHours(ctx, field, obj)
+		case "snoozedUntil":
+			out.Values[i] = ec._NotificationPreferences_snoozedUntil(ctx, field, obj)
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -19301,6 +22071,91 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
+		case "myNotificationPreferences":
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._Query_myNotificationPreferences(ctx, field)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
+			}
+
+			rrm := func(ctx context.Context) graphql.Marshaler {
+				return ec.OperationContext.RootResolverMiddleware(ctx,
+					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
+		case "myTagNotificationOverrides":
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._Query_myTagNotificationOverrides(ctx, field)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
+			}
+
+			rrm := func(ctx context.Context) graphql.Marshaler {
+				return ec.OperationContext.RootResolverMiddleware(ctx,
+					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
+		case "myTagNotificationOverride":
+			field := field
+
+			innerFunc := func(ctx context.Context, _ *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._Query_myTagNotificationOverride(ctx, field)
+				return res
+			}
+
+			rrm := func(ctx context.Context) graphql.Marshaler {
+				return ec.OperationContext.RootResolverMiddleware(ctx,
+					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
+		case "myDevices":
+			field := field
+
+			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
+				defer func() {
+					if r := recover(); r != nil {
+						ec.Error(ctx, ec.Recover(ctx, r))
+					}
+				}()
+				res = ec._Query_myDevices(ctx, field)
+				if res == graphql.Null {
+					atomic.AddUint32(&fs.Invalids, 1)
+				}
+				return res
+			}
+
+			rrm := func(ctx context.Context) graphql.Marshaler {
+				return ec.OperationContext.RootResolverMiddleware(ctx,
+					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
+			}
+
+			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "search":
 			field := field
 
@@ -19417,6 +22272,60 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 	return out
 }
 
+var quietHoursImplementors = []string{"QuietHours"}
+
+func (ec *executionContext) _QuietHours(ctx context.Context, sel ast.SelectionSet, obj *model.QuietHours) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, quietHoursImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("QuietHours")
+		case "startMinuteOfDay":
+			out.Values[i] = ec._QuietHours_startMinuteOfDay(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "endMinuteOfDay":
+			out.Values[i] = ec._QuietHours_endMinuteOfDay(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "timezone":
+			out.Values[i] = ec._QuietHours_timezone(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "mode":
+			out.Values[i] = ec._QuietHours_mode(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
 var reactionSummaryImplementors = []string{"ReactionSummary"}
 
 func (ec *executionContext) _ReactionSummary(ctx context.Context, sel ast.SelectionSet, obj *model.ReactionSummary) graphql.Marshaler {
@@ -19440,6 +22349,124 @@ func (ec *executionContext) _ReactionSummary(ctx context.Context, sel ast.Select
 			}
 		case "byViewer":
 			out.Values[i] = ec._ReactionSummary_byViewer(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var reasonChannelMatrixImplementors = []string{"ReasonChannelMatrix"}
+
+func (ec *executionContext) _ReasonChannelMatrix(ctx context.Context, sel ast.SelectionSet, obj *model.ReasonChannelMatrix) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, reasonChannelMatrixImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ReasonChannelMatrix")
+		case "assignment":
+			out.Values[i] = ec._ReasonChannelMatrix_assignment(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "mention":
+			out.Values[i] = ec._ReasonChannelMatrix_mention(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "watcher":
+			out.Values[i] = ec._ReasonChannelMatrix_watcher(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "tagSubscription":
+			out.Values[i] = ec._ReasonChannelMatrix_tagSubscription(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "dm":
+			out.Values[i] = ec._ReasonChannelMatrix_dm(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var reasonPushFilterImplementors = []string{"ReasonPushFilter"}
+
+func (ec *executionContext) _ReasonPushFilter(ctx context.Context, sel ast.SelectionSet, obj *model.ReasonPushFilter) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, reasonPushFilterImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("ReasonPushFilter")
+		case "assignment":
+			out.Values[i] = ec._ReasonPushFilter_assignment(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "mention":
+			out.Values[i] = ec._ReasonPushFilter_mention(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "watcher":
+			out.Values[i] = ec._ReasonPushFilter_watcher(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "tagSubscription":
+			out.Values[i] = ec._ReasonPushFilter_tagSubscription(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "dm":
+			out.Values[i] = ec._ReasonPushFilter_dm(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -19924,6 +22951,65 @@ func (ec *executionContext) _TagFeedSettings(ctx context.Context, sel ast.Select
 	return out
 }
 
+var tagNotificationOverrideImplementors = []string{"TagNotificationOverride"}
+
+func (ec *executionContext) _TagNotificationOverride(ctx context.Context, sel ast.SelectionSet, obj *model.TagNotificationOverride) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, tagNotificationOverrideImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("TagNotificationOverride")
+		case "tag":
+			out.Values[i] = ec._TagNotificationOverride_tag(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "reasons":
+			out.Values[i] = ec._TagNotificationOverride_reasons(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "cascade":
+			out.Values[i] = ec._TagNotificationOverride_cascade(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "forceMute":
+			out.Values[i] = ec._TagNotificationOverride_forceMute(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "bypassDnd":
+			out.Values[i] = ec._TagNotificationOverride_bypassDnd(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.Deferred, int32(min(len(deferred), math.MaxInt32)))
+
+	for label, dfs := range deferred {
+		ec.ProcessDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
 var tagPermissionsImplementors = []string{"TagPermissions"}
 
 func (ec *executionContext) _TagPermissions(ctx context.Context, sel ast.SelectionSet, obj *model.TagPermissions) graphql.Marshaler {
@@ -20091,11 +23177,6 @@ func (ec *executionContext) _TagSubscription(ctx context.Context, sel ast.Select
 			}
 		case "urgency":
 			out.Values[i] = ec._TagSubscription_urgency(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "reasonFilter":
-			out.Values[i] = ec._TagSubscription_reasonFilter(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -21110,6 +24191,16 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 	return res
 }
 
+func (ec *executionContext) marshalNChannelPrefs2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefs(ctx context.Context, sel ast.SelectionSet, v *model.ChannelPrefs) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ChannelPrefs(ctx, sel, v)
+}
+
 func (ec *executionContext) marshalNChatRoom2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoom(ctx context.Context, sel ast.SelectionSet, v model.ChatRoom) graphql.Marshaler {
 	return ec._ChatRoom(ctx, sel, &v)
 }
@@ -21301,6 +24392,36 @@ func (ec *executionContext) unmarshalNCreateTaskInput2githubᚗcomᚋbcnelsonᚋ
 func (ec *executionContext) unmarshalNCreateWorkspaceInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐCreateWorkspaceInput(ctx context.Context, v any) (model.CreateWorkspaceInput, error) {
 	res, err := ec.unmarshalInputCreateWorkspaceInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNDevice2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevice(ctx context.Context, sel ast.SelectionSet, v model.Device) graphql.Marshaler {
+	return ec._Device(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNDevice2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDeviceᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Device) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNDevice2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevice(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNDevice2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevice(ctx context.Context, sel ast.SelectionSet, v *model.Device) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._Device(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNDevicePlatform2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐDevicePlatform(ctx context.Context, v any) (model.DevicePlatform, error) {
@@ -21563,6 +24684,20 @@ func (ec *executionContext) marshalNNotificationEdge2ᚖgithubᚗcomᚋbcnelson�
 	return ec._NotificationEdge(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalNNotificationPreferences2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx context.Context, sel ast.SelectionSet, v model.NotificationPreferences) graphql.Marshaler {
+	return ec._NotificationPreferences(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNNotificationPreferences2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationPreferences(ctx context.Context, sel ast.SelectionSet, v *model.NotificationPreferences) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._NotificationPreferences(ctx, sel, v)
+}
+
 func (ec *executionContext) unmarshalNNotificationReason2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐNotificationReason(ctx context.Context, v any) (model.NotificationReason, error) {
 	var res model.NotificationReason
 	err := res.UnmarshalGQL(v)
@@ -21775,6 +24910,16 @@ func (ec *executionContext) marshalNPrincipalStatus2githubᚗcomᚋbcnelsonᚋpu
 	return v
 }
 
+func (ec *executionContext) unmarshalNQuietHoursMode2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx context.Context, v any) (model.QuietHoursMode, error) {
+	var res model.QuietHoursMode
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalNQuietHoursMode2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx context.Context, sel ast.SelectionSet, v model.QuietHoursMode) graphql.Marshaler {
+	return v
+}
+
 func (ec *executionContext) marshalNReactionSummary2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReactionSummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.ReactionSummary) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
@@ -21799,6 +24944,26 @@ func (ec *executionContext) marshalNReactionSummary2ᚖgithubᚗcomᚋbcnelson�
 		return graphql.Null
 	}
 	return ec._ReactionSummary(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNReasonChannelMatrix2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrix(ctx context.Context, sel ast.SelectionSet, v *model.ReasonChannelMatrix) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ReasonChannelMatrix(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNReasonPushFilter2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonPushFilter(ctx context.Context, sel ast.SelectionSet, v *model.ReasonPushFilter) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._ReasonPushFilter(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNSearchConnection2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSearchConnection(ctx context.Context, sel ast.SelectionSet, v model.SearchConnection) graphql.Marshaler {
@@ -21866,8 +25031,23 @@ func (ec *executionContext) unmarshalNSendMessageInput2githubᚗcomᚋbcnelson�
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNSetDevicePushPrefsInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetDevicePushPrefsInput(ctx context.Context, v any) (model.SetDevicePushPrefsInput, error) {
+	res, err := ec.unmarshalInputSetDevicePushPrefsInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNSetNotificationPreferencesInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetNotificationPreferencesInput(ctx context.Context, v any) (model.SetNotificationPreferencesInput, error) {
+	res, err := ec.unmarshalInputSetNotificationPreferencesInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNSetTagFeedSettingsInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetTagFeedSettingsInput(ctx context.Context, v any) (model.SetTagFeedSettingsInput, error) {
 	res, err := ec.unmarshalInputSetTagFeedSettingsInput(ctx, v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalNSetTagNotificationOverrideInput2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSetTagNotificationOverrideInput(ctx context.Context, v any) (model.SetTagNotificationOverrideInput, error) {
+	res, err := ec.unmarshalInputSetTagNotificationOverrideInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
@@ -21974,6 +25154,36 @@ func (ec *executionContext) marshalNTagFeedSettings2ᚖgithubᚗcomᚋbcnelson�
 		return graphql.Null
 	}
 	return ec._TagFeedSettings(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNTagNotificationOverride2githubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx context.Context, sel ast.SelectionSet, v model.TagNotificationOverride) graphql.Marshaler {
+	return ec._TagNotificationOverride(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNTagNotificationOverride2ᚕᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverrideᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.TagNotificationOverride) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNTagNotificationOverride2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx, sel, v[i])
+	})
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
+func (ec *executionContext) marshalNTagNotificationOverride2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx context.Context, sel ast.SelectionSet, v *model.TagNotificationOverride) graphql.Marshaler {
+	if v == nil {
+		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
+			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
+		}
+		return graphql.Null
+	}
+	return ec._TagNotificationOverride(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNTagPermissions2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagPermissions(ctx context.Context, sel ast.SelectionSet, v *model.TagPermissions) graphql.Marshaler {
@@ -22430,6 +25640,14 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	return res
 }
 
+func (ec *executionContext) unmarshalOChannelPrefsInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChannelPrefsInput(ctx context.Context, v any) (*model.ChannelPrefsInput, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputChannelPrefsInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) marshalOChatRoom2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐChatRoom(ctx context.Context, sel ast.SelectionSet, v *model.ChatRoom) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
@@ -22655,6 +25873,53 @@ func (ec *executionContext) marshalOPrincipal2githubᚗcomᚋbcnelsonᚋpulseᚋ
 	return ec._Principal(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalOQuietHours2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHours(ctx context.Context, sel ast.SelectionSet, v *model.QuietHours) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._QuietHours(ctx, sel, v)
+}
+
+func (ec *executionContext) unmarshalOQuietHoursInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursInput(ctx context.Context, v any) (*model.QuietHoursInput, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputQuietHoursInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalOQuietHoursMode2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx context.Context, v any) (*model.QuietHoursMode, error) {
+	if v == nil {
+		return nil, nil
+	}
+	var res = new(model.QuietHoursMode)
+	err := res.UnmarshalGQL(v)
+	return res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOQuietHoursMode2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐQuietHoursMode(ctx context.Context, sel ast.SelectionSet, v *model.QuietHoursMode) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return v
+}
+
+func (ec *executionContext) unmarshalOReasonChannelMatrixInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonChannelMatrixInput(ctx context.Context, v any) (*model.ReasonChannelMatrixInput, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputReasonChannelMatrixInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) unmarshalOReasonPushFilterInput2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐReasonPushFilterInput(ctx context.Context, v any) (*model.ReasonPushFilterInput, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := ec.unmarshalInputReasonPushFilterInput(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalOSearchKind2ᚕgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐSearchKindᚄ(ctx context.Context, v any) ([]model.SearchKind, error) {
 	if v == nil {
 		return nil, nil
@@ -22767,6 +26032,13 @@ func (ec *executionContext) marshalOTag2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋser
 		return graphql.Null
 	}
 	return ec._Tag(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalOTagNotificationOverride2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagNotificationOverride(ctx context.Context, sel ast.SelectionSet, v *model.TagNotificationOverride) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._TagNotificationOverride(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalOTagSubscription2ᚖgithubᚗcomᚋbcnelsonᚋpulseᚋservicesᚋapiᚋinternalᚋgraphqlᚋmodelᚐTagSubscription(ctx context.Context, sel ast.SelectionSet, v *model.TagSubscription) graphql.Marshaler {

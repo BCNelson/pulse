@@ -72,6 +72,22 @@ func (this Bot) GetStatus() PrincipalStatus { return this.Status }
 func (this Bot) GetDisplayName() string     { return this.DisplayName }
 func (this Bot) GetHomeTag() *Tag           { return this.HomeTag }
 
+// Per-channel on/off booleans. The resolver defaults every field to true
+// when the underlying JSONB key is absent.
+type ChannelPrefs struct {
+	Inbox    bool `json:"inbox"`
+	Realtime bool `json:"realtime"`
+	Push     bool `json:"push"`
+	Email    bool `json:"email"`
+}
+
+type ChannelPrefsInput struct {
+	Inbox    *bool `json:"inbox,omitempty"`
+	Realtime *bool `json:"realtime,omitempty"`
+	Push     *bool `json:"push,omitempty"`
+	Email    *bool `json:"email,omitempty"`
+}
+
 type ChatRoom struct {
 	ID           string                 `json:"id"`
 	GlobalURI    string                 `json:"globalUri"`
@@ -184,6 +200,19 @@ type CreateWorkspaceInput struct {
 	DisplayName string `json:"displayName"`
 }
 
+// Registered push target. displayName is null until the user renames the
+// device; the UI falls back to a derived label.
+type Device struct {
+	ID              string            `json:"id"`
+	DisplayName     *string           `json:"displayName,omitempty"`
+	Platform        DevicePlatform    `json:"platform"`
+	RegisteredAt    time.Time         `json:"registeredAt"`
+	LastSeenAt      time.Time         `json:"lastSeenAt"`
+	PushEnabled     bool              `json:"pushEnabled"`
+	PushFilter      *ReasonPushFilter `json:"pushFilter"`
+	IsCurrentDevice bool              `json:"isCurrentDevice"`
+}
+
 type EditPostInput struct {
 	PostID string `json:"postId"`
 	Title  string `json:"title"`
@@ -290,6 +319,15 @@ type NotificationFilter struct {
 	Reasons    []NotificationReason `json:"reasons,omitempty"`
 }
 
+// Global per-principal preferences. snoozedUntil is the one-click 'pause
+// all interrupts' state; when set in the future, quiet-hours treatment
+// applies.
+type NotificationPreferences struct {
+	Reasons      *ReasonChannelMatrix `json:"reasons"`
+	QuietHours   *QuietHours          `json:"quietHours,omitempty"`
+	SnoozedUntil *time.Time           `json:"snoozedUntil,omitempty"`
+}
+
 type PageInfo struct {
 	HasNextPage     bool    `json:"hasNextPage"`
 	HasPreviousPage bool    `json:"hasPreviousPage"`
@@ -359,10 +397,64 @@ type PostTagInput struct {
 type Query struct {
 }
 
+// Recurring quiet-hours window in the user's IANA timezone. start > end
+// wraps around midnight.
+type QuietHours struct {
+	StartMinuteOfDay int            `json:"startMinuteOfDay"`
+	EndMinuteOfDay   int            `json:"endMinuteOfDay"`
+	Timezone         string         `json:"timezone"`
+	Mode             QuietHoursMode `json:"mode"`
+}
+
+type QuietHoursInput struct {
+	StartMinuteOfDay int             `json:"startMinuteOfDay"`
+	EndMinuteOfDay   int             `json:"endMinuteOfDay"`
+	Timezone         string          `json:"timezone"`
+	Mode             *QuietHoursMode `json:"mode,omitempty"`
+}
+
 type ReactionSummary struct {
 	Emoji    string `json:"emoji"`
 	Count    int    `json:"count"`
 	ByViewer bool   `json:"byViewer"`
+}
+
+// The reason × channel matrix. Each field is a ChannelPrefs for that
+// notification reason. Missing JSONB cells resolve to true at decision
+// time, so unsaved users see "everything on".
+type ReasonChannelMatrix struct {
+	Assignment      *ChannelPrefs `json:"assignment"`
+	Mention         *ChannelPrefs `json:"mention"`
+	Watcher         *ChannelPrefs `json:"watcher"`
+	TagSubscription *ChannelPrefs `json:"tagSubscription"`
+	Dm              *ChannelPrefs `json:"dm"`
+}
+
+type ReasonChannelMatrixInput struct {
+	Assignment      *ChannelPrefsInput `json:"assignment,omitempty"`
+	Mention         *ChannelPrefsInput `json:"mention,omitempty"`
+	Watcher         *ChannelPrefsInput `json:"watcher,omitempty"`
+	TagSubscription *ChannelPrefsInput `json:"tagSubscription,omitempty"`
+	Dm              *ChannelPrefsInput `json:"dm,omitempty"`
+}
+
+// Per-reason filter on a specific device. Defaults to true when the
+// JSONB key is absent. Cannot re-enable a globally-off push (principal
+// decision wins as a gate).
+type ReasonPushFilter struct {
+	Assignment      bool `json:"assignment"`
+	Mention         bool `json:"mention"`
+	Watcher         bool `json:"watcher"`
+	TagSubscription bool `json:"tagSubscription"`
+	Dm              bool `json:"dm"`
+}
+
+type ReasonPushFilterInput struct {
+	Assignment      *bool `json:"assignment,omitempty"`
+	Mention         *bool `json:"mention,omitempty"`
+	Watcher         *bool `json:"watcher,omitempty"`
+	TagSubscription *bool `json:"tagSubscription,omitempty"`
+	Dm              *bool `json:"dm,omitempty"`
 }
 
 type SearchConnection struct {
@@ -382,16 +474,35 @@ type SendMessageInput struct {
 	ReplyTo *string `json:"replyTo,omitempty"`
 }
 
+type SetDevicePushPrefsInput struct {
+	DeviceID    string                 `json:"deviceId"`
+	PushEnabled *bool                  `json:"pushEnabled,omitempty"`
+	PushFilter  *ReasonPushFilterInput `json:"pushFilter,omitempty"`
+}
+
+type SetNotificationPreferencesInput struct {
+	Reasons         *ReasonChannelMatrixInput `json:"reasons,omitempty"`
+	QuietHours      *QuietHoursInput          `json:"quietHours,omitempty"`
+	ClearQuietHours *bool                     `json:"clearQuietHours,omitempty"`
+}
+
 type SetTagFeedSettingsInput struct {
 	TagID              string `json:"tagId"`
 	IncludeDescendants bool   `json:"includeDescendants"`
 }
 
+type SetTagNotificationOverrideInput struct {
+	TagID     string                    `json:"tagId"`
+	Reasons   *ReasonChannelMatrixInput `json:"reasons,omitempty"`
+	Cascade   *bool                     `json:"cascade,omitempty"`
+	ForceMute *bool                     `json:"forceMute,omitempty"`
+	BypassDnd *bool                     `json:"bypassDnd,omitempty"`
+}
+
 type SubscribeTagInput struct {
-	TagID        string               `json:"tagId"`
-	Cascade      *bool                `json:"cascade,omitempty"`
-	Urgency      *SubscriptionUrgency `json:"urgency,omitempty"`
-	ReasonFilter []string             `json:"reasonFilter,omitempty"`
+	TagID   string               `json:"tagId"`
+	Cascade *bool                `json:"cascade,omitempty"`
+	Urgency *SubscriptionUrgency `json:"urgency,omitempty"`
 }
 
 type Subscription struct {
@@ -430,6 +541,19 @@ type TagFeedSettings struct {
 	IncludeDescendants bool `json:"includeDescendants"`
 }
 
+// Per-tag override row. The matrix is sparse: only fields explicitly set
+// diverge from ancestors / global defaults. cascade=true applies the
+// override to descendant tags. forceMute hard-suppresses across the
+// cross-tag union (even when a sibling tag would have rescued). bypassDnd
+// lets push + realtime through during the user's quiet hours / snooze.
+type TagNotificationOverride struct {
+	Tag       *Tag                 `json:"tag"`
+	Reasons   *ReasonChannelMatrix `json:"reasons"`
+	Cascade   bool                 `json:"cascade"`
+	ForceMute bool                 `json:"forceMute"`
+	BypassDnd bool                 `json:"bypassDnd"`
+}
+
 type TagPermissions struct {
 	Bundle        *PermissionBundle `json:"bundle,omitempty"`
 	Extras        []string          `json:"extras"`
@@ -450,9 +574,8 @@ type TagStructureEvent struct {
 }
 
 type TagSubscription struct {
-	Cascade      bool                `json:"cascade"`
-	Urgency      SubscriptionUrgency `json:"urgency"`
-	ReasonFilter []string            `json:"reasonFilter"`
+	Cascade bool                `json:"cascade"`
+	Urgency SubscriptionUrgency `json:"urgency"`
 }
 
 type Task struct {
@@ -791,6 +914,71 @@ func (e *DevicePlatform) UnmarshalJSON(b []byte) error {
 }
 
 func (e DevicePlatform) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
+// Delivery channels gated by the preference matrix. INBOX writes a row to
+// the durable notifications log; REALTIME emits a pg_notify-driven in-app
+// indicator; PUSH dispatches a mobile push. EMAIL is reserved for a future
+// phase — writes to the email field are rejected today.
+// Each channel is independent: INBOX off + REALTIME on yields a transient
+// in-app toast with no durable record.
+type NotificationChannel string
+
+const (
+	NotificationChannelInbox    NotificationChannel = "INBOX"
+	NotificationChannelRealtime NotificationChannel = "REALTIME"
+	NotificationChannelPush     NotificationChannel = "PUSH"
+	NotificationChannelEmail    NotificationChannel = "EMAIL"
+)
+
+var AllNotificationChannel = []NotificationChannel{
+	NotificationChannelInbox,
+	NotificationChannelRealtime,
+	NotificationChannelPush,
+	NotificationChannelEmail,
+}
+
+func (e NotificationChannel) IsValid() bool {
+	switch e {
+	case NotificationChannelInbox, NotificationChannelRealtime, NotificationChannelPush, NotificationChannelEmail:
+		return true
+	}
+	return false
+}
+
+func (e NotificationChannel) String() string {
+	return string(e)
+}
+
+func (e *NotificationChannel) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = NotificationChannel(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid NotificationChannel", str)
+	}
+	return nil
+}
+
+func (e NotificationChannel) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *NotificationChannel) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e NotificationChannel) MarshalJSON() ([]byte, error) {
 	var buf bytes.Buffer
 	e.MarshalGQL(&buf)
 	return buf.Bytes(), nil
@@ -1138,6 +1326,64 @@ func (e PrincipalStatus) MarshalJSON() ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
+// Behavior during quiet hours when bypass is not set on a source tag.
+// SUPPRESS drops the push/realtime silently (Phase 1). DEFER (Phase 1.5)
+// will hold the push until the window ends.
+type QuietHoursMode string
+
+const (
+	QuietHoursModeSuppress QuietHoursMode = "SUPPRESS"
+	QuietHoursModeDefer    QuietHoursMode = "DEFER"
+)
+
+var AllQuietHoursMode = []QuietHoursMode{
+	QuietHoursModeSuppress,
+	QuietHoursModeDefer,
+}
+
+func (e QuietHoursMode) IsValid() bool {
+	switch e {
+	case QuietHoursModeSuppress, QuietHoursModeDefer:
+		return true
+	}
+	return false
+}
+
+func (e QuietHoursMode) String() string {
+	return string(e)
+}
+
+func (e *QuietHoursMode) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = QuietHoursMode(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid QuietHoursMode", str)
+	}
+	return nil
+}
+
+func (e QuietHoursMode) MarshalGQL(w io.Writer) {
+	fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *QuietHoursMode) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e QuietHoursMode) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
+}
+
 type SearchKind string
 
 const (
@@ -1203,19 +1449,17 @@ const (
 	SubscriptionUrgencyHigh   SubscriptionUrgency = "HIGH"
 	SubscriptionUrgencyNormal SubscriptionUrgency = "NORMAL"
 	SubscriptionUrgencyLow    SubscriptionUrgency = "LOW"
-	SubscriptionUrgencyMute   SubscriptionUrgency = "MUTE"
 )
 
 var AllSubscriptionUrgency = []SubscriptionUrgency{
 	SubscriptionUrgencyHigh,
 	SubscriptionUrgencyNormal,
 	SubscriptionUrgencyLow,
-	SubscriptionUrgencyMute,
 }
 
 func (e SubscriptionUrgency) IsValid() bool {
 	switch e {
-	case SubscriptionUrgencyHigh, SubscriptionUrgencyNormal, SubscriptionUrgencyLow, SubscriptionUrgencyMute:
+	case SubscriptionUrgencyHigh, SubscriptionUrgencyNormal, SubscriptionUrgencyLow:
 		return true
 	}
 	return false

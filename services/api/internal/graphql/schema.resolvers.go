@@ -20,6 +20,7 @@ import (
 	"github.com/bcnelson/pulse/services/api/internal/comment"
 	"github.com/bcnelson/pulse/services/api/internal/graphql/model"
 	"github.com/bcnelson/pulse/services/api/internal/mentions"
+	"github.com/bcnelson/pulse/services/api/internal/notifprefs"
 	"github.com/bcnelson/pulse/services/api/internal/perm"
 	"github.com/bcnelson/pulse/services/api/internal/post"
 	"github.com/bcnelson/pulse/services/api/internal/realtime"
@@ -360,25 +361,19 @@ func (r *mutationResolver) SubscribeTag(ctx context.Context, input model.Subscri
 	if input.Urgency != nil {
 		urgency = *input.Urgency
 	}
-	reasonFilter := input.ReasonFilter
-	if reasonFilter == nil {
-		reasonFilter = []string{}
-	}
 	urgDB := mapUrgencyGQLToDB(urgency)
 	if _, err := r.DB.Exec(ctx, `
-        INSERT INTO subscriptions (principal_id, tag_id, cascade, urgency, reason_filter)
-        VALUES ($1, $2, $3, $4, $5)
+        INSERT INTO subscriptions (principal_id, tag_id, cascade, urgency)
+        VALUES ($1, $2, $3, $4)
         ON CONFLICT (principal_id, tag_id) DO UPDATE
             SET cascade = EXCLUDED.cascade,
-                urgency = EXCLUDED.urgency,
-                reason_filter = EXCLUDED.reason_filter
-    `, identity.EffectiveID, tagID, cascade, urgDB, reasonFilter); err != nil {
+                urgency = EXCLUDED.urgency
+    `, identity.EffectiveID, tagID, cascade, urgDB); err != nil {
 		return nil, err
 	}
 	return &model.TagSubscription{
-		Cascade:      cascade,
-		Urgency:      urgency,
-		ReasonFilter: reasonFilter,
+		Cascade: cascade,
+		Urgency: urgency,
 	}, nil
 }
 
@@ -1270,6 +1265,183 @@ func (r *mutationResolver) MarkAllNotificationsRead(ctx context.Context) (int, e
 	return before, nil
 }
 
+// SetNotificationPreferences is the resolver for the setNotificationPreferences field.
+func (r *mutationResolver) SetNotificationPreferences(ctx context.Context, input model.SetNotificationPreferencesInput) (*model.NotificationPreferences, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	patch := notifprefs.PrefsPatch{Channels: matrixFromInput(input.Reasons)}
+	if input.ClearQuietHours != nil && *input.ClearQuietHours {
+		patch.ClearQuietHours = true
+	} else if input.QuietHours != nil {
+		patch.QuietHours = &notifprefs.QuietHours{
+			StartMinute: input.QuietHours.StartMinuteOfDay,
+			EndMinute:   input.QuietHours.EndMinuteOfDay,
+			Timezone:    input.QuietHours.Timezone,
+		}
+	}
+	p, err := r.NotifPrefs.Set(ctx, principal, patch)
+	if err != nil {
+		return nil, err
+	}
+	return modelPrefs(p), nil
+}
+
+// SetTagNotificationOverride is the resolver for the setTagNotificationOverride field.
+func (r *mutationResolver) SetTagNotificationOverride(ctx context.Context, input model.SetTagNotificationOverrideInput) (*model.TagNotificationOverride, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	tagID, err := ids.ParseAs(ids.KindTag, input.TagID)
+	if err != nil {
+		return nil, fmt.Errorf("tag id: %w", err)
+	}
+	patch := notifprefs.TagPatch{
+		Channels:  matrixFromInput(input.Reasons),
+		Cascade:   input.Cascade,
+		ForceMute: input.ForceMute,
+		BypassDND: input.BypassDnd,
+	}
+	tp, err := r.NotifPrefs.SetTagOverride(ctx, principal, tagID, patch)
+	if err != nil {
+		return nil, err
+	}
+	tagModel, err := r.loadTagShallow(ctx, tagID)
+	if err != nil {
+		return nil, err
+	}
+	return modelTagOverride(tagModel, tp), nil
+}
+
+// ClearTagNotificationOverride is the resolver for the clearTagNotificationOverride field.
+func (r *mutationResolver) ClearTagNotificationOverride(ctx context.Context, tagID string) (bool, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return false, err
+	}
+	id, err := ids.ParseAs(ids.KindTag, tagID)
+	if err != nil {
+		return false, fmt.Errorf("tag id: %w", err)
+	}
+	if err := r.NotifPrefs.ClearTagOverride(ctx, principal, id); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+// SnoozeNotifications is the resolver for the snoozeNotifications field.
+func (r *mutationResolver) SnoozeNotifications(ctx context.Context, until time.Time) (*model.NotificationPreferences, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	p, err := r.NotifPrefs.Set(ctx, principal, notifprefs.PrefsPatch{SnoozedUntil: &until})
+	if err != nil {
+		return nil, err
+	}
+	return modelPrefs(p), nil
+}
+
+// CancelSnooze is the resolver for the cancelSnooze field.
+func (r *mutationResolver) CancelSnooze(ctx context.Context) (*model.NotificationPreferences, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	p, err := r.NotifPrefs.Set(ctx, principal, notifprefs.PrefsPatch{ClearSnooze: true})
+	if err != nil {
+		return nil, err
+	}
+	return modelPrefs(p), nil
+}
+
+// RenameDevice is the resolver for the renameDevice field.
+func (r *mutationResolver) RenameDevice(ctx context.Context, deviceID string, displayName string) (*model.Device, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	id, err := parseDeviceID(deviceID)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := r.DB.Exec(ctx, `
+        UPDATE device_tokens SET display_name = $1, updated_at = now()
+        WHERE id = $2 AND principal_id = $3
+    `, displayName, id, principal); err != nil {
+		return nil, fmt.Errorf("rename device: %w", err)
+	}
+	return r.loadDeviceForUser(ctx, principal, id)
+}
+
+// SetDevicePushPrefs is the resolver for the setDevicePushPrefs field.
+func (r *mutationResolver) SetDevicePushPrefs(ctx context.Context, input model.SetDevicePushPrefsInput) (*model.Device, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	id, err := parseDeviceID(input.DeviceID)
+	if err != nil {
+		return nil, err
+	}
+	// Read-modify-write the JSONB filter inside a tx with FOR UPDATE
+	// so concurrent writes from multiple devices don't lose siblings.
+	tx, err := r.DB.BeginTx(ctx, pgx.TxOptions{})
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	var existing []byte
+	var pushEnabled bool
+	if err := tx.QueryRow(ctx, `
+        SELECT push_filter, push_enabled FROM device_tokens
+        WHERE id = $1 AND principal_id = $2 FOR UPDATE
+    `, id, principal).Scan(&existing, &pushEnabled); err != nil {
+		return nil, fmt.Errorf("load device: %w", err)
+	}
+	if input.PushEnabled != nil {
+		pushEnabled = *input.PushEnabled
+	}
+	merged := existing
+	if input.PushFilter != nil {
+		merged, err = pushFilterMergeJSON(existing, input.PushFilter)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if _, err := tx.Exec(ctx, `
+        UPDATE device_tokens
+           SET push_enabled = $1, push_filter = $2::jsonb, updated_at = now()
+         WHERE id = $3 AND principal_id = $4
+    `, pushEnabled, merged, id, principal); err != nil {
+		return nil, fmt.Errorf("update device prefs: %w", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return nil, err
+	}
+	return r.loadDeviceForUser(ctx, principal, id)
+}
+
+// UnregisterDevice is the resolver for the unregisterDevice field.
+func (r *mutationResolver) UnregisterDevice(ctx context.Context, deviceID string) (bool, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return false, err
+	}
+	id, err := parseDeviceID(deviceID)
+	if err != nil {
+		return false, err
+	}
+	if _, err := r.DB.Exec(ctx, `
+        DELETE FROM device_tokens WHERE id = $1 AND principal_id = $2
+    `, id, principal); err != nil {
+		return false, fmt.Errorf("unregister device: %w", err)
+	}
+	return true, nil
+}
+
 // Impersonate is the resolver for the impersonate field.
 func (r *mutationResolver) Impersonate(ctx context.Context, principalID string, reason string) (*model.ImpersonationState, error) {
 	if _, err := requireIdentity(ctx); err != nil {
@@ -1930,6 +2102,126 @@ func (r *queryResolver) Notifications(ctx context.Context, first *int, after *st
 	return r.loadInbox(ctx, identity.EffectiveID, first, filter)
 }
 
+// MyNotificationPreferences is the resolver for the myNotificationPreferences field.
+func (r *queryResolver) MyNotificationPreferences(ctx context.Context) (*model.NotificationPreferences, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	p, err := r.NotifPrefs.Get(ctx, principal)
+	if err != nil {
+		return nil, err
+	}
+	return modelPrefs(p), nil
+}
+
+// MyTagNotificationOverrides is the resolver for the myTagNotificationOverrides field.
+func (r *queryResolver) MyTagNotificationOverrides(ctx context.Context) ([]*model.TagNotificationOverride, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := r.DB.Query(ctx, `
+        SELECT s.tag_id, s.cascade, s.force_mute, s.bypass_dnd, s.channels
+        FROM subscriptions s
+        WHERE s.principal_id = $1
+        ORDER BY s.tag_id
+    `, principal)
+	if err != nil {
+		return nil, fmt.Errorf("list overrides: %w", err)
+	}
+	defer rows.Close()
+	out := []*model.TagNotificationOverride{}
+	for rows.Next() {
+		var (
+			tagID                         int64
+			cascade, forceMute, bypassDND bool
+			channelsJSON                  []byte
+		)
+		if err := rows.Scan(&tagID, &cascade, &forceMute, &bypassDND, &channelsJSON); err != nil {
+			return nil, err
+		}
+		matrix := notifprefs.ChannelMatrix{}
+		if len(channelsJSON) > 0 {
+			raw := map[string]map[string]bool{}
+			if err := json.Unmarshal(channelsJSON, &raw); err == nil {
+				for c, row := range raw {
+					m := map[string]bool{}
+					for k, v := range row {
+						m[k] = v
+					}
+					matrix[notifprefs.Channel(c)] = m
+				}
+			}
+		}
+		tagModel, err := r.loadTagShallow(ctx, tagID)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, modelTagOverride(tagModel, &notifprefs.TagPrefs{
+			PrincipalID: principal,
+			TagID:       tagID,
+			Cascade:     cascade,
+			ForceMute:   forceMute,
+			BypassDND:   bypassDND,
+			Channels:    matrix,
+		}))
+	}
+	return out, rows.Err()
+}
+
+// MyTagNotificationOverride is the resolver for the myTagNotificationOverride field.
+func (r *queryResolver) MyTagNotificationOverride(ctx context.Context, tagID string) (*model.TagNotificationOverride, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	id, err := ids.ParseAs(ids.KindTag, tagID)
+	if err != nil {
+		return nil, fmt.Errorf("tag id: %w", err)
+	}
+	tp, err := r.NotifPrefs.GetTagOverride(ctx, principal, id)
+	if err != nil {
+		return nil, err
+	}
+	if tp == nil {
+		return nil, nil
+	}
+	tagModel, err := r.loadTagShallow(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	return modelTagOverride(tagModel, tp), nil
+}
+
+// MyDevices is the resolver for the myDevices field.
+func (r *queryResolver) MyDevices(ctx context.Context) ([]*model.Device, error) {
+	principal, err := requireUser(ctx)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := r.DB.Query(ctx, `
+        SELECT id, display_name, platform, registered_at, last_seen_at,
+               push_enabled, push_filter
+        FROM device_tokens WHERE principal_id = $1
+        ORDER BY last_seen_at DESC
+    `, principal)
+	if err != nil {
+		return nil, fmt.Errorf("list devices: %w", err)
+	}
+	defer rows.Close()
+	out := []*model.Device{}
+	for rows.Next() {
+		var dr deviceRow
+		if err := rows.Scan(&dr.ID, &dr.DisplayName, &dr.Platform, &dr.RegisteredAt, &dr.LastSeenAt,
+			&dr.PushEnabled, &dr.PushFilterJSON); err != nil {
+			return nil, err
+		}
+		out = append(out, modelDevice(dr, "", false))
+	}
+	return out, rows.Err()
+}
+
 // Search is the resolver for the search field.
 func (r *queryResolver) Search(ctx context.Context, query string, kinds []model.SearchKind, first *int) (*model.SearchConnection, error) {
 	identity, err := requireIdentity(ctx)
@@ -2427,19 +2719,6 @@ func (r *subscriptionResolver) RoomChanged(ctx context.Context) (<-chan *model.C
 		}
 	}()
 	return out, nil
-}
-
-func mapRoomChangeKind(s string) model.ChatRoomChangeKind {
-	switch s {
-	case "room_created":
-		return model.ChatRoomChangeKindRoomCreated
-	case "message_added":
-		return model.ChatRoomChangeKindMessageAdded
-	case "archived":
-		return model.ChatRoomChangeKindArchived
-	default:
-		return model.ChatRoomChangeKindParticipantChanged
-	}
 }
 
 // Children is the resolver for the children field.

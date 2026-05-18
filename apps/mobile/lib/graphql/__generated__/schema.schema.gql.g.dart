@@ -64,8 +64,6 @@ const GSubscriptionUrgency _$gSubscriptionUrgencyNORMAL =
     const GSubscriptionUrgency._('NORMAL');
 const GSubscriptionUrgency _$gSubscriptionUrgencyLOW =
     const GSubscriptionUrgency._('LOW');
-const GSubscriptionUrgency _$gSubscriptionUrgencyMUTE =
-    const GSubscriptionUrgency._('MUTE');
 
 GSubscriptionUrgency _$gSubscriptionUrgencyValueOf(String name) {
   switch (name) {
@@ -75,8 +73,6 @@ GSubscriptionUrgency _$gSubscriptionUrgencyValueOf(String name) {
       return _$gSubscriptionUrgencyNORMAL;
     case 'LOW':
       return _$gSubscriptionUrgencyLOW;
-    case 'MUTE':
-      return _$gSubscriptionUrgencyMUTE;
     default:
       throw ArgumentError(name);
   }
@@ -87,7 +83,6 @@ final BuiltSet<GSubscriptionUrgency> _$gSubscriptionUrgencyValues =
   _$gSubscriptionUrgencyHIGH,
   _$gSubscriptionUrgencyNORMAL,
   _$gSubscriptionUrgencyLOW,
-  _$gSubscriptionUrgencyMUTE,
 ]);
 
 const GPrincipalKind _$gPrincipalKindUSER = const GPrincipalKind._('USER');
@@ -350,6 +345,59 @@ final BuiltSet<GPostSort> _$gPostSortValues =
   _$gPostSortACTIVE,
 ]);
 
+const GNotificationChannel _$gNotificationChannelINBOX =
+    const GNotificationChannel._('INBOX');
+const GNotificationChannel _$gNotificationChannelREALTIME =
+    const GNotificationChannel._('REALTIME');
+const GNotificationChannel _$gNotificationChannelPUSH =
+    const GNotificationChannel._('PUSH');
+const GNotificationChannel _$gNotificationChannelEMAIL =
+    const GNotificationChannel._('EMAIL');
+
+GNotificationChannel _$gNotificationChannelValueOf(String name) {
+  switch (name) {
+    case 'INBOX':
+      return _$gNotificationChannelINBOX;
+    case 'REALTIME':
+      return _$gNotificationChannelREALTIME;
+    case 'PUSH':
+      return _$gNotificationChannelPUSH;
+    case 'EMAIL':
+      return _$gNotificationChannelEMAIL;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<GNotificationChannel> _$gNotificationChannelValues =
+    BuiltSet<GNotificationChannel>(const <GNotificationChannel>[
+  _$gNotificationChannelINBOX,
+  _$gNotificationChannelREALTIME,
+  _$gNotificationChannelPUSH,
+  _$gNotificationChannelEMAIL,
+]);
+
+const GQuietHoursMode _$gQuietHoursModeSUPPRESS =
+    const GQuietHoursMode._('SUPPRESS');
+const GQuietHoursMode _$gQuietHoursModeDEFER = const GQuietHoursMode._('DEFER');
+
+GQuietHoursMode _$gQuietHoursModeValueOf(String name) {
+  switch (name) {
+    case 'SUPPRESS':
+      return _$gQuietHoursModeSUPPRESS;
+    case 'DEFER':
+      return _$gQuietHoursModeDEFER;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<GQuietHoursMode> _$gQuietHoursModeValues =
+    BuiltSet<GQuietHoursMode>(const <GQuietHoursMode>[
+  _$gQuietHoursModeSUPPRESS,
+  _$gQuietHoursModeDEFER,
+]);
+
 const GChatRoomChangeKind _$gChatRoomChangeKindROOM_CREATED =
     const GChatRoomChangeKind._('ROOM_CREATED');
 const GChatRoomChangeKind _$gChatRoomChangeKindMESSAGE_ADDED =
@@ -408,6 +456,26 @@ Serializer<GSetTagFeedSettingsInput> _$gSetTagFeedSettingsInputSerializer =
     _$GSetTagFeedSettingsInputSerializer();
 Serializer<GNotificationFilter> _$gNotificationFilterSerializer =
     _$GNotificationFilterSerializer();
+Serializer<GNotificationChannel> _$gNotificationChannelSerializer =
+    _$GNotificationChannelSerializer();
+Serializer<GQuietHoursMode> _$gQuietHoursModeSerializer =
+    _$GQuietHoursModeSerializer();
+Serializer<GChannelPrefsInput> _$gChannelPrefsInputSerializer =
+    _$GChannelPrefsInputSerializer();
+Serializer<GReasonChannelMatrixInput> _$gReasonChannelMatrixInputSerializer =
+    _$GReasonChannelMatrixInputSerializer();
+Serializer<GQuietHoursInput> _$gQuietHoursInputSerializer =
+    _$GQuietHoursInputSerializer();
+Serializer<GSetNotificationPreferencesInput>
+    _$gSetNotificationPreferencesInputSerializer =
+    _$GSetNotificationPreferencesInputSerializer();
+Serializer<GSetTagNotificationOverrideInput>
+    _$gSetTagNotificationOverrideInputSerializer =
+    _$GSetTagNotificationOverrideInputSerializer();
+Serializer<GReasonPushFilterInput> _$gReasonPushFilterInputSerializer =
+    _$GReasonPushFilterInputSerializer();
+Serializer<GSetDevicePushPrefsInput> _$gSetDevicePushPrefsInputSerializer =
+    _$GSetDevicePushPrefsInputSerializer();
 Serializer<GIssueAttachmentUploadInput>
     _$gIssueAttachmentUploadInputSerializer =
     _$GIssueAttachmentUploadInputSerializer();
@@ -784,6 +852,613 @@ class _$GNotificationFilterSerializer
                   specifiedType: const FullType(
                       BuiltList, const [const FullType(GNotificationReason)]))!
               as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GNotificationChannelSerializer
+    implements PrimitiveSerializer<GNotificationChannel> {
+  @override
+  final Iterable<Type> types = const <Type>[GNotificationChannel];
+  @override
+  final String wireName = 'GNotificationChannel';
+
+  @override
+  Object serialize(Serializers serializers, GNotificationChannel object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.name;
+
+  @override
+  GNotificationChannel deserialize(Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      GNotificationChannel.valueOf(serialized as String);
+}
+
+class _$GQuietHoursModeSerializer
+    implements PrimitiveSerializer<GQuietHoursMode> {
+  @override
+  final Iterable<Type> types = const <Type>[GQuietHoursMode];
+  @override
+  final String wireName = 'GQuietHoursMode';
+
+  @override
+  Object serialize(Serializers serializers, GQuietHoursMode object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.name;
+
+  @override
+  GQuietHoursMode deserialize(Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      GQuietHoursMode.valueOf(serialized as String);
+}
+
+class _$GChannelPrefsInputSerializer
+    implements StructuredSerializer<GChannelPrefsInput> {
+  @override
+  final Iterable<Type> types = const [GChannelPrefsInput, _$GChannelPrefsInput];
+  @override
+  final String wireName = 'GChannelPrefsInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GChannelPrefsInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[];
+    Object? value;
+    value = object.inbox;
+    if (value != null) {
+      result
+        ..add('inbox')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.realtime;
+    if (value != null) {
+      result
+        ..add('realtime')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.push;
+    if (value != null) {
+      result
+        ..add('push')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.email;
+    if (value != null) {
+      result
+        ..add('email')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    return result;
+  }
+
+  @override
+  GChannelPrefsInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GChannelPrefsInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'inbox':
+          result.inbox = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'realtime':
+          result.realtime = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'push':
+          result.push = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'email':
+          result.email = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GReasonChannelMatrixInputSerializer
+    implements StructuredSerializer<GReasonChannelMatrixInput> {
+  @override
+  final Iterable<Type> types = const [
+    GReasonChannelMatrixInput,
+    _$GReasonChannelMatrixInput
+  ];
+  @override
+  final String wireName = 'GReasonChannelMatrixInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GReasonChannelMatrixInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[];
+    Object? value;
+    value = object.assignment;
+    if (value != null) {
+      result
+        ..add('assignment')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GChannelPrefsInput)));
+    }
+    value = object.mention;
+    if (value != null) {
+      result
+        ..add('mention')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GChannelPrefsInput)));
+    }
+    value = object.watcher;
+    if (value != null) {
+      result
+        ..add('watcher')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GChannelPrefsInput)));
+    }
+    value = object.tagSubscription;
+    if (value != null) {
+      result
+        ..add('tagSubscription')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GChannelPrefsInput)));
+    }
+    value = object.dm;
+    if (value != null) {
+      result
+        ..add('dm')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GChannelPrefsInput)));
+    }
+    return result;
+  }
+
+  @override
+  GReasonChannelMatrixInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GReasonChannelMatrixInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'assignment':
+          result.assignment.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GChannelPrefsInput))!
+              as GChannelPrefsInput);
+          break;
+        case 'mention':
+          result.mention.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GChannelPrefsInput))!
+              as GChannelPrefsInput);
+          break;
+        case 'watcher':
+          result.watcher.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GChannelPrefsInput))!
+              as GChannelPrefsInput);
+          break;
+        case 'tagSubscription':
+          result.tagSubscription.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GChannelPrefsInput))!
+              as GChannelPrefsInput);
+          break;
+        case 'dm':
+          result.dm.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GChannelPrefsInput))!
+              as GChannelPrefsInput);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GQuietHoursInputSerializer
+    implements StructuredSerializer<GQuietHoursInput> {
+  @override
+  final Iterable<Type> types = const [GQuietHoursInput, _$GQuietHoursInput];
+  @override
+  final String wireName = 'GQuietHoursInput';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GQuietHoursInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'startMinuteOfDay',
+      serializers.serialize(object.startMinuteOfDay,
+          specifiedType: const FullType(int)),
+      'endMinuteOfDay',
+      serializers.serialize(object.endMinuteOfDay,
+          specifiedType: const FullType(int)),
+      'timezone',
+      serializers.serialize(object.timezone,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.mode;
+    if (value != null) {
+      result
+        ..add('mode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GQuietHoursMode)));
+    }
+    return result;
+  }
+
+  @override
+  GQuietHoursInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GQuietHoursInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'startMinuteOfDay':
+          result.startMinuteOfDay = serializers.deserialize(value,
+              specifiedType: const FullType(int))! as int;
+          break;
+        case 'endMinuteOfDay':
+          result.endMinuteOfDay = serializers.deserialize(value,
+              specifiedType: const FullType(int))! as int;
+          break;
+        case 'timezone':
+          result.timezone = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'mode':
+          result.mode = serializers.deserialize(value,
+                  specifiedType: const FullType(GQuietHoursMode))
+              as GQuietHoursMode?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GSetNotificationPreferencesInputSerializer
+    implements StructuredSerializer<GSetNotificationPreferencesInput> {
+  @override
+  final Iterable<Type> types = const [
+    GSetNotificationPreferencesInput,
+    _$GSetNotificationPreferencesInput
+  ];
+  @override
+  final String wireName = 'GSetNotificationPreferencesInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GSetNotificationPreferencesInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[];
+    Object? value;
+    value = object.reasons;
+    if (value != null) {
+      result
+        ..add('reasons')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GReasonChannelMatrixInput)));
+    }
+    value = object.quietHours;
+    if (value != null) {
+      result
+        ..add('quietHours')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GQuietHoursInput)));
+    }
+    value = object.clearQuietHours;
+    if (value != null) {
+      result
+        ..add('clearQuietHours')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    return result;
+  }
+
+  @override
+  GSetNotificationPreferencesInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GSetNotificationPreferencesInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'reasons':
+          result.reasons.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GReasonChannelMatrixInput))!
+              as GReasonChannelMatrixInput);
+          break;
+        case 'quietHours':
+          result.quietHours.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GQuietHoursInput))!
+              as GQuietHoursInput);
+          break;
+        case 'clearQuietHours':
+          result.clearQuietHours = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GSetTagNotificationOverrideInputSerializer
+    implements StructuredSerializer<GSetTagNotificationOverrideInput> {
+  @override
+  final Iterable<Type> types = const [
+    GSetTagNotificationOverrideInput,
+    _$GSetTagNotificationOverrideInput
+  ];
+  @override
+  final String wireName = 'GSetTagNotificationOverrideInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GSetTagNotificationOverrideInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'tagId',
+      serializers.serialize(object.tagId,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.reasons;
+    if (value != null) {
+      result
+        ..add('reasons')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GReasonChannelMatrixInput)));
+    }
+    value = object.cascade;
+    if (value != null) {
+      result
+        ..add('cascade')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.forceMute;
+    if (value != null) {
+      result
+        ..add('forceMute')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.bypassDnd;
+    if (value != null) {
+      result
+        ..add('bypassDnd')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    return result;
+  }
+
+  @override
+  GSetTagNotificationOverrideInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GSetTagNotificationOverrideInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'tagId':
+          result.tagId = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'reasons':
+          result.reasons.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GReasonChannelMatrixInput))!
+              as GReasonChannelMatrixInput);
+          break;
+        case 'cascade':
+          result.cascade = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'forceMute':
+          result.forceMute = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'bypassDnd':
+          result.bypassDnd = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GReasonPushFilterInputSerializer
+    implements StructuredSerializer<GReasonPushFilterInput> {
+  @override
+  final Iterable<Type> types = const [
+    GReasonPushFilterInput,
+    _$GReasonPushFilterInput
+  ];
+  @override
+  final String wireName = 'GReasonPushFilterInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GReasonPushFilterInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[];
+    Object? value;
+    value = object.assignment;
+    if (value != null) {
+      result
+        ..add('assignment')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.mention;
+    if (value != null) {
+      result
+        ..add('mention')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.watcher;
+    if (value != null) {
+      result
+        ..add('watcher')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.tagSubscription;
+    if (value != null) {
+      result
+        ..add('tagSubscription')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.dm;
+    if (value != null) {
+      result
+        ..add('dm')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    return result;
+  }
+
+  @override
+  GReasonPushFilterInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GReasonPushFilterInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'assignment':
+          result.assignment = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'mention':
+          result.mention = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'watcher':
+          result.watcher = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'tagSubscription':
+          result.tagSubscription = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'dm':
+          result.dm = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GSetDevicePushPrefsInputSerializer
+    implements StructuredSerializer<GSetDevicePushPrefsInput> {
+  @override
+  final Iterable<Type> types = const [
+    GSetDevicePushPrefsInput,
+    _$GSetDevicePushPrefsInput
+  ];
+  @override
+  final String wireName = 'GSetDevicePushPrefsInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GSetDevicePushPrefsInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'deviceId',
+      serializers.serialize(object.deviceId,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.pushEnabled;
+    if (value != null) {
+      result
+        ..add('pushEnabled')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.pushFilter;
+    if (value != null) {
+      result
+        ..add('pushFilter')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GReasonPushFilterInput)));
+    }
+    return result;
+  }
+
+  @override
+  GSetDevicePushPrefsInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = GSetDevicePushPrefsInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'deviceId':
+          result.deviceId = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'pushEnabled':
+          result.pushEnabled = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'pushFilter':
+          result.pushFilter.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GReasonPushFilterInput))!
+              as GReasonPushFilterInput);
           break;
       }
     }
@@ -1211,14 +1886,6 @@ class _$GSubscribeTagInputSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(GSubscriptionUrgency)));
     }
-    value = object.reasonFilter;
-    if (value != null) {
-      result
-        ..add('reasonFilter')
-        ..add(serializers.serialize(value,
-            specifiedType:
-                const FullType(BuiltList, const [const FullType(String)])));
-    }
     return result;
   }
 
@@ -1246,12 +1913,6 @@ class _$GSubscribeTagInputSerializer
           result.urgency = serializers.deserialize(value,
                   specifiedType: const FullType(GSubscriptionUrgency))
               as GSubscriptionUrgency?;
-          break;
-        case 'reasonFilter':
-          result.reasonFilter.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(String)]))!
-              as BuiltList<Object?>);
           break;
       }
     }
@@ -2317,6 +2978,950 @@ class GNotificationFilterBuilder
   }
 }
 
+class _$GChannelPrefsInput extends GChannelPrefsInput {
+  @override
+  final bool? inbox;
+  @override
+  final bool? realtime;
+  @override
+  final bool? push;
+  @override
+  final bool? email;
+
+  factory _$GChannelPrefsInput(
+          [void Function(GChannelPrefsInputBuilder)? updates]) =>
+      (GChannelPrefsInputBuilder()..update(updates))._build();
+
+  _$GChannelPrefsInput._({this.inbox, this.realtime, this.push, this.email})
+      : super._();
+  @override
+  GChannelPrefsInput rebuild(
+          void Function(GChannelPrefsInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GChannelPrefsInputBuilder toBuilder() =>
+      GChannelPrefsInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GChannelPrefsInput &&
+        inbox == other.inbox &&
+        realtime == other.realtime &&
+        push == other.push &&
+        email == other.email;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, inbox.hashCode);
+    _$hash = $jc(_$hash, realtime.hashCode);
+    _$hash = $jc(_$hash, push.hashCode);
+    _$hash = $jc(_$hash, email.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GChannelPrefsInput')
+          ..add('inbox', inbox)
+          ..add('realtime', realtime)
+          ..add('push', push)
+          ..add('email', email))
+        .toString();
+  }
+}
+
+class GChannelPrefsInputBuilder
+    implements Builder<GChannelPrefsInput, GChannelPrefsInputBuilder> {
+  _$GChannelPrefsInput? _$v;
+
+  bool? _inbox;
+  bool? get inbox => _$this._inbox;
+  set inbox(bool? inbox) => _$this._inbox = inbox;
+
+  bool? _realtime;
+  bool? get realtime => _$this._realtime;
+  set realtime(bool? realtime) => _$this._realtime = realtime;
+
+  bool? _push;
+  bool? get push => _$this._push;
+  set push(bool? push) => _$this._push = push;
+
+  bool? _email;
+  bool? get email => _$this._email;
+  set email(bool? email) => _$this._email = email;
+
+  GChannelPrefsInputBuilder();
+
+  GChannelPrefsInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _inbox = $v.inbox;
+      _realtime = $v.realtime;
+      _push = $v.push;
+      _email = $v.email;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GChannelPrefsInput other) {
+    _$v = other as _$GChannelPrefsInput;
+  }
+
+  @override
+  void update(void Function(GChannelPrefsInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GChannelPrefsInput build() => _build();
+
+  _$GChannelPrefsInput _build() {
+    final _$result = _$v ??
+        _$GChannelPrefsInput._(
+          inbox: inbox,
+          realtime: realtime,
+          push: push,
+          email: email,
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GReasonChannelMatrixInput extends GReasonChannelMatrixInput {
+  @override
+  final GChannelPrefsInput? assignment;
+  @override
+  final GChannelPrefsInput? mention;
+  @override
+  final GChannelPrefsInput? watcher;
+  @override
+  final GChannelPrefsInput? tagSubscription;
+  @override
+  final GChannelPrefsInput? dm;
+
+  factory _$GReasonChannelMatrixInput(
+          [void Function(GReasonChannelMatrixInputBuilder)? updates]) =>
+      (GReasonChannelMatrixInputBuilder()..update(updates))._build();
+
+  _$GReasonChannelMatrixInput._(
+      {this.assignment,
+      this.mention,
+      this.watcher,
+      this.tagSubscription,
+      this.dm})
+      : super._();
+  @override
+  GReasonChannelMatrixInput rebuild(
+          void Function(GReasonChannelMatrixInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GReasonChannelMatrixInputBuilder toBuilder() =>
+      GReasonChannelMatrixInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GReasonChannelMatrixInput &&
+        assignment == other.assignment &&
+        mention == other.mention &&
+        watcher == other.watcher &&
+        tagSubscription == other.tagSubscription &&
+        dm == other.dm;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, assignment.hashCode);
+    _$hash = $jc(_$hash, mention.hashCode);
+    _$hash = $jc(_$hash, watcher.hashCode);
+    _$hash = $jc(_$hash, tagSubscription.hashCode);
+    _$hash = $jc(_$hash, dm.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GReasonChannelMatrixInput')
+          ..add('assignment', assignment)
+          ..add('mention', mention)
+          ..add('watcher', watcher)
+          ..add('tagSubscription', tagSubscription)
+          ..add('dm', dm))
+        .toString();
+  }
+}
+
+class GReasonChannelMatrixInputBuilder
+    implements
+        Builder<GReasonChannelMatrixInput, GReasonChannelMatrixInputBuilder> {
+  _$GReasonChannelMatrixInput? _$v;
+
+  GChannelPrefsInputBuilder? _assignment;
+  GChannelPrefsInputBuilder get assignment =>
+      _$this._assignment ??= GChannelPrefsInputBuilder();
+  set assignment(GChannelPrefsInputBuilder? assignment) =>
+      _$this._assignment = assignment;
+
+  GChannelPrefsInputBuilder? _mention;
+  GChannelPrefsInputBuilder get mention =>
+      _$this._mention ??= GChannelPrefsInputBuilder();
+  set mention(GChannelPrefsInputBuilder? mention) => _$this._mention = mention;
+
+  GChannelPrefsInputBuilder? _watcher;
+  GChannelPrefsInputBuilder get watcher =>
+      _$this._watcher ??= GChannelPrefsInputBuilder();
+  set watcher(GChannelPrefsInputBuilder? watcher) => _$this._watcher = watcher;
+
+  GChannelPrefsInputBuilder? _tagSubscription;
+  GChannelPrefsInputBuilder get tagSubscription =>
+      _$this._tagSubscription ??= GChannelPrefsInputBuilder();
+  set tagSubscription(GChannelPrefsInputBuilder? tagSubscription) =>
+      _$this._tagSubscription = tagSubscription;
+
+  GChannelPrefsInputBuilder? _dm;
+  GChannelPrefsInputBuilder get dm =>
+      _$this._dm ??= GChannelPrefsInputBuilder();
+  set dm(GChannelPrefsInputBuilder? dm) => _$this._dm = dm;
+
+  GReasonChannelMatrixInputBuilder();
+
+  GReasonChannelMatrixInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _assignment = $v.assignment?.toBuilder();
+      _mention = $v.mention?.toBuilder();
+      _watcher = $v.watcher?.toBuilder();
+      _tagSubscription = $v.tagSubscription?.toBuilder();
+      _dm = $v.dm?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GReasonChannelMatrixInput other) {
+    _$v = other as _$GReasonChannelMatrixInput;
+  }
+
+  @override
+  void update(void Function(GReasonChannelMatrixInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GReasonChannelMatrixInput build() => _build();
+
+  _$GReasonChannelMatrixInput _build() {
+    _$GReasonChannelMatrixInput _$result;
+    try {
+      _$result = _$v ??
+          _$GReasonChannelMatrixInput._(
+            assignment: _assignment?.build(),
+            mention: _mention?.build(),
+            watcher: _watcher?.build(),
+            tagSubscription: _tagSubscription?.build(),
+            dm: _dm?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'assignment';
+        _assignment?.build();
+        _$failedField = 'mention';
+        _mention?.build();
+        _$failedField = 'watcher';
+        _watcher?.build();
+        _$failedField = 'tagSubscription';
+        _tagSubscription?.build();
+        _$failedField = 'dm';
+        _dm?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GReasonChannelMatrixInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GQuietHoursInput extends GQuietHoursInput {
+  @override
+  final int startMinuteOfDay;
+  @override
+  final int endMinuteOfDay;
+  @override
+  final String timezone;
+  @override
+  final GQuietHoursMode? mode;
+
+  factory _$GQuietHoursInput(
+          [void Function(GQuietHoursInputBuilder)? updates]) =>
+      (GQuietHoursInputBuilder()..update(updates))._build();
+
+  _$GQuietHoursInput._(
+      {required this.startMinuteOfDay,
+      required this.endMinuteOfDay,
+      required this.timezone,
+      this.mode})
+      : super._();
+  @override
+  GQuietHoursInput rebuild(void Function(GQuietHoursInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GQuietHoursInputBuilder toBuilder() =>
+      GQuietHoursInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GQuietHoursInput &&
+        startMinuteOfDay == other.startMinuteOfDay &&
+        endMinuteOfDay == other.endMinuteOfDay &&
+        timezone == other.timezone &&
+        mode == other.mode;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, startMinuteOfDay.hashCode);
+    _$hash = $jc(_$hash, endMinuteOfDay.hashCode);
+    _$hash = $jc(_$hash, timezone.hashCode);
+    _$hash = $jc(_$hash, mode.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GQuietHoursInput')
+          ..add('startMinuteOfDay', startMinuteOfDay)
+          ..add('endMinuteOfDay', endMinuteOfDay)
+          ..add('timezone', timezone)
+          ..add('mode', mode))
+        .toString();
+  }
+}
+
+class GQuietHoursInputBuilder
+    implements Builder<GQuietHoursInput, GQuietHoursInputBuilder> {
+  _$GQuietHoursInput? _$v;
+
+  int? _startMinuteOfDay;
+  int? get startMinuteOfDay => _$this._startMinuteOfDay;
+  set startMinuteOfDay(int? startMinuteOfDay) =>
+      _$this._startMinuteOfDay = startMinuteOfDay;
+
+  int? _endMinuteOfDay;
+  int? get endMinuteOfDay => _$this._endMinuteOfDay;
+  set endMinuteOfDay(int? endMinuteOfDay) =>
+      _$this._endMinuteOfDay = endMinuteOfDay;
+
+  String? _timezone;
+  String? get timezone => _$this._timezone;
+  set timezone(String? timezone) => _$this._timezone = timezone;
+
+  GQuietHoursMode? _mode;
+  GQuietHoursMode? get mode => _$this._mode;
+  set mode(GQuietHoursMode? mode) => _$this._mode = mode;
+
+  GQuietHoursInputBuilder();
+
+  GQuietHoursInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _startMinuteOfDay = $v.startMinuteOfDay;
+      _endMinuteOfDay = $v.endMinuteOfDay;
+      _timezone = $v.timezone;
+      _mode = $v.mode;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GQuietHoursInput other) {
+    _$v = other as _$GQuietHoursInput;
+  }
+
+  @override
+  void update(void Function(GQuietHoursInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GQuietHoursInput build() => _build();
+
+  _$GQuietHoursInput _build() {
+    final _$result = _$v ??
+        _$GQuietHoursInput._(
+          startMinuteOfDay: BuiltValueNullFieldError.checkNotNull(
+              startMinuteOfDay, r'GQuietHoursInput', 'startMinuteOfDay'),
+          endMinuteOfDay: BuiltValueNullFieldError.checkNotNull(
+              endMinuteOfDay, r'GQuietHoursInput', 'endMinuteOfDay'),
+          timezone: BuiltValueNullFieldError.checkNotNull(
+              timezone, r'GQuietHoursInput', 'timezone'),
+          mode: mode,
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GSetNotificationPreferencesInput
+    extends GSetNotificationPreferencesInput {
+  @override
+  final GReasonChannelMatrixInput? reasons;
+  @override
+  final GQuietHoursInput? quietHours;
+  @override
+  final bool? clearQuietHours;
+
+  factory _$GSetNotificationPreferencesInput(
+          [void Function(GSetNotificationPreferencesInputBuilder)? updates]) =>
+      (GSetNotificationPreferencesInputBuilder()..update(updates))._build();
+
+  _$GSetNotificationPreferencesInput._(
+      {this.reasons, this.quietHours, this.clearQuietHours})
+      : super._();
+  @override
+  GSetNotificationPreferencesInput rebuild(
+          void Function(GSetNotificationPreferencesInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GSetNotificationPreferencesInputBuilder toBuilder() =>
+      GSetNotificationPreferencesInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GSetNotificationPreferencesInput &&
+        reasons == other.reasons &&
+        quietHours == other.quietHours &&
+        clearQuietHours == other.clearQuietHours;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, reasons.hashCode);
+    _$hash = $jc(_$hash, quietHours.hashCode);
+    _$hash = $jc(_$hash, clearQuietHours.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GSetNotificationPreferencesInput')
+          ..add('reasons', reasons)
+          ..add('quietHours', quietHours)
+          ..add('clearQuietHours', clearQuietHours))
+        .toString();
+  }
+}
+
+class GSetNotificationPreferencesInputBuilder
+    implements
+        Builder<GSetNotificationPreferencesInput,
+            GSetNotificationPreferencesInputBuilder> {
+  _$GSetNotificationPreferencesInput? _$v;
+
+  GReasonChannelMatrixInputBuilder? _reasons;
+  GReasonChannelMatrixInputBuilder get reasons =>
+      _$this._reasons ??= GReasonChannelMatrixInputBuilder();
+  set reasons(GReasonChannelMatrixInputBuilder? reasons) =>
+      _$this._reasons = reasons;
+
+  GQuietHoursInputBuilder? _quietHours;
+  GQuietHoursInputBuilder get quietHours =>
+      _$this._quietHours ??= GQuietHoursInputBuilder();
+  set quietHours(GQuietHoursInputBuilder? quietHours) =>
+      _$this._quietHours = quietHours;
+
+  bool? _clearQuietHours;
+  bool? get clearQuietHours => _$this._clearQuietHours;
+  set clearQuietHours(bool? clearQuietHours) =>
+      _$this._clearQuietHours = clearQuietHours;
+
+  GSetNotificationPreferencesInputBuilder();
+
+  GSetNotificationPreferencesInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _reasons = $v.reasons?.toBuilder();
+      _quietHours = $v.quietHours?.toBuilder();
+      _clearQuietHours = $v.clearQuietHours;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GSetNotificationPreferencesInput other) {
+    _$v = other as _$GSetNotificationPreferencesInput;
+  }
+
+  @override
+  void update(void Function(GSetNotificationPreferencesInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GSetNotificationPreferencesInput build() => _build();
+
+  _$GSetNotificationPreferencesInput _build() {
+    _$GSetNotificationPreferencesInput _$result;
+    try {
+      _$result = _$v ??
+          _$GSetNotificationPreferencesInput._(
+            reasons: _reasons?.build(),
+            quietHours: _quietHours?.build(),
+            clearQuietHours: clearQuietHours,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'reasons';
+        _reasons?.build();
+        _$failedField = 'quietHours';
+        _quietHours?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GSetNotificationPreferencesInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GSetTagNotificationOverrideInput
+    extends GSetTagNotificationOverrideInput {
+  @override
+  final String tagId;
+  @override
+  final GReasonChannelMatrixInput? reasons;
+  @override
+  final bool? cascade;
+  @override
+  final bool? forceMute;
+  @override
+  final bool? bypassDnd;
+
+  factory _$GSetTagNotificationOverrideInput(
+          [void Function(GSetTagNotificationOverrideInputBuilder)? updates]) =>
+      (GSetTagNotificationOverrideInputBuilder()..update(updates))._build();
+
+  _$GSetTagNotificationOverrideInput._(
+      {required this.tagId,
+      this.reasons,
+      this.cascade,
+      this.forceMute,
+      this.bypassDnd})
+      : super._();
+  @override
+  GSetTagNotificationOverrideInput rebuild(
+          void Function(GSetTagNotificationOverrideInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GSetTagNotificationOverrideInputBuilder toBuilder() =>
+      GSetTagNotificationOverrideInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GSetTagNotificationOverrideInput &&
+        tagId == other.tagId &&
+        reasons == other.reasons &&
+        cascade == other.cascade &&
+        forceMute == other.forceMute &&
+        bypassDnd == other.bypassDnd;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, tagId.hashCode);
+    _$hash = $jc(_$hash, reasons.hashCode);
+    _$hash = $jc(_$hash, cascade.hashCode);
+    _$hash = $jc(_$hash, forceMute.hashCode);
+    _$hash = $jc(_$hash, bypassDnd.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GSetTagNotificationOverrideInput')
+          ..add('tagId', tagId)
+          ..add('reasons', reasons)
+          ..add('cascade', cascade)
+          ..add('forceMute', forceMute)
+          ..add('bypassDnd', bypassDnd))
+        .toString();
+  }
+}
+
+class GSetTagNotificationOverrideInputBuilder
+    implements
+        Builder<GSetTagNotificationOverrideInput,
+            GSetTagNotificationOverrideInputBuilder> {
+  _$GSetTagNotificationOverrideInput? _$v;
+
+  String? _tagId;
+  String? get tagId => _$this._tagId;
+  set tagId(String? tagId) => _$this._tagId = tagId;
+
+  GReasonChannelMatrixInputBuilder? _reasons;
+  GReasonChannelMatrixInputBuilder get reasons =>
+      _$this._reasons ??= GReasonChannelMatrixInputBuilder();
+  set reasons(GReasonChannelMatrixInputBuilder? reasons) =>
+      _$this._reasons = reasons;
+
+  bool? _cascade;
+  bool? get cascade => _$this._cascade;
+  set cascade(bool? cascade) => _$this._cascade = cascade;
+
+  bool? _forceMute;
+  bool? get forceMute => _$this._forceMute;
+  set forceMute(bool? forceMute) => _$this._forceMute = forceMute;
+
+  bool? _bypassDnd;
+  bool? get bypassDnd => _$this._bypassDnd;
+  set bypassDnd(bool? bypassDnd) => _$this._bypassDnd = bypassDnd;
+
+  GSetTagNotificationOverrideInputBuilder();
+
+  GSetTagNotificationOverrideInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _tagId = $v.tagId;
+      _reasons = $v.reasons?.toBuilder();
+      _cascade = $v.cascade;
+      _forceMute = $v.forceMute;
+      _bypassDnd = $v.bypassDnd;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GSetTagNotificationOverrideInput other) {
+    _$v = other as _$GSetTagNotificationOverrideInput;
+  }
+
+  @override
+  void update(void Function(GSetTagNotificationOverrideInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GSetTagNotificationOverrideInput build() => _build();
+
+  _$GSetTagNotificationOverrideInput _build() {
+    _$GSetTagNotificationOverrideInput _$result;
+    try {
+      _$result = _$v ??
+          _$GSetTagNotificationOverrideInput._(
+            tagId: BuiltValueNullFieldError.checkNotNull(
+                tagId, r'GSetTagNotificationOverrideInput', 'tagId'),
+            reasons: _reasons?.build(),
+            cascade: cascade,
+            forceMute: forceMute,
+            bypassDnd: bypassDnd,
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'reasons';
+        _reasons?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GSetTagNotificationOverrideInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GReasonPushFilterInput extends GReasonPushFilterInput {
+  @override
+  final bool? assignment;
+  @override
+  final bool? mention;
+  @override
+  final bool? watcher;
+  @override
+  final bool? tagSubscription;
+  @override
+  final bool? dm;
+
+  factory _$GReasonPushFilterInput(
+          [void Function(GReasonPushFilterInputBuilder)? updates]) =>
+      (GReasonPushFilterInputBuilder()..update(updates))._build();
+
+  _$GReasonPushFilterInput._(
+      {this.assignment,
+      this.mention,
+      this.watcher,
+      this.tagSubscription,
+      this.dm})
+      : super._();
+  @override
+  GReasonPushFilterInput rebuild(
+          void Function(GReasonPushFilterInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GReasonPushFilterInputBuilder toBuilder() =>
+      GReasonPushFilterInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GReasonPushFilterInput &&
+        assignment == other.assignment &&
+        mention == other.mention &&
+        watcher == other.watcher &&
+        tagSubscription == other.tagSubscription &&
+        dm == other.dm;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, assignment.hashCode);
+    _$hash = $jc(_$hash, mention.hashCode);
+    _$hash = $jc(_$hash, watcher.hashCode);
+    _$hash = $jc(_$hash, tagSubscription.hashCode);
+    _$hash = $jc(_$hash, dm.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GReasonPushFilterInput')
+          ..add('assignment', assignment)
+          ..add('mention', mention)
+          ..add('watcher', watcher)
+          ..add('tagSubscription', tagSubscription)
+          ..add('dm', dm))
+        .toString();
+  }
+}
+
+class GReasonPushFilterInputBuilder
+    implements Builder<GReasonPushFilterInput, GReasonPushFilterInputBuilder> {
+  _$GReasonPushFilterInput? _$v;
+
+  bool? _assignment;
+  bool? get assignment => _$this._assignment;
+  set assignment(bool? assignment) => _$this._assignment = assignment;
+
+  bool? _mention;
+  bool? get mention => _$this._mention;
+  set mention(bool? mention) => _$this._mention = mention;
+
+  bool? _watcher;
+  bool? get watcher => _$this._watcher;
+  set watcher(bool? watcher) => _$this._watcher = watcher;
+
+  bool? _tagSubscription;
+  bool? get tagSubscription => _$this._tagSubscription;
+  set tagSubscription(bool? tagSubscription) =>
+      _$this._tagSubscription = tagSubscription;
+
+  bool? _dm;
+  bool? get dm => _$this._dm;
+  set dm(bool? dm) => _$this._dm = dm;
+
+  GReasonPushFilterInputBuilder();
+
+  GReasonPushFilterInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _assignment = $v.assignment;
+      _mention = $v.mention;
+      _watcher = $v.watcher;
+      _tagSubscription = $v.tagSubscription;
+      _dm = $v.dm;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GReasonPushFilterInput other) {
+    _$v = other as _$GReasonPushFilterInput;
+  }
+
+  @override
+  void update(void Function(GReasonPushFilterInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GReasonPushFilterInput build() => _build();
+
+  _$GReasonPushFilterInput _build() {
+    final _$result = _$v ??
+        _$GReasonPushFilterInput._(
+          assignment: assignment,
+          mention: mention,
+          watcher: watcher,
+          tagSubscription: tagSubscription,
+          dm: dm,
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GSetDevicePushPrefsInput extends GSetDevicePushPrefsInput {
+  @override
+  final String deviceId;
+  @override
+  final bool? pushEnabled;
+  @override
+  final GReasonPushFilterInput? pushFilter;
+
+  factory _$GSetDevicePushPrefsInput(
+          [void Function(GSetDevicePushPrefsInputBuilder)? updates]) =>
+      (GSetDevicePushPrefsInputBuilder()..update(updates))._build();
+
+  _$GSetDevicePushPrefsInput._(
+      {required this.deviceId, this.pushEnabled, this.pushFilter})
+      : super._();
+  @override
+  GSetDevicePushPrefsInput rebuild(
+          void Function(GSetDevicePushPrefsInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GSetDevicePushPrefsInputBuilder toBuilder() =>
+      GSetDevicePushPrefsInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GSetDevicePushPrefsInput &&
+        deviceId == other.deviceId &&
+        pushEnabled == other.pushEnabled &&
+        pushFilter == other.pushFilter;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, deviceId.hashCode);
+    _$hash = $jc(_$hash, pushEnabled.hashCode);
+    _$hash = $jc(_$hash, pushFilter.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GSetDevicePushPrefsInput')
+          ..add('deviceId', deviceId)
+          ..add('pushEnabled', pushEnabled)
+          ..add('pushFilter', pushFilter))
+        .toString();
+  }
+}
+
+class GSetDevicePushPrefsInputBuilder
+    implements
+        Builder<GSetDevicePushPrefsInput, GSetDevicePushPrefsInputBuilder> {
+  _$GSetDevicePushPrefsInput? _$v;
+
+  String? _deviceId;
+  String? get deviceId => _$this._deviceId;
+  set deviceId(String? deviceId) => _$this._deviceId = deviceId;
+
+  bool? _pushEnabled;
+  bool? get pushEnabled => _$this._pushEnabled;
+  set pushEnabled(bool? pushEnabled) => _$this._pushEnabled = pushEnabled;
+
+  GReasonPushFilterInputBuilder? _pushFilter;
+  GReasonPushFilterInputBuilder get pushFilter =>
+      _$this._pushFilter ??= GReasonPushFilterInputBuilder();
+  set pushFilter(GReasonPushFilterInputBuilder? pushFilter) =>
+      _$this._pushFilter = pushFilter;
+
+  GSetDevicePushPrefsInputBuilder();
+
+  GSetDevicePushPrefsInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _deviceId = $v.deviceId;
+      _pushEnabled = $v.pushEnabled;
+      _pushFilter = $v.pushFilter?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GSetDevicePushPrefsInput other) {
+    _$v = other as _$GSetDevicePushPrefsInput;
+  }
+
+  @override
+  void update(void Function(GSetDevicePushPrefsInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GSetDevicePushPrefsInput build() => _build();
+
+  _$GSetDevicePushPrefsInput _build() {
+    _$GSetDevicePushPrefsInput _$result;
+    try {
+      _$result = _$v ??
+          _$GSetDevicePushPrefsInput._(
+            deviceId: BuiltValueNullFieldError.checkNotNull(
+                deviceId, r'GSetDevicePushPrefsInput', 'deviceId'),
+            pushEnabled: pushEnabled,
+            pushFilter: _pushFilter?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'pushFilter';
+        _pushFilter?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GSetDevicePushPrefsInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
 class _$GIssueAttachmentUploadInput extends GIssueAttachmentUploadInput {
   @override
   final GAttachmentOwnerKind ownerType;
@@ -3036,15 +4641,12 @@ class _$GSubscribeTagInput extends GSubscribeTagInput {
   final bool? cascade;
   @override
   final GSubscriptionUrgency? urgency;
-  @override
-  final BuiltList<String>? reasonFilter;
 
   factory _$GSubscribeTagInput(
           [void Function(GSubscribeTagInputBuilder)? updates]) =>
       (GSubscribeTagInputBuilder()..update(updates))._build();
 
-  _$GSubscribeTagInput._(
-      {required this.tagId, this.cascade, this.urgency, this.reasonFilter})
+  _$GSubscribeTagInput._({required this.tagId, this.cascade, this.urgency})
       : super._();
   @override
   GSubscribeTagInput rebuild(
@@ -3061,8 +4663,7 @@ class _$GSubscribeTagInput extends GSubscribeTagInput {
     return other is GSubscribeTagInput &&
         tagId == other.tagId &&
         cascade == other.cascade &&
-        urgency == other.urgency &&
-        reasonFilter == other.reasonFilter;
+        urgency == other.urgency;
   }
 
   @override
@@ -3071,7 +4672,6 @@ class _$GSubscribeTagInput extends GSubscribeTagInput {
     _$hash = $jc(_$hash, tagId.hashCode);
     _$hash = $jc(_$hash, cascade.hashCode);
     _$hash = $jc(_$hash, urgency.hashCode);
-    _$hash = $jc(_$hash, reasonFilter.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -3081,8 +4681,7 @@ class _$GSubscribeTagInput extends GSubscribeTagInput {
     return (newBuiltValueToStringHelper(r'GSubscribeTagInput')
           ..add('tagId', tagId)
           ..add('cascade', cascade)
-          ..add('urgency', urgency)
-          ..add('reasonFilter', reasonFilter))
+          ..add('urgency', urgency))
         .toString();
   }
 }
@@ -3103,12 +4702,6 @@ class GSubscribeTagInputBuilder
   GSubscriptionUrgency? get urgency => _$this._urgency;
   set urgency(GSubscriptionUrgency? urgency) => _$this._urgency = urgency;
 
-  ListBuilder<String>? _reasonFilter;
-  ListBuilder<String> get reasonFilter =>
-      _$this._reasonFilter ??= ListBuilder<String>();
-  set reasonFilter(ListBuilder<String>? reasonFilter) =>
-      _$this._reasonFilter = reasonFilter;
-
   GSubscribeTagInputBuilder();
 
   GSubscribeTagInputBuilder get _$this {
@@ -3117,7 +4710,6 @@ class GSubscribeTagInputBuilder
       _tagId = $v.tagId;
       _cascade = $v.cascade;
       _urgency = $v.urgency;
-      _reasonFilter = $v.reasonFilter?.toBuilder();
       _$v = null;
     }
     return this;
@@ -3137,27 +4729,13 @@ class GSubscribeTagInputBuilder
   GSubscribeTagInput build() => _build();
 
   _$GSubscribeTagInput _build() {
-    _$GSubscribeTagInput _$result;
-    try {
-      _$result = _$v ??
-          _$GSubscribeTagInput._(
-            tagId: BuiltValueNullFieldError.checkNotNull(
-                tagId, r'GSubscribeTagInput', 'tagId'),
-            cascade: cascade,
-            urgency: urgency,
-            reasonFilter: _reasonFilter?.build(),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'reasonFilter';
-        _reasonFilter?.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-            r'GSubscribeTagInput', _$failedField, e.toString());
-      }
-      rethrow;
-    }
+    final _$result = _$v ??
+        _$GSubscribeTagInput._(
+          tagId: BuiltValueNullFieldError.checkNotNull(
+              tagId, r'GSubscribeTagInput', 'tagId'),
+          cascade: cascade,
+          urgency: urgency,
+        );
     replace(_$result);
     return _$result;
   }

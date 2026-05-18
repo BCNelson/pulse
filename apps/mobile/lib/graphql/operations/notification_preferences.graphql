@@ -1,0 +1,102 @@
+fragment ChannelPrefsFields on ChannelPrefs {
+  inbox
+  realtime
+  push
+  email
+}
+
+fragment ReasonChannelMatrixFields on ReasonChannelMatrix {
+  assignment {
+    ...ChannelPrefsFields
+  }
+  mention {
+    ...ChannelPrefsFields
+  }
+  watcher {
+    ...ChannelPrefsFields
+  }
+  tagSubscription {
+    ...ChannelPrefsFields
+  }
+  dm {
+    ...ChannelPrefsFields
+  }
+}
+
+fragment QuietHoursFields on QuietHours {
+  startMinuteOfDay
+  endMinuteOfDay
+  timezone
+  mode
+}
+
+fragment NotificationPreferencesFields on NotificationPreferences {
+  reasons {
+    ...ReasonChannelMatrixFields
+  }
+  quietHours {
+    ...QuietHoursFields
+  }
+  snoozedUntil
+}
+
+fragment TagNotificationOverrideFields on TagNotificationOverride {
+  tag {
+    id
+    slug
+    displayName
+    path
+  }
+  reasons {
+    ...ReasonChannelMatrixFields
+  }
+  cascade
+  forceMute
+  bypassDnd
+}
+
+query MyNotificationPreferences {
+  myNotificationPreferences {
+    ...NotificationPreferencesFields
+  }
+}
+
+query MyTagNotificationOverrides {
+  myTagNotificationOverrides {
+    ...TagNotificationOverrideFields
+  }
+}
+
+query MyTagNotificationOverride($tagId: ID!) {
+  myTagNotificationOverride(tagId: $tagId) {
+    ...TagNotificationOverrideFields
+  }
+}
+
+mutation SetNotificationPreferences($input: SetNotificationPreferencesInput!) {
+  setNotificationPreferences(input: $input) {
+    ...NotificationPreferencesFields
+  }
+}
+
+mutation SetTagNotificationOverride($input: SetTagNotificationOverrideInput!) {
+  setTagNotificationOverride(input: $input) {
+    ...TagNotificationOverrideFields
+  }
+}
+
+mutation ClearTagNotificationOverride($tagId: ID!) {
+  clearTagNotificationOverride(tagId: $tagId)
+}
+
+mutation SnoozeNotifications($until: Time!) {
+  snoozeNotifications(until: $until) {
+    ...NotificationPreferencesFields
+  }
+}
+
+mutation CancelSnooze {
+  cancelSnooze {
+    ...NotificationPreferencesFields
+  }
+}

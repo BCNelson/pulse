@@ -39,7 +39,6 @@ enum SubscriptionUrgency {
   HIGH
   NORMAL
   LOW
-  MUTE
 }
 
 enum PrincipalKind {
@@ -169,7 +168,6 @@ type TagPermissions {
 type TagSubscription {
   cascade: Boolean!
   urgency: SubscriptionUrgency!
-  reasonFilter: [String!]!
 }
 
 # Per-viewer feed view preferences for a tag. Persisted via
@@ -433,6 +431,172 @@ input NotificationFilter {
   reasons: [NotificationReason!]
 }
 
+# ----- notification preferences (Phase 1) -----
+
+"""
+Delivery channels gated by the preference matrix. INBOX writes a row to
+the durable notifications log; REALTIME emits a pg_notify-driven in-app
+indicator; PUSH dispatches a mobile push. EMAIL is reserved for a future
+phase — writes to the email field are rejected today.
+Each channel is independent: INBOX off + REALTIME on yields a transient
+in-app toast with no durable record.
+"""
+enum NotificationChannel {
+  INBOX
+  REALTIME
+  PUSH
+  EMAIL
+}
+
+"""
+Behavior during quiet hours when bypass is not set on a source tag.
+SUPPRESS drops the push/realtime silently (Phase 1). DEFER (Phase 1.5)
+will hold the push until the window ends.
+"""
+enum QuietHoursMode {
+  SUPPRESS
+  DEFER
+}
+
+"""
+Per-channel on/off booleans. The resolver defaults every field to true
+when the underlying JSONB key is absent.
+"""
+type ChannelPrefs {
+  inbox: Boolean!
+  realtime: Boolean!
+  push: Boolean!
+  email: Boolean!
+}
+
+"""
+The reason × channel matrix. Each field is a ChannelPrefs for that
+notification reason. Missing JSONB cells resolve to true at decision
+time, so unsaved users see "everything on".
+"""
+type ReasonChannelMatrix {
+  assignment: ChannelPrefs!
+  mention: ChannelPrefs!
+  watcher: ChannelPrefs!
+  tagSubscription: ChannelPrefs!
+  dm: ChannelPrefs!
+}
+
+"""
+Recurring quiet-hours window in the user's IANA timezone. start > end
+wraps around midnight.
+"""
+type QuietHours {
+  startMinuteOfDay: Int!
+  endMinuteOfDay: Int!
+  timezone: String!
+  mode: QuietHoursMode!
+}
+
+"""
+Global per-principal preferences. snoozedUntil is the one-click 'pause
+all interrupts' state; when set in the future, quiet-hours treatment
+applies.
+"""
+type NotificationPreferences {
+  reasons: ReasonChannelMatrix!
+  quietHours: QuietHours
+  snoozedUntil: Time
+}
+
+"""
+Per-tag override row. The matrix is sparse: only fields explicitly set
+diverge from ancestors / global defaults. cascade=true applies the
+override to descendant tags. forceMute hard-suppresses across the
+cross-tag union (even when a sibling tag would have rescued). bypassDnd
+lets push + realtime through during the user's quiet hours / snooze.
+"""
+type TagNotificationOverride {
+  tag: Tag!
+  reasons: ReasonChannelMatrix!
+  cascade: Boolean!
+  forceMute: Boolean!
+  bypassDnd: Boolean!
+}
+
+input ChannelPrefsInput {
+  inbox: Boolean
+  realtime: Boolean
+  push: Boolean
+  email: Boolean
+}
+
+input ReasonChannelMatrixInput {
+  assignment: ChannelPrefsInput
+  mention: ChannelPrefsInput
+  watcher: ChannelPrefsInput
+  tagSubscription: ChannelPrefsInput
+  dm: ChannelPrefsInput
+}
+
+input QuietHoursInput {
+  startMinuteOfDay: Int!
+  endMinuteOfDay: Int!
+  timezone: String!
+  mode: QuietHoursMode
+}
+
+input SetNotificationPreferencesInput {
+  reasons: ReasonChannelMatrixInput
+  quietHours: QuietHoursInput
+  clearQuietHours: Boolean
+}
+
+input SetTagNotificationOverrideInput {
+  tagId: ID!
+  reasons: ReasonChannelMatrixInput
+  cascade: Boolean
+  forceMute: Boolean
+  bypassDnd: Boolean
+}
+
+"""
+Per-reason filter on a specific device. Defaults to true when the
+JSONB key is absent. Cannot re-enable a globally-off push (principal
+decision wins as a gate).
+"""
+type ReasonPushFilter {
+  assignment: Boolean!
+  mention: Boolean!
+  watcher: Boolean!
+  tagSubscription: Boolean!
+  dm: Boolean!
+}
+
+"""
+Registered push target. displayName is null until the user renames the
+device; the UI falls back to a derived label.
+"""
+type Device {
+  id: ID!
+  displayName: String
+  platform: DevicePlatform!
+  registeredAt: Time!
+  lastSeenAt: Time!
+  pushEnabled: Boolean!
+  pushFilter: ReasonPushFilter!
+  isCurrentDevice: Boolean!
+}
+
+input ReasonPushFilterInput {
+  assignment: Boolean
+  mention: Boolean
+  watcher: Boolean
+  tagSubscription: Boolean
+  dm: Boolean
+}
+
+input SetDevicePushPrefsInput {
+  deviceId: ID!
+  pushEnabled: Boolean
+  pushFilter: ReasonPushFilterInput
+}
+
 # ----- queries -----
 
 type Query {
@@ -474,6 +638,27 @@ type Query {
   viewerImpersonationState: ImpersonationState!
 
   notifications(first: Int, after: String, filter: NotificationFilter): NotificationConnection!
+
+  """
+  The viewer's global notification preferences. Returns sensible defaults
+  for unsaved users (all channels on, no quiet hours, no snooze).
+  """
+  myNotificationPreferences: NotificationPreferences!
+
+  """
+  Every tag for which the viewer has saved a notification override.
+  Ordered by tag display name.
+  """
+  myTagNotificationOverrides: [TagNotificationOverride!]!
+
+  "Override for one specific tag, or null when none is saved."
+  myTagNotificationOverride(tagId: ID!): TagNotificationOverride
+
+  """
+  The viewer's registered devices (push targets). Ordered by lastSeenAt
+  descending; the current device first when identifiable.
+  """
+  myDevices: [Device!]!
 
   search(query: String!, kinds: [SearchKind!], first: Int): SearchConnection!
   searchTags(query: String!, first: Int): [TagSearchHit!]!
@@ -574,7 +759,6 @@ input SubscribeTagInput {
   tagId: ID!
   cascade: Boolean
   urgency: SubscriptionUrgency
-  reasonFilter: [String!]
 }
 
 input PostTagInput {
@@ -781,6 +965,52 @@ type Mutation {
 
   markNotificationRead(notificationIds: [ID!]!): Int!
   markAllNotificationsRead: Int!
+
+  """
+  Update the caller's notification preferences. Only fields present in
+  the input are touched; ChannelPrefsInput inner booleans similarly use
+  sparse-merge semantics. clearQuietHours nulls the window out (since a
+  nil quietHours field would mean "no update").
+  """
+  setNotificationPreferences(input: SetNotificationPreferencesInput!): NotificationPreferences!
+
+  """
+  Set a per-tag override on the caller's subscription. cascade/forceMute/
+  bypassDnd are written when present in the input. Channel cells are
+  sparse-merged so the user can toggle one switch without disturbing
+  the rest.
+  """
+  setTagNotificationOverride(input: SetTagNotificationOverrideInput!): TagNotificationOverride!
+
+  """
+  Delete the caller's notification override on this tag. Falls back to
+  ancestors / global defaults at the next resolve.
+  """
+  clearTagNotificationOverride(tagId: ID!): Boolean!
+
+  """
+  One-click pause: suppress realtime + push until the given timestamp.
+  INBOX still writes during the snooze so the user can review what
+  happened on return.
+  """
+  snoozeNotifications(until: Time!): NotificationPreferences!
+  "Cancel the current snooze immediately."
+  cancelSnooze: NotificationPreferences!
+
+  """
+  Rename a registered device. The new label appears in the Devices UI
+  and (for transparency) in audit logs.
+  """
+  renameDevice(deviceId: ID!, displayName: String!): Device!
+
+  """
+  Update per-device push prefs (master switch + per-reason filter).
+  Sparse merge: only fields present in pushFilter are touched.
+  """
+  setDevicePushPrefs(input: SetDevicePushPrefsInput!): Device!
+
+  "Remove a registered device. Idempotent."
+  unregisterDevice(deviceId: ID!): Boolean!
 
   """
   Impersonate another principal for the current session. Reason is

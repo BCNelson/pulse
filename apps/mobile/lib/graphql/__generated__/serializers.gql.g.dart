@@ -14,6 +14,21 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GAddWorkspaceMemberReq.serializer)
       ..add(GAddWorkspaceMemberVars.serializer)
       ..add(GAttachmentOwnerKind.serializer)
+      ..add(GCancelSnoozeData.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_quietHours.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons_assignment.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons_dm.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons_mention.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons_tagSubscription.serializer)
+      ..add(GCancelSnoozeData_cancelSnooze_reasons_watcher.serializer)
+      ..add(GCancelSnoozeReq.serializer)
+      ..add(GCancelSnoozeVars.serializer)
+      ..add(GChannelPrefsFieldsData.serializer)
+      ..add(GChannelPrefsFieldsReq.serializer)
+      ..add(GChannelPrefsFieldsVars.serializer)
+      ..add(GChannelPrefsInput.serializer)
       ..add(GChatRoomChangeKind.serializer)
       ..add(GChatRoomDetailData.serializer)
       ..add(GChatRoomDetailData_chatRoom.serializer)
@@ -46,6 +61,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GChatRoomSummaryData_tags.serializer)
       ..add(GChatRoomSummaryReq.serializer)
       ..add(GChatRoomSummaryVars.serializer)
+      ..add(GClearTagNotificationOverrideData.serializer)
+      ..add(GClearTagNotificationOverrideReq.serializer)
+      ..add(GClearTagNotificationOverrideVars.serializer)
       ..add(GCommentSummaryData.serializer)
       ..add(GCommentSummaryData_author.serializer)
       ..add(GCommentSummaryData_author_homeTag.serializer)
@@ -109,6 +127,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GDeleteMessageData.serializer)
       ..add(GDeleteMessageReq.serializer)
       ..add(GDeleteMessageVars.serializer)
+      ..add(GDeviceFieldsData.serializer)
+      ..add(GDeviceFieldsData_pushFilter.serializer)
+      ..add(GDeviceFieldsReq.serializer)
+      ..add(GDeviceFieldsVars.serializer)
       ..add(GDevicePlatform.serializer)
       ..add(GEditMessageData.serializer)
       ..add(GEditMessageData_editMessage.serializer)
@@ -225,7 +247,92 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GMyChatRoomsData_myChatRooms_pageInfo.serializer)
       ..add(GMyChatRoomsReq.serializer)
       ..add(GMyChatRoomsVars.serializer)
+      ..add(GMyDevicesData.serializer)
+      ..add(GMyDevicesData_myDevices.serializer)
+      ..add(GMyDevicesData_myDevices_pushFilter.serializer)
+      ..add(GMyDevicesReq.serializer)
+      ..add(GMyDevicesVars.serializer)
+      ..add(GMyNotificationPreferencesData.serializer)
+      ..add(GMyNotificationPreferencesData_myNotificationPreferences.serializer)
+      ..add(GMyNotificationPreferencesData_myNotificationPreferences_quietHours
+          .serializer)
+      ..add(GMyNotificationPreferencesData_myNotificationPreferences_reasons
+          .serializer)
+      ..add(
+          GMyNotificationPreferencesData_myNotificationPreferences_reasons_assignment
+              .serializer)
+      ..add(GMyNotificationPreferencesData_myNotificationPreferences_reasons_dm
+          .serializer)
+      ..add(
+          GMyNotificationPreferencesData_myNotificationPreferences_reasons_mention
+              .serializer)
+      ..add(
+          GMyNotificationPreferencesData_myNotificationPreferences_reasons_tagSubscription
+              .serializer)
+      ..add(
+          GMyNotificationPreferencesData_myNotificationPreferences_reasons_watcher
+              .serializer)
+      ..add(GMyNotificationPreferencesReq.serializer)
+      ..add(GMyNotificationPreferencesVars.serializer)
+      ..add(GMyTagNotificationOverrideData.serializer)
+      ..add(GMyTagNotificationOverrideData_myTagNotificationOverride.serializer)
+      ..add(GMyTagNotificationOverrideData_myTagNotificationOverride_reasons
+          .serializer)
+      ..add(
+          GMyTagNotificationOverrideData_myTagNotificationOverride_reasons_assignment
+              .serializer)
+      ..add(GMyTagNotificationOverrideData_myTagNotificationOverride_reasons_dm
+          .serializer)
+      ..add(
+          GMyTagNotificationOverrideData_myTagNotificationOverride_reasons_mention
+              .serializer)
+      ..add(
+          GMyTagNotificationOverrideData_myTagNotificationOverride_reasons_tagSubscription
+              .serializer)
+      ..add(
+          GMyTagNotificationOverrideData_myTagNotificationOverride_reasons_watcher
+              .serializer)
+      ..add(GMyTagNotificationOverrideData_myTagNotificationOverride_tag
+          .serializer)
+      ..add(GMyTagNotificationOverrideReq.serializer)
+      ..add(GMyTagNotificationOverrideVars.serializer)
+      ..add(GMyTagNotificationOverridesData.serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides.serializer)
+      ..add(GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons
+          .serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons_assignment
+              .serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons_dm
+              .serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons_mention
+              .serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons_tagSubscription
+              .serializer)
+      ..add(
+          GMyTagNotificationOverridesData_myTagNotificationOverrides_reasons_watcher
+              .serializer)
+      ..add(GMyTagNotificationOverridesData_myTagNotificationOverrides_tag
+          .serializer)
+      ..add(GMyTagNotificationOverridesReq.serializer)
+      ..add(GMyTagNotificationOverridesVars.serializer)
+      ..add(GNotificationChannel.serializer)
       ..add(GNotificationFilter.serializer)
+      ..add(GNotificationPreferencesFieldsData.serializer)
+      ..add(GNotificationPreferencesFieldsData_quietHours.serializer)
+      ..add(GNotificationPreferencesFieldsData_reasons.serializer)
+      ..add(GNotificationPreferencesFieldsData_reasons_assignment.serializer)
+      ..add(GNotificationPreferencesFieldsData_reasons_dm.serializer)
+      ..add(GNotificationPreferencesFieldsData_reasons_mention.serializer)
+      ..add(
+          GNotificationPreferencesFieldsData_reasons_tagSubscription.serializer)
+      ..add(GNotificationPreferencesFieldsData_reasons_watcher.serializer)
+      ..add(GNotificationPreferencesFieldsReq.serializer)
+      ..add(GNotificationPreferencesFieldsVars.serializer)
       ..add(GNotificationReason.serializer)
       ..add(GNotificationReceivedData.serializer)
       ..add(GNotificationReceivedData_notificationReceived.serializer)
@@ -345,11 +452,29 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GPromoteMessageData_promoteMessage.serializer)
       ..add(GPromoteMessageReq.serializer)
       ..add(GPromoteMessageVars.serializer)
+      ..add(GQuietHoursFieldsData.serializer)
+      ..add(GQuietHoursFieldsReq.serializer)
+      ..add(GQuietHoursFieldsVars.serializer)
+      ..add(GQuietHoursInput.serializer)
+      ..add(GQuietHoursMode.serializer)
       ..add(GReactToPostData.serializer)
       ..add(GReactToPostData_reactToPost.serializer)
       ..add(GReactToPostData_reactToPost_reactions.serializer)
       ..add(GReactToPostReq.serializer)
       ..add(GReactToPostVars.serializer)
+      ..add(GReasonChannelMatrixFieldsData.serializer)
+      ..add(GReasonChannelMatrixFieldsData_assignment.serializer)
+      ..add(GReasonChannelMatrixFieldsData_dm.serializer)
+      ..add(GReasonChannelMatrixFieldsData_mention.serializer)
+      ..add(GReasonChannelMatrixFieldsData_tagSubscription.serializer)
+      ..add(GReasonChannelMatrixFieldsData_watcher.serializer)
+      ..add(GReasonChannelMatrixFieldsReq.serializer)
+      ..add(GReasonChannelMatrixFieldsVars.serializer)
+      ..add(GReasonChannelMatrixInput.serializer)
+      ..add(GReasonPushFilterFieldsData.serializer)
+      ..add(GReasonPushFilterFieldsReq.serializer)
+      ..add(GReasonPushFilterFieldsVars.serializer)
+      ..add(GReasonPushFilterInput.serializer)
       ..add(GRegisterDeviceTokenData.serializer)
       ..add(GRegisterDeviceTokenReq.serializer)
       ..add(GRegisterDeviceTokenVars.serializer)
@@ -358,6 +483,11 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GRemoveWorkspaceMemberData_removeWorkspaceMember_members.serializer)
       ..add(GRemoveWorkspaceMemberReq.serializer)
       ..add(GRemoveWorkspaceMemberVars.serializer)
+      ..add(GRenameDeviceData.serializer)
+      ..add(GRenameDeviceData_renameDevice.serializer)
+      ..add(GRenameDeviceData_renameDevice_pushFilter.serializer)
+      ..add(GRenameDeviceReq.serializer)
+      ..add(GRenameDeviceVars.serializer)
       ..add(GRoomChangedData.serializer)
       ..add(GRoomChangedData_roomChanged.serializer)
       ..add(GRoomChangedData_roomChanged_room.serializer)
@@ -399,11 +529,83 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GSendMessageInput.serializer)
       ..add(GSendMessageReq.serializer)
       ..add(GSendMessageVars.serializer)
+      ..add(GSetDevicePushPrefsData.serializer)
+      ..add(GSetDevicePushPrefsData_setDevicePushPrefs.serializer)
+      ..add(GSetDevicePushPrefsData_setDevicePushPrefs_pushFilter.serializer)
+      ..add(GSetDevicePushPrefsInput.serializer)
+      ..add(GSetDevicePushPrefsReq.serializer)
+      ..add(GSetDevicePushPrefsVars.serializer)
+      ..add(GSetNotificationPreferencesData.serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences.serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_quietHours
+              .serializer)
+      ..add(GSetNotificationPreferencesData_setNotificationPreferences_reasons
+          .serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_reasons_assignment
+              .serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_reasons_dm
+              .serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_reasons_mention
+              .serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_reasons_tagSubscription
+              .serializer)
+      ..add(
+          GSetNotificationPreferencesData_setNotificationPreferences_reasons_watcher
+              .serializer)
+      ..add(GSetNotificationPreferencesInput.serializer)
+      ..add(GSetNotificationPreferencesReq.serializer)
+      ..add(GSetNotificationPreferencesVars.serializer)
       ..add(GSetTagFeedSettingsData.serializer)
       ..add(GSetTagFeedSettingsData_setTagFeedSettings.serializer)
       ..add(GSetTagFeedSettingsInput.serializer)
       ..add(GSetTagFeedSettingsReq.serializer)
       ..add(GSetTagFeedSettingsVars.serializer)
+      ..add(GSetTagNotificationOverrideData.serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride.serializer)
+      ..add(GSetTagNotificationOverrideData_setTagNotificationOverride_reasons
+          .serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride_reasons_assignment
+              .serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride_reasons_dm
+              .serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride_reasons_mention
+              .serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride_reasons_tagSubscription
+              .serializer)
+      ..add(
+          GSetTagNotificationOverrideData_setTagNotificationOverride_reasons_watcher
+              .serializer)
+      ..add(GSetTagNotificationOverrideData_setTagNotificationOverride_tag
+          .serializer)
+      ..add(GSetTagNotificationOverrideInput.serializer)
+      ..add(GSetTagNotificationOverrideReq.serializer)
+      ..add(GSetTagNotificationOverrideVars.serializer)
+      ..add(GSnoozeNotificationsData.serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications.serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_quietHours.serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons.serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons_assignment
+          .serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons_dm.serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons_mention
+          .serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons_tagSubscription
+          .serializer)
+      ..add(GSnoozeNotificationsData_snoozeNotifications_reasons_watcher
+          .serializer)
+      ..add(GSnoozeNotificationsReq.serializer)
+      ..add(GSnoozeNotificationsVars.serializer)
       ..add(GSubscribeTagInput.serializer)
       ..add(GSubscriptionUrgency.serializer)
       ..add(GTagBySlugPathData.serializer)
@@ -417,6 +619,17 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GTagChildrenData_tag_children_children_children.serializer)
       ..add(GTagChildrenReq.serializer)
       ..add(GTagChildrenVars.serializer)
+      ..add(GTagNotificationOverrideFieldsData.serializer)
+      ..add(GTagNotificationOverrideFieldsData_reasons.serializer)
+      ..add(GTagNotificationOverrideFieldsData_reasons_assignment.serializer)
+      ..add(GTagNotificationOverrideFieldsData_reasons_dm.serializer)
+      ..add(GTagNotificationOverrideFieldsData_reasons_mention.serializer)
+      ..add(
+          GTagNotificationOverrideFieldsData_reasons_tagSubscription.serializer)
+      ..add(GTagNotificationOverrideFieldsData_reasons_watcher.serializer)
+      ..add(GTagNotificationOverrideFieldsData_tag.serializer)
+      ..add(GTagNotificationOverrideFieldsReq.serializer)
+      ..add(GTagNotificationOverrideFieldsVars.serializer)
       ..add(GTagRootKind.serializer)
       ..add(GTagSummaryData.serializer)
       ..add(GTagSummaryReq.serializer)
@@ -436,9 +649,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GUnreactToPostData_unreactToPost_reactions.serializer)
       ..add(GUnreactToPostReq.serializer)
       ..add(GUnreactToPostVars.serializer)
+      ..add(GUnregisterDeviceData.serializer)
+      ..add(GUnregisterDeviceReq.serializer)
       ..add(GUnregisterDeviceTokenData.serializer)
       ..add(GUnregisterDeviceTokenReq.serializer)
       ..add(GUnregisterDeviceTokenVars.serializer)
+      ..add(GUnregisterDeviceVars.serializer)
       ..add(GUpdateWorkspaceData.serializer)
       ..add(GUpdateWorkspaceData_updateWorkspace.serializer)
       ..add(GUpdateWorkspaceInput.serializer)
@@ -622,6 +838,17 @@ Serializers _$serializers = (Serializers().toBuilder()
           ]),
           () => ListBuilder<
               GMyChatRoomsData_myChatRooms_edges_node_participants>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(GMyDevicesData_myDevices)]),
+          () => ListBuilder<GMyDevicesData_myDevices>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(
+                GMyTagNotificationOverridesData_myTagNotificationOverrides)
+          ]),
+          () => ListBuilder<
+              GMyTagNotificationOverridesData_myTagNotificationOverrides>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(GNotificationReason)]),
@@ -830,9 +1057,6 @@ Serializers _$serializers = (Serializers().toBuilder()
             const FullType(GWorkspaceMembersData_viewer_workspaces_members)
           ]),
           () => ListBuilder<GWorkspaceMembersData_viewer_workspaces_members>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())

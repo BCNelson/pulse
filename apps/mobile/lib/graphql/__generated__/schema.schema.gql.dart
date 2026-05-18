@@ -78,8 +78,6 @@ class GSubscriptionUrgency extends EnumClass {
 
   static const GSubscriptionUrgency LOW = _$gSubscriptionUrgencyLOW;
 
-  static const GSubscriptionUrgency MUTE = _$gSubscriptionUrgencyMUTE;
-
   static Serializer<GSubscriptionUrgency> get serializer =>
       _$gSubscriptionUrgencySerializer;
 
@@ -318,6 +316,239 @@ abstract class GNotificationFilter
       );
 }
 
+class GNotificationChannel extends EnumClass {
+  const GNotificationChannel._(String name) : super(name);
+
+  static const GNotificationChannel INBOX = _$gNotificationChannelINBOX;
+
+  static const GNotificationChannel REALTIME = _$gNotificationChannelREALTIME;
+
+  static const GNotificationChannel PUSH = _$gNotificationChannelPUSH;
+
+  static const GNotificationChannel EMAIL = _$gNotificationChannelEMAIL;
+
+  static Serializer<GNotificationChannel> get serializer =>
+      _$gNotificationChannelSerializer;
+
+  static BuiltSet<GNotificationChannel> get values =>
+      _$gNotificationChannelValues;
+
+  static GNotificationChannel valueOf(String name) =>
+      _$gNotificationChannelValueOf(name);
+}
+
+class GQuietHoursMode extends EnumClass {
+  const GQuietHoursMode._(String name) : super(name);
+
+  static const GQuietHoursMode SUPPRESS = _$gQuietHoursModeSUPPRESS;
+
+  static const GQuietHoursMode DEFER = _$gQuietHoursModeDEFER;
+
+  static Serializer<GQuietHoursMode> get serializer =>
+      _$gQuietHoursModeSerializer;
+
+  static BuiltSet<GQuietHoursMode> get values => _$gQuietHoursModeValues;
+
+  static GQuietHoursMode valueOf(String name) => _$gQuietHoursModeValueOf(name);
+}
+
+abstract class GChannelPrefsInput
+    implements Built<GChannelPrefsInput, GChannelPrefsInputBuilder> {
+  GChannelPrefsInput._();
+
+  factory GChannelPrefsInput(
+          [void Function(GChannelPrefsInputBuilder b) updates]) =
+      _$GChannelPrefsInput;
+
+  bool? get inbox;
+  bool? get realtime;
+  bool? get push;
+  bool? get email;
+  static Serializer<GChannelPrefsInput> get serializer =>
+      _$gChannelPrefsInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GChannelPrefsInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GChannelPrefsInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GChannelPrefsInput.serializer,
+        json,
+      );
+}
+
+abstract class GReasonChannelMatrixInput
+    implements
+        Built<GReasonChannelMatrixInput, GReasonChannelMatrixInputBuilder> {
+  GReasonChannelMatrixInput._();
+
+  factory GReasonChannelMatrixInput(
+          [void Function(GReasonChannelMatrixInputBuilder b) updates]) =
+      _$GReasonChannelMatrixInput;
+
+  GChannelPrefsInput? get assignment;
+  GChannelPrefsInput? get mention;
+  GChannelPrefsInput? get watcher;
+  GChannelPrefsInput? get tagSubscription;
+  GChannelPrefsInput? get dm;
+  static Serializer<GReasonChannelMatrixInput> get serializer =>
+      _$gReasonChannelMatrixInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GReasonChannelMatrixInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GReasonChannelMatrixInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GReasonChannelMatrixInput.serializer,
+        json,
+      );
+}
+
+abstract class GQuietHoursInput
+    implements Built<GQuietHoursInput, GQuietHoursInputBuilder> {
+  GQuietHoursInput._();
+
+  factory GQuietHoursInput([void Function(GQuietHoursInputBuilder b) updates]) =
+      _$GQuietHoursInput;
+
+  int get startMinuteOfDay;
+  int get endMinuteOfDay;
+  String get timezone;
+  GQuietHoursMode? get mode;
+  static Serializer<GQuietHoursInput> get serializer =>
+      _$gQuietHoursInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GQuietHoursInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GQuietHoursInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GQuietHoursInput.serializer,
+        json,
+      );
+}
+
+abstract class GSetNotificationPreferencesInput
+    implements
+        Built<GSetNotificationPreferencesInput,
+            GSetNotificationPreferencesInputBuilder> {
+  GSetNotificationPreferencesInput._();
+
+  factory GSetNotificationPreferencesInput(
+          [void Function(GSetNotificationPreferencesInputBuilder b) updates]) =
+      _$GSetNotificationPreferencesInput;
+
+  GReasonChannelMatrixInput? get reasons;
+  GQuietHoursInput? get quietHours;
+  bool? get clearQuietHours;
+  static Serializer<GSetNotificationPreferencesInput> get serializer =>
+      _$gSetNotificationPreferencesInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GSetNotificationPreferencesInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GSetNotificationPreferencesInput? fromJson(
+          Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GSetNotificationPreferencesInput.serializer,
+        json,
+      );
+}
+
+abstract class GSetTagNotificationOverrideInput
+    implements
+        Built<GSetTagNotificationOverrideInput,
+            GSetTagNotificationOverrideInputBuilder> {
+  GSetTagNotificationOverrideInput._();
+
+  factory GSetTagNotificationOverrideInput(
+          [void Function(GSetTagNotificationOverrideInputBuilder b) updates]) =
+      _$GSetTagNotificationOverrideInput;
+
+  String get tagId;
+  GReasonChannelMatrixInput? get reasons;
+  bool? get cascade;
+  bool? get forceMute;
+  bool? get bypassDnd;
+  static Serializer<GSetTagNotificationOverrideInput> get serializer =>
+      _$gSetTagNotificationOverrideInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GSetTagNotificationOverrideInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GSetTagNotificationOverrideInput? fromJson(
+          Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GSetTagNotificationOverrideInput.serializer,
+        json,
+      );
+}
+
+abstract class GReasonPushFilterInput
+    implements Built<GReasonPushFilterInput, GReasonPushFilterInputBuilder> {
+  GReasonPushFilterInput._();
+
+  factory GReasonPushFilterInput(
+          [void Function(GReasonPushFilterInputBuilder b) updates]) =
+      _$GReasonPushFilterInput;
+
+  bool? get assignment;
+  bool? get mention;
+  bool? get watcher;
+  bool? get tagSubscription;
+  bool? get dm;
+  static Serializer<GReasonPushFilterInput> get serializer =>
+      _$gReasonPushFilterInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GReasonPushFilterInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GReasonPushFilterInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GReasonPushFilterInput.serializer,
+        json,
+      );
+}
+
+abstract class GSetDevicePushPrefsInput
+    implements
+        Built<GSetDevicePushPrefsInput, GSetDevicePushPrefsInputBuilder> {
+  GSetDevicePushPrefsInput._();
+
+  factory GSetDevicePushPrefsInput(
+          [void Function(GSetDevicePushPrefsInputBuilder b) updates]) =
+      _$GSetDevicePushPrefsInput;
+
+  String get deviceId;
+  bool? get pushEnabled;
+  GReasonPushFilterInput? get pushFilter;
+  static Serializer<GSetDevicePushPrefsInput> get serializer =>
+      _$gSetDevicePushPrefsInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GSetDevicePushPrefsInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GSetDevicePushPrefsInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GSetDevicePushPrefsInput.serializer,
+        json,
+      );
+}
+
 abstract class GIssueAttachmentUploadInput
     implements
         Built<GIssueAttachmentUploadInput, GIssueAttachmentUploadInputBuilder> {
@@ -487,7 +718,6 @@ abstract class GSubscribeTagInput
   String get tagId;
   bool? get cascade;
   GSubscriptionUrgency? get urgency;
-  BuiltList<String>? get reasonFilter;
   static Serializer<GSubscribeTagInput> get serializer =>
       _$gSubscribeTagInputSerializer;
 

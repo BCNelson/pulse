@@ -24,6 +24,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/bcnelson/pulse/services/api/internal/notifprefs"
+	"github.com/bcnelson/pulse/services/api/internal/push"
 	"github.com/bcnelson/pulse/services/api/internal/realtime"
 	"github.com/bcnelson/pulse/services/api/pkg/ids"
 )
@@ -70,16 +72,23 @@ type Querier interface {
 // fake. The interface is declared here so the notification package
 // stays decoupled from the concrete provider.
 type Pusher interface {
-	Dispatch(ctx context.Context, notificationID int64, title, body string) error
+	Dispatch(ctx context.Context, target push.Target, reason, title, body string) error
 }
 
 type Service struct {
 	DB *pgxpool.Pool
 
 	// Push is optional. When non-nil the fan-out handler dispatches a
-	// push for any high-urgency notification. v1 ships with a stub
-	// LogProvider so dev/test runs don't accidentally hit external APIs.
+	// push for any high-urgency notification whose channel decision
+	// says push is on.
 	Push Pusher
+
+	// Prefs is optional. When non-nil the fan-out handler consults
+	// per-principal notification preferences (inbox / realtime / push
+	// channels, quiet hours, snooze, per-tag overrides, bypass_dnd,
+	// force_mute). When nil, all three channels are treated as on for
+	// every recipient (legacy behavior).
+	Prefs *notifprefs.Service
 }
 
 // Recipient is the resolved target of a notification — recipient,
@@ -271,10 +280,6 @@ func (s *Service) taskRecipients(ctx context.Context, p FanoutPayload, taskID, a
 		if _, dup := seen[ts.PrincipalID]; dup {
 			continue
 		}
-		if ts.Urgency == "mute" {
-			seen[ts.PrincipalID] = struct{}{}
-			continue
-		}
 		out = append(out, Recipient{
 			PrincipalID: ts.PrincipalID,
 			Reason:      ReasonTagSubscription,
@@ -312,10 +317,6 @@ func (s *Service) postRecipients(ctx context.Context, postID, actorID int64) ([]
 	}
 	for _, ts := range subscribers {
 		if _, dup := seen[ts.PrincipalID]; dup {
-			continue
-		}
-		if ts.Urgency == "mute" {
-			seen[ts.PrincipalID] = struct{}{}
 			continue
 		}
 		out = append(out, Recipient{
@@ -363,10 +364,6 @@ func (s *Service) commentRecipients(ctx context.Context, commentID, actorID int6
 	}
 	for _, ts := range subscribers {
 		if _, dup := seen[ts.PrincipalID]; dup {
-			continue
-		}
-		if ts.Urgency == "mute" {
-			seen[ts.PrincipalID] = struct{}{}
 			continue
 		}
 		out = append(out, Recipient{
@@ -444,10 +441,6 @@ func (s *Service) messageRecipients(ctx context.Context, messageID, actorID int6
 		if _, dup := seen[ts.PrincipalID]; dup {
 			continue
 		}
-		if ts.Urgency == "mute" {
-			seen[ts.PrincipalID] = struct{}{}
-			continue
-		}
 		out = append(out, Recipient{
 			PrincipalID: ts.PrincipalID,
 			Reason:      ReasonTagSubscription,
@@ -486,16 +479,16 @@ type tagSubscriber struct {
 	PrincipalID int64
 	TagID       int64
 	Urgency     string
-	ReasonOK    bool
 }
 
 // tagSubscribersForTaskOrPost finds tag subscribers (cascading) of any tag
-// attached to the source. Returns one row per (principal, source-tag); the
-// caller dedupes.
+// attached to the source. Returns one row per principal (closest tag
+// wins); the caller dedupes against other reasons. Per-channel filtering
+// is the notifprefs layer's job — this function returns every candidate.
 func (s *Service) tagSubscribersForTaskOrPost(ctx context.Context, tagJoinTable, sourceCol string, sourceID int64) ([]tagSubscriber, error) {
 	q := fmt.Sprintf(`
         SELECT DISTINCT ON (s.principal_id)
-               s.principal_id, j.tag_id, s.urgency, s.reason_filter
+               s.principal_id, j.tag_id, s.urgency
         FROM %s j
         JOIN tag_closure c ON c.descendant_id = j.tag_id
         JOIN subscriptions s ON s.tag_id = c.ancestor_id
@@ -511,16 +504,8 @@ func (s *Service) tagSubscribersForTaskOrPost(ctx context.Context, tagJoinTable,
 	out := []tagSubscriber{}
 	for rows.Next() {
 		var ts tagSubscriber
-		var filters []string
-		if err := rows.Scan(&ts.PrincipalID, &ts.TagID, &ts.Urgency, &filters); err != nil {
+		if err := rows.Scan(&ts.PrincipalID, &ts.TagID, &ts.Urgency); err != nil {
 			return nil, err
-		}
-		// reason_filter empty = all reasons; else must contain
-		// 'tag_subscription'. We're routing tag subscribers, so that's
-		// the relevant reason.
-		ts.ReasonOK = len(filters) == 0 || contains(filters, ReasonTagSubscription)
-		if !ts.ReasonOK {
-			continue
 		}
 		out = append(out, ts)
 	}
@@ -556,7 +541,7 @@ func (s *Service) subscriptionDecision(ctx context.Context, principal int64, sou
 	}
 
 	q := fmt.Sprintf(`
-        SELECT s.urgency, s.reason_filter, j.tag_id
+        SELECT s.urgency, j.tag_id
         FROM %s j
         JOIN tag_closure c ON c.descendant_id = j.tag_id
         JOIN subscriptions s ON s.tag_id = c.ancestor_id
@@ -568,55 +553,83 @@ func (s *Service) subscriptionDecision(ctx context.Context, principal int64, sou
     `, joinTable, sourceCol)
 
 	var urgency string
-	var filters []string
 	var tagID int64
-	if err := s.DB.QueryRow(ctx, q, sourceID, principal).Scan(&urgency, &filters, &tagID); err != nil {
+	if err := s.DB.QueryRow(ctx, q, sourceID, principal).Scan(&urgency, &tagID); err != nil {
 		return "", nil
 	}
-	if len(filters) > 0 && !contains(filters, reason) {
-		return "", nil
-	}
+	_ = reason // reason filtering now lives in notifprefs.Decide
 	return urgency, &tagID
 }
 
-// WriteAndNotify inserts notifications rows and emits one
-// notif.<principal_id> NOTIFY per recipient. Insert and NOTIFY happen in
-// the same transaction so a recipient that observes the NOTIFY can read
-// the row. After commit, high-urgency notifications fan out to push.
-// Designed to be invoked as a DBOS step.
+// WriteAndNotify resolves per-channel preferences for each recipient
+// and dispatches across the three independent channels:
+//   - INBOX channel on → INSERT a row into `notifications` (the durable
+//     history).
+//   - REALTIME channel on → emit `notif.<principal_id>` pg_notify in the
+//     same transaction. When INBOX is also on the payload carries the
+//     new `notification_id`; when INBOX is off the payload is transient
+//     (no row exists) and carries the source-identifying fields directly.
+//   - PUSH channel on (and urgency=high) → after commit, dispatch the
+//     push via s.Push.Dispatch with the per-(reason × device) filter.
+//
+// Each recipient may have all three channels suppressed (force_mute or
+// DND); in that case the recipient is skipped entirely. Designed to be
+// invoked as a DBOS step.
 func (s *Service) WriteAndNotify(ctx context.Context, sourceType string, sourceID int64, recipients []Recipient) error {
 	if len(recipients) == 0 {
 		return nil
 	}
-	type written struct {
-		notifID int64
-		urgency string
+	now := time.Now()
+
+	type pushPlan struct {
+		recipient int64
+		reason    string
+		target    push.Target
 	}
-	var pushTargets []written
+	var pushPlans []pushPlan
+
 	err := s.runInTx(ctx, func(tx pgx.Tx) error {
 		for _, r := range recipients {
+			dec, err := s.decide(ctx, r.PrincipalID, r.Reason, sourceType, sourceID, now)
+			if err != nil {
+				return err
+			}
+			if dec.AllOff() {
+				continue
+			}
+
 			var notifID int64
-			if err := tx.QueryRow(ctx, `
-                INSERT INTO notifications (recipient_id, reason, urgency, source_type, source_id, source_tag_id)
-                VALUES ($1, $2, $3, $4, $5, $6)
-                RETURNING id
-            `, r.PrincipalID, r.Reason, r.Urgency, sourceType, sourceID, r.SourceTagID).Scan(&notifID); err != nil {
-				return fmt.Errorf("insert notification: %w", err)
+			if dec.Inbox {
+				if err := tx.QueryRow(ctx, `
+                    INSERT INTO notifications (recipient_id, reason, urgency, source_type, source_id, source_tag_id)
+                    VALUES ($1, $2, $3, $4, $5, $6)
+                    RETURNING id
+                `, r.PrincipalID, r.Reason, r.Urgency, sourceType, sourceID, r.SourceTagID).Scan(&notifID); err != nil {
+					return fmt.Errorf("insert notification: %w", err)
+				}
 			}
-			payload, _ := json.Marshal(map[string]any{
-				"notification_id": ids.FormatID(notifID),
-				"reason":          r.Reason,
-				"urgency":         r.Urgency,
-				"source_type":     sourceType,
-				"source_id":       ids.FormatID(sourceID),
-			})
-			topic := "notif." + ids.FormatID(r.PrincipalID)
-			notifySQL, args := realtime.NotifySQL(topic, payload)
-			if _, err := tx.Exec(ctx, notifySQL, args...); err != nil {
-				return fmt.Errorf("pg_notify: %w", err)
+
+			if dec.Realtime {
+				payload := buildRealtimePayload(notifID, r, sourceType, sourceID)
+				topic := "notif." + ids.FormatID(r.PrincipalID)
+				notifySQL, args := realtime.NotifySQL(topic, payload)
+				if _, err := tx.Exec(ctx, notifySQL, args...); err != nil {
+					return fmt.Errorf("pg_notify: %w", err)
+				}
 			}
-			if r.Urgency == UrgencyHigh {
-				pushTargets = append(pushTargets, written{notifID: notifID, urgency: r.Urgency})
+
+			if dec.Push && r.Urgency == UrgencyHigh {
+				pushPlans = append(pushPlans, pushPlan{
+					recipient: r.PrincipalID,
+					reason:    r.Reason,
+					target: push.Target{
+						RecipientID:    r.PrincipalID,
+						NotificationID: notifID, // 0 when INBOX off → transient payload
+						SourceType:     sourceType,
+						SourceID:       sourceID,
+						SourceTagID:    r.SourceTagID,
+					},
+				})
 			}
 		}
 		return nil
@@ -626,13 +639,50 @@ func (s *Service) WriteAndNotify(ctx context.Context, sourceType string, sourceI
 	}
 	// Push dispatch happens after commit so we never push a row that
 	// rolled back. Best-effort — failures don't fail the worker.
-	if s.Push != nil && len(pushTargets) > 0 {
+	if s.Push != nil && len(pushPlans) > 0 {
 		title, body := pushSummary(sourceType, sourceID)
-		for _, t := range pushTargets {
-			_ = s.Push.Dispatch(ctx, t.notifID, title, body)
+		for _, p := range pushPlans {
+			_ = s.Push.Dispatch(ctx, p.target, p.reason, title, body)
 		}
 	}
 	return nil
+}
+
+// decide consults the prefs service if wired; otherwise returns
+// "everything on" so existing tests + dev deployments without prefs
+// configured keep working.
+func (s *Service) decide(ctx context.Context, principal int64, reason, sourceType string, sourceID int64, at time.Time) (notifprefs.ChannelDecision, error) {
+	if s.Prefs == nil {
+		return notifprefs.ChannelDecision{Inbox: true, Realtime: true, Push: true}, nil
+	}
+	return s.Prefs.Decide(ctx, principal, reason, sourceType, sourceID, at)
+}
+
+// buildRealtimePayload returns the JSON for the pg_notify body. When a
+// notifications row was written, the payload carries `notification_id`
+// and the client can resolve full content via the inbox query. When no
+// row exists (INBOX off, REALTIME on), the payload is transient — it
+// includes a `transient: true` discriminator and the source-identifying
+// fields so the client can render a toast directly.
+func buildRealtimePayload(notifID int64, r Recipient, sourceType string, sourceID int64) []byte {
+	if notifID != 0 {
+		bs, _ := json.Marshal(map[string]any{
+			"notification_id": ids.FormatID(notifID),
+			"reason":          r.Reason,
+			"urgency":         r.Urgency,
+			"source_type":     sourceType,
+			"source_id":       ids.FormatID(sourceID),
+		})
+		return bs
+	}
+	bs, _ := json.Marshal(map[string]any{
+		"transient":   true,
+		"reason":      r.Reason,
+		"urgency":     r.Urgency,
+		"source_type": sourceType,
+		"source_id":   ids.FormatID(sourceID),
+	})
+	return bs
 }
 
 // pushSummary returns a generic title/body. v2 will pull the actual
@@ -663,13 +713,4 @@ func (s *Service) runInTx(ctx context.Context, fn func(pgx.Tx) error) error {
 		return err
 	}
 	return tx.Commit(ctx)
-}
-
-func contains(haystack []string, needle string) bool {
-	for _, h := range haystack {
-		if h == needle {
-			return true
-		}
-	}
-	return false
 }
